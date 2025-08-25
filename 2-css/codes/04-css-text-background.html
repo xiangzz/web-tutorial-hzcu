@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS文本和背景属性演示</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .demo-section {
+      margin-bottom: 30px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+    
+    .property-demo {
+      margin-bottom: 20px;
+    }
+    
+    .demo-box {
+      background-color: #f9f9f9;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+    
+    /* 文本属性演示 */
+    .color-demo {
+      color: #1890ff;
+    }
+    
+    .font-family-demo {
+      font-family: 'Georgia', serif;
+    }
+    
+    .font-size-demo {
+      font-size: 1.5em;
+    }
+    
+    .font-weight-demo {
+      font-weight: bold;
+    }
+    
+    .font-style-demo {
+      font-style: italic;
+    }
+    
+    .text-align-left {
+      text-align: left;
+    }
+    
+    .text-align-center {
+      text-align: center;
+    }
+    
+    .text-align-right {
+      text-align: right;
+    }
+    
+    .text-align-justify {
+      text-align: justify;
+    }
+    
+    .text-decoration-underline {
+      text-decoration: underline;
+    }
+    
+    .text-decoration-overline {
+      text-decoration: overline;
+    }
+    
+    .text-decoration-line-through {
+      text-decoration: line-through;
+    }
+    
+    .text-transform-uppercase {
+      text-transform: uppercase;
+    }
+    
+    .text-transform-lowercase {
+      text-transform: lowercase;
+    }
+    
+    .text-transform-capitalize {
+      text-transform: capitalize;
+    }
+    
+    .letter-spacing-demo {
+      letter-spacing: 3px;
+    }
+    
+    .word-spacing-demo {
+      word-spacing: 10px;
+    }
+    
+    .line-height-demo {
+      line-height: 2.5;
+      background-color: #f0f0f0;
+    }
+    
+    .text-shadow-demo {
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      font-size: 1.5em;
+    }
+    
+    .white-space-nowrap {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 200px;
+      background-color: #f0f0f0;
+    }
+    
+    /* 背景属性演示 */
+    .bg-color-demo {
+      background-color: #e6f7ff;
+      padding: 15px;
+    }
+    
+    .bg-image-demo {
+      background-image: url('https://via.placeholder.com/100');
+      height: 100px;
+      width: 100%;
+    }
+    
+    .bg-repeat-demo {
+      background-image: url('https://via.placeholder.com/50');
+      background-repeat: repeat;
+      height: 150px;
+      width: 100%;
+    }
+    
+    .bg-repeat-x-demo {
+      background-image: url('https://via.placeholder.com/50');
+      background-repeat: repeat-x;
+      height: 150px;
+      width: 100%;
+    }
+    
+    .bg-repeat-y-demo {
+      background-image: url('https://via.placeholder.com/50');
+      background-repeat: repeat-y;
+      height: 150px;
+      width: 100%;
+    }
+    
+    .bg-no-repeat-demo {
+      background-image: url('https://via.placeholder.com/50');
+      background-repeat: no-repeat;
+      height: 150px;
+      width: 100%;
+    }
+    
+    .bg-position-demo {
+      background-image: url('https://via.placeholder.com/50');
+      background-repeat: no-repeat;
+      background-position: center center;
+      height: 150px;
+      width: 100%;
+    }
+    
+    .bg-size-cover-demo {
+      background-image: url('https://via.placeholder.com/100');
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 150px;
+      width: 100%;
+    }
+    
+    .bg-size-contain-demo {
+      background-image: url('https://via.placeholder.com/100');
+      background-repeat: no-repeat;
+      background-size: contain;
+      height: 150px;
+      width: 100%;
+    }
+    
+    .bg-attachment-fixed-demo {
+      background-image: url('https://via.placeholder.com/100');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center;
+      height: 150px;
+      width: 100%;
+    }
+    
+    .bg-shorthand-demo {
+      background: #e6f7ff url('https://via.placeholder.com/50') no-repeat center center / cover;
+      height: 150px;
+      width: 100%;
+    }
+    
+    /* 渐变背景 */
+    .linear-gradient-demo {
+      background: linear-gradient(to right, #1890ff, #52c41a);
+      height: 100px;
+      width: 100%;
+    }
+    
+    .radial-gradient-demo {
+      background: radial-gradient(circle, #1890ff, #722ed1);
+      height: 100px;
+      width: 100%;
+    }
+    
+    .multi-color-gradient-demo {
+      background: linear-gradient(to right, #ff4d4f, #faad14, #52c41a, #1890ff, #722ed1);
+      height: 100px;
+      width: 100%;
+    }
+    
+    .angle-gradient-demo {
+      background: linear-gradient(45deg, #1890ff, #52c41a);
+      height: 100px;
+      width: 100%;
+    }
+    
+    .repeating-gradient-demo {
+      background: repeating-linear-gradient(45deg, #1890ff, #1890ff 10px, #e6f7ff 10px, #e6f7ff 20px);
+      height: 100px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS文本和背景属性演示</h1>
+  
+  <div class="demo-section">
+    <h2>文本属性</h2>
+    
+    <div class="property-demo">
+      <h3>颜色和字体</h3>
+      
+      <div class="demo-box color-demo">
+        <p>color: #1890ff; (文本颜色)</p>
+      </div>
+      
+      <div class="demo-box font-family-demo">
+        <p>font-family: 'Georgia', serif; (字体系列)</p>
+      </div>
+      
+      <div class="demo-box font-size-demo">
+        <p>font-size: 1.5em; (字体大小)</p>
+      </div>
+      
+      <div class="demo-box font-weight-demo">
+        <p>font-weight: bold; (字体粗细)</p>
+      </div>
+      
+      <div class="demo-box font-style-demo">
+        <p>font-style: italic; (字体样式)</p>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>文本对齐</h3>
+      
+      <div class="demo-box text-align-left">
+        <p>text-align: left; (左对齐，默认)</p>
+      </div>
+      
+      <div class="demo-box text-align-center">
+        <p>text-align: center; (居中对齐)</p>
+      </div>
+      
+      <div class="demo-box text-align-right">
+        <p>text-align: right; (右对齐)</p>
+      </div>
+      
+      <div class="demo-box text-align-justify">
+        <p>text-align: justify; (两端对齐) 这是一段较长的文本，用于演示两端对齐效果。两端对齐会使文本的左右边缘与容器的左右边缘对齐，通过调整单词之间的间距来实现。</p>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>文本装饰</h3>
+      
+      <div class="demo-box text-decoration-underline">
+        <p>text-decoration: underline; (下划线)</p>
+      </div>
+      
+      <div class="demo-box text-decoration-overline">
+        <p>text-decoration: overline; (上划线)</p>
+      </div>
+      
+      <div class="demo-box text-decoration-line-through">
+        <p>text-decoration: line-through; (删除线)</p>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>文本转换</h3>
+      
+      <div class="demo-box text-transform-uppercase">
+        <p>text-transform: uppercase; (转为大写)</p>
+      </div>
+      
+      <div class="demo-box text-transform-lowercase">
+        <p>text-transform: lowercase; (转为小写)</p>
+      </div>
+      
+      <div class="demo-box text-transform-capitalize">
+        <p>text-transform: capitalize; (首字母大写)</p>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>文本间距和行高</h3>
+      
+      <div class="demo-box letter-spacing-demo">
+        <p>letter-spacing: 3px; (字母间距)</p>
+      </div>
+      
+      <div class="demo-box word-spacing-demo">
+        <p>word-spacing: 10px; (单词间距)</p>
+      </div>
+      
+      <div class="demo-box line-height-demo">
+        <p>line-height: 2.5; (行高)</p>
+        <p>增加行高可以提高文本的可读性，特别是对于长段落。</p>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>文本效果</h3>
+      
+      <div class="demo-box text-shadow-demo">
+        <p>text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); (文本阴影)</p>
+      </div>
+      
+      <div class="demo-box white-space-nowrap">
+        <p>white-space: nowrap; overflow: hidden; text-overflow: ellipsis; (文本溢出显示省略号)</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h2>背景属性</h2>
+    
+    <div class="property-demo">
+      <h3>背景颜色</h3>
+      
+      <div class="demo-box bg-color-demo">
+        <p>background-color: #e6f7ff; (背景颜色)</p>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>背景图片</h3>
+      
+      <div class="demo-box">
+        <p>background-image: url('...');</p>
+        <div class="bg-image-demo"></div>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>背景重复</h3>
+      
+      <div class="demo-box">
+        <p>background-repeat: repeat; (默认，水平和垂直方向都重复)</p>
+        <div class="bg-repeat-demo"></div>
+      </div>
+      
+      <div class="demo-box">
+        <p>background-repeat: repeat-x; (只在水平方向重复)</p>
+        <div class="bg-repeat-x-demo"></div>
+      </div>
+      
+      <div class="demo-box">
+        <p>background-repeat: repeat-y; (只在垂直方向重复)</p>
+        <div class="bg-repeat-y-demo"></div>
+      </div>
+      
+      <div class="demo-box">
+        <p>background-repeat: no-repeat; (不重复)</p>
+        <div class="bg-no-repeat-demo"></div>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>背景位置</h3>
+      
+      <div class="demo-box">
+        <p>background-position: center center; (居中)</p>
+        <div class="bg-position-demo"></div>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>背景大小</h3>
+      
+      <div class="demo-box">
+        <p>background-size: cover; (覆盖整个容器，可能裁剪图片)</p>
+        <div class="bg-size-cover-demo"></div>
+      </div>
+      
+      <div class="demo-box">
+        <p>background-size: contain; (完整显示图片，可能有空白)</p>
+        <div class="bg-size-contain-demo"></div>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>背景附着</h3>
+      
+      <div class="demo-box">
+        <p>background-attachment: fixed; (背景固定，不随内容滚动)</p>
+        <div class="bg-attachment-fixed-demo"></div>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>背景简写</h3>
+      
+      <div class="demo-box">
+        <p>background: #e6f7ff url('...') no-repeat center center / cover;</p>
+        <div class="bg-shorthand-demo"></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h2>渐变背景</h2>
+    
+    <div class="property-demo">
+      <h3>线性渐变</h3>
+      
+      <div class="demo-box">
+        <p>background: linear-gradient(to right, #1890ff, #52c41a);</p>
+        <div class="linear-gradient-demo"></div>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>径向渐变</h3>
+      
+      <div class="demo-box">
+        <p>background: radial-gradient(circle, #1890ff, #722ed1);</p>
+        <div class="radial-gradient-demo"></div>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>多色渐变</h3>
+      
+      <div class="demo-box">
+        <p>background: linear-gradient(to right, #ff4d4f, #faad14, #52c41a, #1890ff, #722ed1);</p>
+        <div class="multi-color-gradient-demo"></div>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>角度渐变</h3>
+      
+      <div class="demo-box">
+        <p>background: linear-gradient(45deg, #1890ff, #52c41a);</p>
+        <div class="angle-gradient-demo"></div>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>重复渐变</h3>
+      
+      <div class="demo-box">
+        <p>background: repeating-linear-gradient(45deg, #1890ff, #1890ff 10px, #e6f7ff 10px, #e6f7ff 20px);</p>
+        <div class="repeating-gradient-demo"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

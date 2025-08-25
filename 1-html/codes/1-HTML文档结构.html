@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML文档结构示例</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    .structure-item {
+      margin-bottom: 15px;
+      padding: 10px;
+      background-color: #f9f9f9;
+      border-left: 4px solid #4CAF50;
+    }
+    .tag-name {
+      font-weight: bold;
+      color: #2196F3;
+    }
+    .tag-description {
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>HTML文档结构示例</h1>
+    
+    <div class="structure-item">
+      <p class="tag-name">&lt;!DOCTYPE html&gt;</p>
+      <p class="tag-description">声明文档类型为HTML5</p>
+    </div>
+    
+    <div class="structure-item">
+      <p class="tag-name">&lt;html lang="zh-CN"&gt;</p>
+      <p class="tag-description">根元素，lang属性指定语言为中文</p>
+    </div>
+    
+    <div class="structure-item">
+      <p class="tag-name">&lt;head&gt;</p>
+      <p class="tag-description">存放元数据（不显示在页面上）</p>
+    </div>
+    
+    <div class="structure-item">
+      <p class="tag-name">&lt;meta charset="UTF-8"&gt;</p>
+      <p class="tag-description">设置字符编码，避免乱码</p>
+    </div>
+    
+    <div class="structure-item">
+      <p class="tag-name">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+      <p class="tag-description">响应式设计必需，适配移动设备</p>
+    </div>
+    
+    <div class="structure-item">
+      <p class="tag-name">&lt;title&gt;</p>
+      <p class="tag-description">浏览器标签页显示的标题</p>
+    </div>
+    
+    <div class="structure-item">
+      <p class="tag-name">&lt;body&gt;</p>
+      <p class="tag-description">所有可见内容的容器</p>
+    </div>
+    
+    <div class="structure-item">
+      <p class="tag-name">&lt;!-- 注释 --&gt;</p>
+      <p class="tag-description">HTML注释，不会显示在页面上</p>
+    </div>
+    
+    <p><strong>重要原则</strong>：所有要显示的内容都必须写在 &lt;body&gt; 标签内部。</p>
+  </div>
+</body>
+</html>

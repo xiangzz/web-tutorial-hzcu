@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语义化结构标签(HTML5)示例</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      background-color: #f5f5f5;
+    }
+    
+    /* 语义化标签样式 */
+    header, footer, nav, main, article, section, aside, figure, figcaption {
+      display: block;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    
+    header {
+      background-color: #2196F3;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    nav {
+      background-color: #333;
+      color: white;
+    }
+    
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+    }
+    
+    nav li {
+      margin-right: 20px;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+    
+    main {
+      display: flex;
+      background-color: #fff;
+      padding: 20px 0;
+    }
+    
+    article {
+      flex: 3;
+      background-color: #fff;
+      padding: 20px;
+    }
+    
+    section {
+      background-color: #f9f9f9;
+      margin-bottom: 20px;
+    }
+    
+    aside {
+      flex: 1;
+      background-color: #f0f0f0;
+      margin-left: 20px;
+      padding: 20px;
+    }
+    
+    figure {
+      background-color: #fff;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid #ddd;
+    }
+    
+    figcaption {
+      font-style: italic;
+      padding: 5px;
+      background-color: #f5f5f5;
+    }
+    
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    .tag-name {
+      font-weight: bold;
+      color: #2196F3;
+      margin-bottom: 5px;
+    }
+    
+    .tag-description {
+      margin-bottom: 10px;
+      color: #555;
+    }
+    
+    .example-section {
+      margin-bottom: 30px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+    }
+    
+    .code-block {
+      background-color: #f5f5f5;
+      padding: 10px;
+      border-radius: 3px;
+      font-family: monospace;
+      margin-top: 10px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+    
+    .note {
+      background-color: #fff8e1;
+      padding: 10px;
+      border-left: 4px solid #ffc107;
+      margin-top: 15px;
+    }
+    
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    h2 {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+    
+    .layout-demo {
+      margin-top: 30px;
+      border: 2px dashed #ccc;
+      padding: 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>语义化结构标签(HTML5)示例</h1>
+    
+    <!-- 语义化标签介绍 -->
+    <div class="example-section">
+      <div class="tag-name">HTML5 语义化标签介绍</div>
+      <div class="tag-description">HTML5 引入了一系列语义化标签，使文档结构更加清晰和有意义</div>
+      <div>
+        <p>语义化标签的优势：</p>
+        <ul>
+          <li>提高代码可读性，使HTML结构更加清晰</li>
+          <li>有利于SEO（搜索引擎优化）</li>
+          <li>提升网页的可访问性</li>
+          <li>便于开发和维护</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- 常用语义化标签 -->
+    <div class="example-section">
+      <div class="tag-name">常用语义化标签</div>
+      <div class="tag-description">HTML5 中常用的语义化结构标签及其用途</div>
+      <table>
+        <thead>
+          <tr>
+            <th>标签</th>
+            <th>描述</th>
+            <th>用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;header&gt;</code></td>
+            <td>页眉</td>
+            <td>定义文档或节的页眉，通常包含网站标志、主导航、标题等</td>
+          </tr>
+          <tr>
+            <td><code>&lt;nav&gt;</code></td>
+            <td>导航</td>
+            <td>定义导航链接的部分</td>
+          </tr>
+          <tr>
+            <td><code>&lt;main&gt;</code></td>
+            <td>主要内容</td>
+            <td>定义文档的主要内容，一个页面只能有一个</td>
+          </tr>
+          <tr>
+            <td><code>&lt;article&gt;</code></td>
+            <td>文章</td>
+            <td>定义独立的自包含内容，如博客文章、新闻故事等</td>
+          </tr>
+          <tr>
+            <td><code>&lt;section&gt;</code></td>
+            <td>节</td>
+            <td>定义文档中的节或内容组，通常有标题</td>
+          </tr>
+          <tr>
+            <td><code>&lt;aside&gt;</code></td>
+            <td>侧边栏</td>
+            <td>定义与页面内容关联性较低的内容，如侧边栏、广告等</td>
+          </tr>
+          <tr>
+            <td><code>&lt;footer&gt;</code></td>
+            <td>页脚</td>
+            <td>定义文档或节的页脚，通常包含版权信息、联系方式等</td>
+          </tr>
+          <tr>
+            <td><code>&lt;figure&gt;</code></td>
+            <td>图像容器</td>
+            <td>定义独立的内容，如图表、图片等</td>
+          </tr>
+          <tr>
+            <td><code>&lt;figcaption&gt;</code></td>
+            <td>图像标题</td>
+            <td>定义 figure 元素的标题</td>
+          </tr>
+          <tr>
+            <td><code>&lt;time&gt;</code></td>
+            <td>时间</td>
+            <td>定义日期或时间</td>
+          </tr>
+          <tr>
+            <td><code>&lt;mark&gt;</code></td>
+            <td>标记</td>
+            <td>定义被标记或高亮的文本</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- 语义化布局示例 -->
+    <div class="example-section">
+      <div class="tag-name">语义化布局示例</div>
+      <div class="tag-description">使用 HTML5 语义化标签创建的网页布局示例</div>
+      
+      <div class="code-block">&lt;!-- 基本语义化布局结构 --&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;网站标题&lt;/h1&gt;
+  &lt;/header&gt;
+  
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;关于&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;服务&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;联系&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;文章标题&lt;/h2&gt;
+      &lt;section&gt;
+        &lt;h3&gt;第一节&lt;/h3&gt;
+        &lt;p&gt;这是第一节的内容...&lt;/p&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3&gt;第二节&lt;/h3&gt;
+        &lt;p&gt;这是第二节的内容...&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/article&gt;
+    
+    &lt;aside&gt;
+      &lt;h3&gt;相关信息&lt;/h3&gt;
+      &lt;p&gt;这是侧边栏内容...&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+  
+  &lt;footer&gt;
+    &lt;p&gt;&copy; 2023 我的网站. 保留所有权利.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</div>
+      
+      <!-- 实际布局演示 -->
+      <div class="layout-demo">
+        <header>
+          <h1>网站标题</h1>
+        </header>
+        
+        <nav>
+          <ul>
+            <li><a href="#">首页</a></li>
+            <li><a href="#">关于</a></li>
+            <li><a href="#">服务</a></li>
+            <li><a href="#">联系</a></li>
+          </ul>
+        </nav>
+        
+        <main>
+          <article>
+            <h2>文章标题</h2>
+            <section>
+              <h3>第一节</h3>
+              <p>这是第一节的内容。语义化HTML使用特定的HTML标签来明确表示内容的含义和结构，而不仅仅是为了展示效果。这样做有助于搜索引擎、屏幕阅读器和其他设备更好地理解和处理网页内容。</p>
+              
+              <figure>
+                <img src="https://via.placeholder.com/400x200" alt="示例图片">
+                <figcaption>图1：这是一个示例图片</figcaption>
+              </figure>
+            </section>
+            
+            <section>
+              <h3>第二节</h3>
+              <p>这是第二节的内容。使用语义化标签不仅使代码更加清晰易读，还能提高网页的可访问性。例如，使用 <mark>mark 标签</mark> 可以高亮显示文本，使用 <time datetime="2023-09-15">2023年9月15日</time> 可以明确表示时间。</p>
+            </section>
+          </article>
+          
+          <aside>
+            <h3>相关信息</h3>
+            <p>这是侧边栏内容，通常包含与主要内容相关但不是核心部分的信息，如广告、相关链接、作者信息等。</p>
+            <ul>
+              <li>相关文章 1</li>
+              <li>相关文章 2</li>
+              <li>相关文章 3</li>
+            </ul>
+          </aside>
+        </main>
+        
+        <footer>
+          <p>&copy; 2023 我的网站. 保留所有权利.</p>
+        </footer>
+      </div>
+    </div>
+    
+    <!-- 其他语义化元素 -->
+    <div class="example-section">
+      <div class="tag-name">其他语义化元素</div>
+      <div class="tag-description">HTML5 中的其他语义化元素示例</div>
+      
+      <h3>1. &lt;time&gt; 标签</h3>
+      <div class="example-box">
+        <p>发布日期：<time datetime="2023-09-15">2023年9月15日</time></p>
+        <div class="code-block">&lt;time datetime="2023-09-15"&gt;2023年9月15日&lt;/time&gt;</div>
+      </div>
+      
+      <h3>2. &lt;mark&gt; 标签</h3>
+      <div class="example-box">
+        <p>这是一段文本，其中<mark>这部分被标记</mark>需要特别注意。</p>
+        <div class="code-block">&lt;p&gt;这是一段文本，其中&lt;mark&gt;这部分被标记&lt;/mark&gt;需要特别注意。&lt;/p&gt;</div>
+      </div>
+      
+      <h3>3. &lt;details&gt; 和 &lt;summary&gt; 标签</h3>
+      <div class="example-box">
+        <details>
+          <summary>点击查看更多信息</summary>
+          <p>这里是隐藏的详细信息，点击摘要后才会显示。</p>
+          <p>可以包含多个段落或其他HTML元素。</p>
+        </details>
+        <div class="code-block">&lt;details&gt;
+  &lt;summary&gt;点击查看更多信息&lt;/summary&gt;
+  &lt;p&gt;这里是隐藏的详细信息，点击摘要后才会显示。&lt;/p&gt;
+  &lt;p&gt;可以包含多个段落或其他HTML元素。&lt;/p&gt;
+&lt;/details&gt;</div>
+      </div>
+      
+      <h3>4. &lt;address&gt; 标签</h3>
+      <div class="example-box">
+        <address>
+          联系人：张三<br>
+          电子邮件：<a href="mailto:zhangsan@example.com">zhangsan@example.com</a><br>
+          电话：<a href="tel:+8612345678901">+86 123 4567 8901</a>
+        </address>
+        <div class="code-block">&lt;address&gt;
+  联系人：张三&lt;br&gt;
+  电子邮件：&lt;a href="mailto:zhangsan@example.com"&gt;zhangsan@example.com&lt;/a&gt;&lt;br&gt;
+  电话：&lt;a href="tel:+8612345678901"&gt;+86 123 4567 8901&lt;/a&gt;
+&lt;/address&gt;</div>
+      </div>
+    </div>
+    
+    <!-- 语义化与非语义化对比 -->
+    <div class="example-section">
+      <div class="tag-name">语义化与非语义化对比</div>
+      <div class="tag-description">对比语义化HTML和非语义化HTML的差异</div>
+      
+      <h3>非语义化HTML（使用div和span）：</h3>
+      <div class="code-block">&lt;div class="header"&gt;
+  &lt;h1&gt;网站标题&lt;/h1&gt;
+&lt;/div&gt;
+
+&lt;div class="nav"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;关于&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;div class="main-content"&gt;
+  &lt;div class="article"&gt;
+    &lt;h2&gt;文章标题&lt;/h2&gt;
+    &lt;div class="section"&gt;
+      &lt;h3&gt;第一节&lt;/h3&gt;
+      &lt;p&gt;内容...&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="sidebar"&gt;
+    &lt;h3&gt;侧边栏&lt;/h3&gt;
+    &lt;p&gt;侧边栏内容...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="footer"&gt;
+  &lt;p&gt;版权信息&lt;/p&gt;
+&lt;/div&gt;</div>
+      
+      <h3>语义化HTML（使用HTML5语义标签）：</h3>
+      <div class="code-block">&lt;header&gt;
+  &lt;h1&gt;网站标题&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;关于&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;文章标题&lt;/h2&gt;
+    &lt;section&gt;
+      &lt;h3&gt;第一节&lt;/h3&gt;
+      &lt;p&gt;内容...&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+  
+  &lt;aside&gt;
+    &lt;h3&gt;侧边栏&lt;/h3&gt;
+    &lt;p&gt;侧边栏内容...&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;版权信息&lt;/p&gt;
+&lt;/footer&gt;</div>
+      
+      <div class="note">
+        <strong>注意：</strong> 语义化HTML使用特定的标签来表达内容的含义，而非语义化HTML主要使用通用的div和span标签，依赖class或id来区分不同部分的作用。语义化HTML更有利于SEO、可访问性和代码维护。
+      </div>
+    </div>
+    
+    <!-- 浏览器兼容性 -->
+    <div class="example-section">
+      <div class="tag-name">浏览器兼容性</div>
+      <div class="tag-description">HTML5语义化标签的浏览器兼容性考虑</div>
+      
+      <p>现代浏览器（Chrome、Firefox、Safari、Edge等）都很好地支持HTML5语义化标签。但在处理旧版IE浏览器（IE9以下）时，可能需要额外的JavaScript来启用这些元素的样式。</p>
+      
+      <h3>兼容性解决方案：</h3>
+      <div class="code-block">// HTML5 Shiv 代码（放在head标签内）
+&lt;!--[if lt IE 9]&gt;
+  &lt;script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"&gt;&lt;/script&gt;
+&lt;![endif]--&gt;</div>
+      
+      <div class="note">
+        <strong>提示：</strong> 随着旧版浏览器的逐渐淘汰，这种兼容性问题变得越来越不重要。但在需要支持旧版浏览器的项目中，仍需考虑这一点。
+      </div>
+    </div>
+  </div>
+</body>
+</html>

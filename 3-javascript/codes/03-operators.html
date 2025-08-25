@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运算符</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .demo-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background-color: #f8f8f8;
+            border-left: 4px solid #0066cc;
+            padding: 10px 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .result {
+            background-color: #e9f7ef;
+            border: 1px solid #27ae60;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        input {
+            padding: 5px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript运算符</h1>
+    
+    <h2>算术运算符</h2>
+    <p>用于执行数学运算的运算符。</p>
+    
+    <table>
+        <tr>
+            <th>运算符</th>
+            <th>描述</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>+</td>
+            <td>加法</td>
+            <td>5 + 2 = 7</td>
+        </tr>
+        <tr>
+            <td>-</td>
+            <td>减法</td>
+            <td>5 - 2 = 3</td>
+        </tr>
+        <tr>
+            <td>*</td>
+            <td>乘法</td>
+            <td>5 * 2 = 10</td>
+        </tr>
+        <tr>
+            <td>/</td>
+            <td>除法</td>
+            <td>5 / 2 = 2.5</td>
+        </tr>
+        <tr>
+            <td>%</td>
+            <td>取余（模）</td>
+            <td>5 % 2 = 1</td>
+        </tr>
+        <tr>
+            <td>**</td>
+            <td>幂运算</td>
+            <td>5 ** 2 = 25</td>
+        </tr>
+        <tr>
+            <td>++</td>
+            <td>递增</td>
+            <td>let a = 5; a++; // a = 6</td>
+        </tr>
+        <tr>
+            <td>--</td>
+            <td>递减</td>
+            <td>let a = 5; a--; // a = 4</td>
+        </tr>
+    </table>
+    
+    <div class="demo-box">
+        <h3>算术运算符演示</h3>
+        <input type="number" id="num1" value="10" style="width: 60px;">
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+            <option value="%">%</option>
+            <option value="**">**</option>
+        </select>
+        <input type="number" id="num2" value="5" style="width: 60px;">
+        <button id="calculate">=</button>
+        <span id="arithmeticResult"></span>
+    </div>
+    
+    <h2>比较运算符</h2>
+    <p>用于比较两个值并返回布尔值（true或false）的运算符。</p>
+    
+    <table>
+        <tr>
+            <th>运算符</th>
+            <th>描述</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>==</td>
+            <td>等于（值相等）</td>
+            <td>5 == "5" 返回 true</td>
+        </tr>
+        <tr>
+            <td>===</td>
+            <td>严格等于（值和类型都相等）</td>
+            <td>5 === "5" 返回 false</td>
+        </tr>
+        <tr>
+            <td>!=</td>
+            <td>不等于</td>
+            <td>5 != "6" 返回 true</td>
+        </tr>
+        <tr>
+            <td>!==</td>
+            <td>严格不等于</td>
+            <td>5 !== "5" 返回 true</td>
+        </tr>
+        <tr>
+            <td>></td>
+            <td>大于</td>
+            <td>5 > 3 返回 true</td>
+        </tr>
+        <tr>
+            <td><</td>
+            <td>小于</td>
+            <td>5 < 3 返回 false</td>
+        </tr>
+        <tr>
+            <td>>=</td>
+            <td>大于或等于</td>
+            <td>5 >= 5 返回 true</td>
+        </tr>
+        <tr>
+            <td><=</td>
+            <td>小于或等于</td>
+            <td>5 <= 3 返回 false</td>
+        </tr>
+    </table>
+    
+    <div class="demo-box">
+        <h3>比较运算符演示</h3>
+        <input type="text" id="compareValue1" value="5" style="width: 60px;">
+        <select id="compareOperator">
+            <option value="==">==</option>
+            <option value="===">===</option>
+            <option value="!=">!=</option>
+            <option value="!==">!==</option>
+            <option value=">">></option>
+            <option value="<"><</option>
+            <option value=">=">>=</option>
+            <option value="<="><=</option>
+        </select>
+        <input type="text" id="compareValue2" value="5" style="width: 60px;">
+        <button id="compareValues">=</button>
+        <span id="compareResult"></span>
+    </div>
+    
+    <h2>逻辑运算符</h2>
+    <p>用于组合多个条件表达式的运算符。</p>
+    
+    <table>
+        <tr>
+            <th>运算符</th>
+            <th>描述</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>&&</td>
+            <td>逻辑与（AND）</td>
+            <td>true && false 返回 false</td>
+        </tr>
+        <tr>
+            <td>||</td>
+            <td>逻辑或（OR）</td>
+            <td>true || false 返回 true</td>
+        </tr>
+        <tr>
+            <td>!</td>
+            <td>逻辑非（NOT）</td>
+            <td>!true 返回 false</td>
+        </tr>
+    </table>
+    
+    <div class="demo-box">
+        <h3>逻辑运算符演示</h3>
+        <select id="logicValue1">
+            <option value="true">true</option>
+            <option value="false">false</option>
+        </select>
+        <select id="logicOperator">
+            <option value="&&">&&</option>
+            <option value="||">||</option>
+        </select>
+        <select id="logicValue2">
+            <option value="true">true</option>
+            <option value="false">false</option>
+        </select>
+        <button id="evaluateLogic">=</button>
+        <span id="logicResult"></span>
+        <br>
+        <button id="notOperator">逻辑非(!)</button>
+        <span id="notResult"></span>
+    </div>
+    
+    <h2>赋值运算符</h2>
+    <p>用于给变量赋值的运算符。</p>
+    
+    <table>
+        <tr>
+            <th>运算符</th>
+            <th>描述</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>=</td>
+            <td>赋值</td>
+            <td>x = 5</td>
+        </tr>
+        <tr>
+            <td>+=</td>
+            <td>加法赋值</td>
+            <td>x += 3 等同于 x = x + 3</td>
+        </tr>
+        <tr>
+            <td>-=</td>
+            <td>减法赋值</td>
+            <td>x -= 3 等同于 x = x - 3</td>
+        </tr>
+        <tr>
+            <td>*=</td>
+            <td>乘法赋值</td>
+            <td>x *= 3 等同于 x = x * 3</td>
+        </tr>
+        <tr>
+            <td>/=</td>
+            <td>除法赋值</td>
+            <td>x /= 3 等同于 x = x / 3</td>
+        </tr>
+        <tr>
+            <td>%=</td>
+            <td>取余赋值</td>
+            <td>x %= 3 等同于 x = x % 3</td>
+        </tr>
+    </table>
+    
+    <div class="demo-box">
+        <h3>赋值运算符演示</h3>
+        <p>初始值: <span id="initialValue">10</span></p>
+        <button id="plusEquals">+=5</button>
+        <button id="minusEquals">-=3</button>
+        <button id="timesEquals">*=2</button>
+        <button id="divideEquals">/=4</button>
+        <p>当前值: <span id="currentValue">10</span></p>
+        <button id="resetValue">重置</button>
+    </div>
+    
+    <h2>三元运算符</h2>
+    <p>JavaScript中唯一的一个三元运算符，用于根据条件返回不同的值。</p>
+    
+    <div class="code-box">
+        <pre><code>// 语法: 条件 ? 值1 : 值2
+// 如果条件为true，返回值1；否则返回值2
+
+let age = 20;
+let status = age >= 18 ? "成年" : "未成年";
+// status的值为 "成年"</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>三元运算符演示</h3>
+        <label>输入年龄: </label>
+        <input type="number" id="ageInput" value="16">
+        <button id="checkAge">检查</button>
+        <p id="ageResult"></p>
+    </div>
+    
+    <script>
+        // 算术运算符演示
+        document.getElementById('calculate').addEventListener('click', function() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const operator = document.getElementById('operator').value;
+            let result;
+            
+            switch(operator) {
+                case '+':
+                    result = num1 + num2;
+                    break;
+                case '-':
+                    result = num1 - num2;
+                    break;
+                case '*':
+                    result = num1 * num2;
+                    break;
+                case '/':
+                    result = num1 / num2;
+                    break;
+                case '%':
+                    result = num1 % num2;
+                    break;
+                case '**':
+                    result = num1 ** num2;
+                    break;
+            }
+            
+            document.getElementById('arithmeticResult').textContent = result;
+        });
+        
+        // 比较运算符演示
+        document.getElementById('compareValues').addEventListener('click', function() {
+            const value1 = document.getElementById('compareValue1').value;
+            const value2 = document.getElementById('compareValue2').value;
+            const operator = document.getElementById('compareOperator').value;
+            let result;
+            
+            // 尝试将输入转换为数字，如果可以的话
+            const num1 = isNaN(parseFloat(value1)) ? value1 : parseFloat(value1);
+            const num2 = isNaN(parseFloat(value2)) ? value2 : parseFloat(value2);
+            
+            switch(operator) {
+                case '==':
+                    result = num1 == num2;
+                    break;
+                case '===':
+                    result = num1 === num2;
+                    break;
+                case '!=':
+                    result = num1 != num2;
+                    break;
+                case '!==':
+                    result = num1 !== num2;
+                    break;
+                case '>':
+                    result = num1 > num2;
+                    break;
+                case '<':
+                    result = num1 < num2;
+                    break;
+                case '>=':
+                    result = num1 >= num2;
+                    break;
+                case '<=':
+                    result = num1 <= num2;
+                    break;
+            }
+            
+            document.getElementById('compareResult').textContent = result;
+            
+            // 显示类型信息
+            document.getElementById('compareResult').textContent += ` (${typeof num1} ${operator} ${typeof num2})`;
+        });
+        
+        // 逻辑运算符演示
+        document.getElementById('evaluateLogic').addEventListener('click', function() {
+            const value1 = document.getElementById('logicValue1').value === 'true';
+            const value2 = document.getElementById('logicValue2').value === 'true';
+            const operator = document.getElementById('logicOperator').value;
+            let result;
+            
+            if (operator === '&&') {
+                result = value1 && value2;
+            } else if (operator === '||') {
+                result = value1 || value2;
+            }
+            
+            document.getElementById('logicResult').textContent = result;
+        });
+        
+        document.getElementById('notOperator').addEventListener('click', function() {
+            const value1 = document.getElementById('logicValue1').value === 'true';
+            const result = !value1;
+            document.getElementById('notResult').textContent = `!${value1} = ${result}`;
+        });
+        
+        // 赋值运算符演示
+        let currentValue = 10;
+        
+        document.getElementById('plusEquals').addEventListener('click', function() {
+            currentValue += 5;
+            document.getElementById('currentValue').textContent = currentValue;
+        });
+        
+        document.getElementById('minusEquals').addEventListener('click', function() {
+            currentValue -= 3;
+            document.getElementById('currentValue').textContent = currentValue;
+        });
+        
+        document.getElementById('timesEquals').addEventListener('click', function() {
+            currentValue *= 2;
+            document.getElementById('currentValue').textContent = currentValue;
+        });
+        
+        document.getElementById('divideEquals').addEventListener('click', function() {
+            currentValue /= 4;
+            document.getElementById('currentValue').textContent = currentValue;
+        });
+        
+        document.getElementById('resetValue').addEventListener('click', function() {
+            currentValue = 10;
+            document.getElementById('currentValue').textContent = currentValue;
+        });
+        
+        // 三元运算符演示
+        document.getElementById('checkAge').addEventListener('click', function() {
+            const age = parseInt(document.getElementById('ageInput').value);
+            const status = age >= 18 ? "成年" : "未成年";
+            document.getElementById('ageResult').textContent = `年龄 ${age} 岁，状态: ${status}`;
+        });
+    </script>
+    
+    <a href="index.html" class="back-link">返回首页</a>
+</body>
+</html>

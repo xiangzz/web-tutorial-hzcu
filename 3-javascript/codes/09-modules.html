@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript模块化</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .demo-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background-color: #f8f8f8;
+            border-left: 4px solid #0066cc;
+            padding: 10px 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .result {
+            background-color: #e9f7ef;
+            border: 1px solid #27ae60;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .module-file {
+            background-color: #f0f8ff;
+            border: 1px solid #b0c4de;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .module-file h4 {
+            margin-top: 0;
+            color: #0066cc;
+            border-bottom: 1px solid #b0c4de;
+            padding-bottom: 5px;
+        }
+        .file-structure {
+            font-family: monospace;
+            background-color: #f8f8f8;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .folder {
+            margin-left: 20px;
+        }
+        .file {
+            margin-left: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript模块化</h1>
+    
+    <h2>为什么需要模块化？</h2>
+    <p>在早期的JavaScript开发中，所有代码通常都放在全局作用域中，这会导致以下问题：</p>
+    <ul>
+        <li><strong>命名冲突</strong>：不同的库或脚本可能使用相同的变量名</li>
+        <li><strong>全局作用域污染</strong>：过多的全局变量会导致代码难以维护</li>
+        <li><strong>依赖关系不明确</strong>：难以追踪代码之间的依赖关系</li>
+        <li><strong>代码组织混乱</strong>：大型应用程序的代码难以组织和管理</li>
+    </ul>
+    
+    <div class="code-box">
+        <pre><code>// 全局作用域污染示例
+var userName = "张三";
+var age = 30;
+
+function printUser() {
+    console.log(userName + ", " + age);
+}
+
+// 其他库或脚本
+var userName = "李四"; // 覆盖了之前的变量
+
+printUser(); // 输出 "李四, 30"，而不是预期的 "张三, 30"</code></pre>
+    </div>
+    
+    <p>模块化编程通过将代码分割成独立的模块，解决了这些问题，每个模块有自己的作用域，只暴露必要的接口。</p>
+    
+    <h2>模块化的发展历程</h2>
+    <ol>
+        <li><strong>立即执行函数表达式（IIFE）</strong>：早期的模块模式</li>
+        <li><strong>CommonJS</strong>：Node.js采用的模块系统</li>
+        <li><strong>AMD (Asynchronous Module Definition)</strong>：用于浏览器的异步模块加载</li>
+        <li><strong>UMD (Universal Module Definition)</strong>：兼容CommonJS和AMD</li>
+        <li><strong>ES Modules</strong>：ECMAScript官方模块系统</li>
+    </ol>
+    
+    <h3>IIFE模块模式</h3>
+    <div class="code-box">
+        <pre><code>// 使用IIFE创建模块
+var Calculator = (function() {
+    // 私有变量和函数
+    var result = 0;
+    
+    function add(a, b) {
+        return a + b;
+    }
+    
+    function subtract(a, b) {
+        return a - b;
+    }
+    
+    // 返回公共API
+    return {
+        add: add,
+        subtract: subtract,
+        getResult: function() {
+            return result;
+        },
+        calculate: function(a, b, operation) {
+            if (operation === 'add') {
+                result = add(a, b);
+            } else if (operation === 'subtract') {
+                result = subtract(a, b);
+            }
+            return result;
+        }
+    };
+})();
+
+// 使用模块
+Calculator.calculate(10, 5, 'add'); // 15
+Calculator.getResult(); // 15</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>IIFE模块模式演示</h3>
+        <div>
+            <label>数字1: </label>
+            <input type="number" id="num1" value="10">
+        </div>
+        <div>
+            <label>数字2: </label>
+            <input type="number" id="num2" value="5">
+        </div>
+        <div>
+            <label>操作: </label>
+            <select id="operation">
+                <option value="add">加法</option>
+                <option value="subtract">减法</option>
+            </select>
+        </div>
+        <button id="calculateBtn">计算</button>
+        <div id="calculatorResult" class="result"></div>
+    </div>
+    
+    <h2>CommonJS模块系统</h2>
+    <p>CommonJS是Node.js采用的模块系统，它使用<code>require()</code>导入模块，使用<code>module.exports</code>或<code>exports</code>导出模块。</p>
+    
+    <div class="module-file">
+        <h4>math.js</h4>
+        <div class="code-box">
+            <pre><code>// CommonJS模块导出
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+module.exports = {
+    add: add,
+    subtract: subtract,
+    PI: 3.14159
+};</code></pre>
+        </div>
+    </div>
+    
+    <div class="module-file">
+        <h4>utils.js</h4>
+        <div class="code-box">
+            <pre><code>// 另一种导出方式
+exports.formatNumber = function(num) {
+    return num.toFixed(2);
+};
+
+exports.randomInt = function(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+};</code></pre>
+        </div>
+    </div>
+    
+    <div class="module-file">
+        <h4>app.js</h4>
+        <div class="code-box">
+            <pre><code>// CommonJS模块导入
+const math = require('./math');
+const utils = require('./utils');
+
+const sum = math.add(5, 3);
+console.log(`5 + 3 = ${sum}`);
+
+const formattedPI = utils.formatNumber(math.PI);
+console.log(`PI ≈ ${formattedPI}`);
+
+const randomNumber = utils.randomInt(1, 10);
+console.log(`随机数: ${randomNumber}`);</code></pre>
+        </div>
+    </div>
+    
+    <h3>CommonJS特点</h3>
+    <ul>
+        <li><strong>同步加载</strong>：模块在导入时同步加载，适合服务器环境</li>
+        <li><strong>值拷贝</strong>：导入的是模块导出值的拷贝，而非引用</li>
+        <li><strong>动态加载</strong>：可以在代码执行过程中动态导入模块</li>
+        <li><strong>缓存机制</strong>：模块在第一次加载后会被缓存</li>
+    </ul>
+    
+    <h2>ES Modules (ESM)</h2>
+    <p>ES Modules是ECMAScript官方的模块系统，使用<code>import</code>导入模块，使用<code>export</code>导出模块。</p>
+    
+    <div class="module-file">
+        <h4>math.js</h4>
+        <div class="code-box">
+            <pre><code>// ES Modules导出
+
+// 命名导出
+export function add(a, b) {
+    return a + b;
+}
+
+export function subtract(a, b) {
+    return a - b;
+}
+
+export const PI = 3.14159;
+
+// 也可以在最后统一导出
+// export { add, subtract, PI };</code></pre>
+        </div>
+    </div>
+    
+    <div class="module-file">
+        <h4>utils.js</h4>
+        <div class="code-box">
+            <pre><code>// 命名导出
+export function formatNumber(num) {
+    return num.toFixed(2);
+}
+
+// 默认导出
+export default function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}</code></pre>
+        </div>
+    </div>
+    
+    <div class="module-file">
+        <h4>app.js</h4>
+        <div class="code-box">
+            <pre><code>// ES Modules导入
+
+// 导入命名导出
+import { add, subtract, PI } from './math.js';
+
+// 导入默认导出和命名导出
+import randomInt, { formatNumber } from './utils.js';
+
+// 使用别名
+import { add as addition } from './math.js';
+
+// 导入所有导出并命名为math
+import * as math from './math.js';
+
+const sum = add(5, 3);
+console.log(`5 + 3 = ${sum}`);
+
+const formattedPI = formatNumber(PI);
+console.log(`PI ≈ ${formattedPI}`);
+
+const randomNumber = randomInt(1, 10);
+console.log(`随机数: ${randomNumber}`);</code></pre>
+        </div>
+    </div>
+    
+    <h3>在浏览器中使用ES Modules</h3>
+    <div class="code-box">
+        <pre><code>&lt;!-- 在HTML中使用ES Modules --&gt;
+&lt;script type="module"&gt;
+    import { add, PI } from './math.js';
+    console.log(add(2, 3));
+    console.log(PI);
+&lt;/script&gt;
+
+&lt;!-- 也可以从外部脚本导入 --&gt;
+&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code></pre>
+    </div>
+    
+    <h3>在Node.js中使用ES Modules</h3>
+    <p>Node.js从v12开始支持ES Modules，有两种方式启用：</p>
+    <ol>
+        <li>使用<code>.mjs</code>文件扩展名</li>
+        <li>在<code>package.json</code>中设置<code>"type": "module"</code></li>
+    </ol>
+    
+    <div class="code-box">
+        <pre><code>// package.json
+{
+  "name": "my-project",
+  "version": "1.0.0",
+  "type": "module"
+}</code></pre>
+    </div>
+    
+    <h3>ES Modules特点</h3>
+    <ul>
+        <li><strong>静态结构</strong>：导入导出语句必须位于模块顶层</li>
+        <li><strong>异步加载</strong>：模块异步加载，适合浏览器环境</li>
+        <li><strong>值引用</strong>：导入的是模块导出值的引用，而非拷贝</li>
+        <li><strong>静态分析</strong>：编译时可以确定依赖关系，支持Tree Shaking</li>
+    </ul>
+    
+    <h2>CommonJS与ES Modules对比</h2>
+    <table>
+        <tr>
+            <th>特性</th>
+            <th>CommonJS</th>
+            <th>ES Modules</th>
+        </tr>
+        <tr>
+            <td>语法</td>
+            <td>require() / module.exports</td>
+            <td>import / export</td>
+        </tr>
+        <tr>
+            <td>加载方式</td>
+            <td>同步加载</td>
+            <td>异步加载</td>
+        </tr>
+        <tr>
+            <td>值传递</td>
+            <td>值拷贝</td>
+            <td>值引用</td>
+        </tr>
+        <tr>
+            <td>加载时机</td>
+            <td>运行时加载</td>
+            <td>编译时分析</td>
+        </tr>
+        <tr>
+            <td>动态导入</td>
+            <td>支持</td>
+            <td>支持 (import())</td>
+        </tr>
+        <tr>
+            <td>默认导出</td>
+            <td>module.exports = value</td>
+            <td>export default value</td>
+        </tr>
+        <tr>
+            <td>this指向</td>
+            <td>模块对象</td>
+            <td>undefined</td>
+        </tr>
+        <tr>
+            <td>循环依赖</td>
+            <td>可能导致部分导出未定义</td>
+            <td>通过引用处理得更好</td>
+        </tr>
+        <tr>
+            <td>Tree Shaking</td>
+            <td>不支持</td>
+            <td>支持</td>
+        </tr>
+        <tr>
+            <td>主要应用</td>
+            <td>Node.js</td>
+            <td>浏览器和现代Node.js</td>
+        </tr>
+    </table>
+    
+    <h2>实战案例：模块化项目结构</h2>
+    <p>下面是一个典型的模块化项目结构：</p>
+    
+    <div class="file-structure">
+        <div>project/</div>
+        <div class="folder">src/</div>
+        <div class="file">index.js (入口文件)</div>
+        <div class="folder">modules/</div>
+        <div class="file">user.js (用户模块)</div>
+        <div class="file">product.js (产品模块)</div>
+        <div class="folder">utils/</div>
+        <div class="file">formatters.js (格式化工具)</div>
+        <div class="file">validators.js (验证工具)</div>
+        <div class="folder">services/</div>
+        <div class="file">api.js (API服务)</div>
+        <div class="file">auth.js (认证服务)</div>
+        <div>package.json</div>
+    </div>
+    
+    <div class="demo-box">
+        <h3>模块化项目示例</h3>
+        <p>以下是一个简单的电子商务应用的模块结构：</p>
+        
+        <div class="module-file">
+            <h4>src/utils/formatters.js</h4>
+            <div class="code-box">
+                <pre><code>// 格式化工具模块
+export function formatPrice(price) {
+    return `¥${price.toFixed(2)}`;
+}
+
+export function formatDate(date) {
+    return new Date(date).toLocaleDateString('zh-CN');
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="module-file">
+            <h4>src/modules/product.js</h4>
+            <div class="code-box">
+                <pre><code>// 产品模块
+import { formatPrice, formatDate } from '../utils/formatters.js';
+
+export class Product {
+    constructor(id, name, price, createDate) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.createDate = createDate;
+    }
+    
+    getFormattedPrice() {
+        return formatPrice(this.price);
+    }
+    
+    getFormattedDate() {
+        return formatDate(this.createDate);
+    }
+    
+    getProductInfo() {
+        return `${this.name} - ${this.getFormattedPrice()}`;
+    }
+}
+
+export function createProduct(id, name, price) {
+    return new Product(id, name, price, new Date());
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="module-file">
+            <h4>src/modules/cart.js</h4>
+            <div class="code-box">
+                <pre><code>// 购物车模块
+import { formatPrice } from '../utils/formatters.js';
+
+export default class Cart {
+    constructor() {
+        this.items = [];
+    }
+    
+    addItem(product, quantity = 1) {
+        const existingItem = this.items.find(item => item.product.id === product.id);
+        
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            this.items.push({ product, quantity });
+        }
+    }
+    
+    removeItem(productId) {
+        this.items = this.items.filter(item => item.product.id !== productId);
+    }
+    
+    getTotalPrice() {
+        return this.items.reduce((total, item) => {
+            return total + (item.product.price * item.quantity);
+        }, 0);
+    }
+    
+    getFormattedTotalPrice() {
+        return formatPrice(this.getTotalPrice());
+    }
+    
+    getItemCount() {
+        return this.items.reduce((count, item) => count + item.quantity, 0);
+    }
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="module-file">
+            <h4>src/index.js</h4>
+            <div class="code-box">
+                <pre><code>// 应用入口文件
+import { createProduct, Product } from './modules/product.js';
+import Cart from './modules/cart.js';
+
+// 创建产品
+const laptop = createProduct(1, '笔记本电脑', 5999);
+const phone = createProduct(2, '智能手机', 3999);
+const headphones = createProduct(3, '无线耳机', 999);
+
+// 创建购物车
+const cart = new Cart();
+
+// 添加商品到购物车
+cart.addItem(laptop);
+cart.addItem(phone, 2);
+cart.addItem(headphones);
+
+// 显示购物车信息
+console.log(`购物车中有 ${cart.getItemCount()} 件商品`);
+console.log(`总价: ${cart.getFormattedTotalPrice()}`);
+
+// 显示商品信息
+console.log('购物车商品:');
+cart.items.forEach(item => {
+    console.log(`- ${item.quantity}x ${item.product.getProductInfo()}`);
+});</code></pre>
+            </div>
+        </div>
+        
+        <button id="runModuleDemo">运行模块化示例</button>
+        <div id="moduleResult" class="result"></div>
+    </div>
+    
+    <h2>Tree Shaking</h2>
+    <p>Tree Shaking是一种优化技术，用于移除JavaScript中未使用的代码。ES Modules的静态结构使得Tree Shaking成为可能。</p>
+    
+    <div class="code-box">
+        <pre><code>// utils.js - 包含多个工具函数
+export function add(a, b) { return a + b; }
+export function subtract(a, b) { return a - b; }
+export function multiply(a, b) { return a * b; }
+export function divide(a, b) { return a / b; }
+
+// app.js - 只导入需要的函数
+import { add, multiply } from './utils.js';
+
+console.log(add(2, 3));
+console.log(multiply(4, 5));
+
+// 构建工具会移除未使用的subtract和divide函数</code></pre>
+    </div>
+    
+    <h2>动态导入</h2>
+    <p>ES Modules支持动态导入，可以在需要时按需加载模块。</p>
+    
+    <div class="code-box">
+        <pre><code>// 静态导入（始终加载）
+import { add } from './math.js';
+
+// 动态导入（按需加载）
+button.addEventListener('click', async () => {
+    const { default: Chart } = await import('./chart.js');
+    const chart = new Chart();
+    chart.render('#container');
+});</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>动态导入演示</h3>
+        <button id="loadChartModule">加载图表模块</button>
+        <div id="chartContainer" style="height: 200px; margin-top: 10px;"></div>
+        <div id="dynamicImportResult" class="result"></div>
+    </div>
+    
+    <script>
+        // IIFE模块模式演示
+        var Calculator = (function() {
+            // 私有变量和函数
+            var result = 0;
+            
+            function add(a, b) {
+                return a + b;
+            }
+            
+            function subtract(a, b) {
+                return a - b;
+            }
+            
+            // 返回公共API
+            return {
+                add: add,
+                subtract: subtract,
+                getResult: function() {
+                    return result;
+                },
+                calculate: function(a, b, operation) {
+                    if (operation === 'add') {
+                        result = add(a, b);
+                    } else if (operation === 'subtract') {
+                        result = subtract(a, b);
+                    }
+                    return result;
+                }
+            };
+        })();
+        
+        document.getElementById('calculateBtn').addEventListener('click', function() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const operation = document.getElementById('operation').value;
+            
+            const result = Calculator.calculate(num1, num2, operation);
+            
+            document.getElementById('calculatorResult').innerHTML = 
+                `<p>计算结果: ${result}</p>
+                <p>保存的结果: ${Calculator.getResult()}</p>`;
+        });
+        
+        // 模块化项目示例
+        document.getElementById('runModuleDemo').addEventListener('click', function() {
+            // 模拟模块化项目
+            // formatters.js
+            function formatPrice(price) {
+                return `¥${price.toFixed(2)}`;
+            }
+            
+            function formatDate(date) {
+                return new Date(date).toLocaleDateString('zh-CN');
+            }
+            
+            // Product类
+            class Product {
+                constructor(id, name, price, createDate) {
+                    this.id = id;
+                    this.name = name;
+                    this.price = price;
+                    this.createDate = createDate;
+                }
+                
+                getFormattedPrice() {
+                    return formatPrice(this.price);
+                }
+                
+                getFormattedDate() {
+                    return formatDate(this.createDate);
+                }
+                
+                getProductInfo() {
+                    return `${this.name} - ${this.getFormattedPrice()}`;
+                }
+            }
+            
+            function createProduct(id, name, price) {
+                return new Product(id, name, price, new Date());
+            }
+            
+            // Cart类
+            class Cart {
+                constructor() {
+                    this.items = [];
+                }
+                
+                addItem(product, quantity = 1) {
+                    const existingItem = this.items.find(item => item.product.id === product.id);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += quantity;
+                    } else {
+                        this.items.push({ product, quantity });
+                    }
+                }
+                
+                removeItem(productId) {
+                    this.items = this.items.filter(item => item.product.id !== productId);
+                }
+                
+                getTotalPrice() {
+                    return this.items.reduce((total, item) => {
+                        return total + (item.product.price * item.quantity);
+                    }, 0);
+                }
+                
+                getFormattedTotalPrice() {
+                    return formatPrice(this.getTotalPrice());
+                }
+                
+                getItemCount() {
+                    return this.items.reduce((count, item) => count + item.quantity, 0);
+                }
+            }
+            
+            // 创建产品
+            const laptop = createProduct(1, '笔记本电脑', 5999);
+            const phone = createProduct(2, '智能手机', 3999);
+            const headphones = createProduct(3, '无线耳机', 999);
+            
+            // 创建购物车
+            const cart = new Cart();
+            
+            // 添加商品到购物车
+            cart.addItem(laptop);
+            cart.addItem(phone, 2);
+            cart.addItem(headphones);
+            
+            // 显示结果
+            let result = `<h4>购物车信息</h4>`;
+            result += `<p>购物车中有 ${cart.getItemCount()} 件商品</p>`;
+            result += `<p>总价: ${cart.getFormattedTotalPrice()}</p>`;
+            
+            result += `<h4>购物车商品:</h4><ul>`;
+            cart.items.forEach(item => {
+                result += `<li>${item.quantity}x ${item.product.getProductInfo()}</li>`;
+            });
+            result += `</ul>`;
+            
+            document.getElementById('moduleResult').innerHTML = result;
+        });
+        
+        // 动态导入演示
+        document.getElementById('loadChartModule').addEventListener('click', function() {
+            const resultDiv = document.getElementById('dynamicImportResult');
+            const chartContainer = document.getElementById('chartContainer');
+            
+            resultDiv.innerHTML = `<p>正在动态加载图表模块...</p>`;
+            
+            // 模拟动态导入
+            setTimeout(() => {
+                // 模拟图表模块
+                const ChartModule = {
+                    Chart: class Chart {
+                        constructor(options = {}) {
+                            this.options = {
+                                title: options.title || '示例图表',
+                                data: options.data || [12, 19, 3, 5, 2, 3],
+                                colors: options.colors || ['#3498db', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6', '#1abc9c']
+                            };
+                        }
+                        
+                        render(container) {
+                            const element = typeof container === 'string' ? 
+                                document.querySelector(container) : container;
+                                
+                            if (!element) return false;
+                            
+                            element.innerHTML = '';
+                            element.style.display = 'flex';
+                            element.style.alignItems = 'flex-end';
+                            element.style.justifyContent = 'space-around';
+                            element.style.padding = '10px';
+                            element.style.backgroundColor = '#f8f9fa';
+                            element.style.borderRadius = '5px';
+                            
+                            const title = document.createElement('div');
+                            title.textContent = this.options.title;
+                            title.style.position = 'absolute';
+                            title.style.top = '5px';
+                            title.style.left = '50%';
+                            title.style.transform = 'translateX(-50%)';
+                            title.style.fontWeight = 'bold';
+                            
+                            element.style.position = 'relative';
+                            element.appendChild(title);
+                            
+                            const maxValue = Math.max(...this.options.data);
+                            
+                            this.options.data.forEach((value, index) => {
+                                const bar = document.createElement('div');
+                                const height = (value / maxValue) * 150;
+                                
+                                bar.style.width = '30px';
+                                bar.style.height = `${height}px`;
+                                bar.style.backgroundColor = this.options.colors[index % this.options.colors.length];
+                                bar.style.marginTop = '30px';
+                                bar.style.position = 'relative';
+                                
+                                const label = document.createElement('div');
+                                label.textContent = value;
+                                label.style.position = 'absolute';
+                                label.style.top = '-20px';
+                                label.style.left = '50%';
+                                label.style.transform = 'translateX(-50%)';
+                                label.style.fontSize = '12px';
+                                
+                                bar.appendChild(label);
+                                element.appendChild(bar);
+                            });
+                            
+                            return true;
+                        }
+                    }
+                };
+                
+                resultDiv.innerHTML = `<p>图表模块加载成功！</p>`;
+                
+                // 使用加载的模块
+                const chart = new ChartModule.Chart({
+                    title: '月度销售数据',
+                    data: [30, 45, 25, 60, 20, 65],
+                    colors: ['#3498db', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6', '#1abc9c']
+                });
+                
+                chart.render(chartContainer);
+                
+                resultDiv.innerHTML += `<p>图表渲染完成！</p>`;
+            }, 1500);
+        });
+    </script>
+    
+    <a href="index.html" class="back-link">返回首页</a>
+</body>
+</html>

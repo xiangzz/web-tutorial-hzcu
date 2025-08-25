@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS选择器演示</title>
+  <style>
+    /* 通用样式 */
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .demo-section {
+      margin-bottom: 30px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+    
+    /* 1. 基本选择器 */
+    /* 元素选择器 */
+    p {
+      margin: 10px 0;
+    }
+    
+    /* ID选择器 */
+    #unique-element {
+      background-color: #ffecb3;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    
+    /* 类选择器 */
+    .highlight {
+      background-color: #e6f7ff;
+      padding: 5px;
+      border-radius: 3px;
+    }
+    
+    /* 通用选择器 */
+    .universal-demo * {
+      border: 1px dashed #ccc;
+      margin: 5px;
+      padding: 5px;
+    }
+    
+    /* 2. 组合选择器 */
+    /* 后代选择器 */
+    .descendant-demo p {
+      background-color: #f9f9f9;
+    }
+    
+    /* 子选择器 */
+    .child-demo > p {
+      background-color: #e6fffb;
+    }
+    
+    /* 相邻兄弟选择器 */
+    .adjacent-demo h4 + p {
+      background-color: #fff0f6;
+    }
+    
+    /* 通用兄弟选择器 */
+    .sibling-demo h4 ~ p {
+      background-color: #f9f0ff;
+    }
+    
+    /* 3. 属性选择器 */
+    /* 存在属性 */
+    [title] {
+      text-decoration: underline;
+      cursor: help;
+    }
+    
+    /* 精确属性值 */
+    [type="text"] {
+      border: 2px solid #91d5ff;
+      padding: 5px;
+      border-radius: 3px;
+    }
+    
+    /* 属性值开头 */
+    [class^="attr-"] {
+      font-weight: bold;
+    }
+    
+    /* 属性值结尾 */
+    [class$="-demo"] {
+      font-style: italic;
+    }
+    
+    /* 属性值包含 */
+    [class*="highlight"] {
+      color: #1890ff;
+    }
+    
+    /* 4. 伪类选择器 */
+    /* 状态伪类 */
+    .pseudo-demo a:link {
+      color: #1890ff;
+    }
+    
+    .pseudo-demo a:visited {
+      color: #722ed1;
+    }
+    
+    .pseudo-demo a:hover {
+      color: #096dd9;
+      text-decoration: none;
+    }
+    
+    .pseudo-demo a:active {
+      color: #f5222d;
+    }
+    
+    /* 结构伪类 */
+    .structure-demo p:first-child {
+      font-weight: bold;
+    }
+    
+    .structure-demo p:last-child {
+      font-style: italic;
+    }
+    
+    .structure-demo p:nth-child(odd) {
+      background-color: #f0f0f0;
+    }
+    
+    .structure-demo p:nth-child(even) {
+      background-color: #ffffff;
+    }
+    
+    /* 5. 伪元素选择器 */
+    .pseudo-element-demo p::first-line {
+      font-weight: bold;
+      color: #1890ff;
+    }
+    
+    .pseudo-element-demo p::first-letter {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #f5222d;
+    }
+    
+    .pseudo-element-demo .quote::before {
+      content: "\201C";
+      font-size: 2em;
+      color: #bfbfbf;
+    }
+    
+    .pseudo-element-demo .quote::after {
+      content: "\201D";
+      font-size: 2em;
+      color: #bfbfbf;
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS选择器演示</h1>
+  
+  <!-- 1. 基本选择器 -->
+  <div class="demo-section">
+    <h2>1. 基本选择器</h2>
+    
+    <h3>元素选择器</h3>
+    <p>这是一个段落，使用元素选择器 <code>p { }</code> 设置样式。</p>
+    
+    <h3>ID选择器</h3>
+    <div id="unique-element">这个元素有唯一ID，使用ID选择器 <code>#unique-element { }</code> 设置样式。</div>
+    
+    <h3>类选择器</h3>
+    <p>这个段落中有<span class="highlight">高亮文本</span>，使用类选择器 <code>.highlight { }</code> 设置样式。</p>
+    
+    <h3>通用选择器</h3>
+    <div class="universal-demo">
+      <p>通用选择器 <code>* { }</code> 会选择所有元素。</p>
+      <div>这个<span>嵌套元素</span>也会被选中。</div>
+    </div>
+  </div>
+  
+  <!-- 2. 组合选择器 -->
+  <div class="demo-section">
+    <h2>2. 组合选择器</h2>
+    
+    <h3>后代选择器</h3>
+    <div class="descendant-demo">
+      <p>这个段落是div的后代，使用后代选择器 <code>.descendant-demo p { }</code> 设置样式。</p>
+      <div>
+        <p>这个段落是div的间接后代，也会被选中。</p>
+      </div>
+    </div>
+    
+    <h3>子选择器</h3>
+    <div class="child-demo">
+      <p>这个段落是div的直接子元素，使用子选择器 <code>.child-demo > p { }</code> 设置样式。</p>
+      <div>
+        <p>这个段落不是直接子元素，不会被选中。</p>
+      </div>
+    </div>
+    
+    <h3>相邻兄弟选择器</h3>
+    <div class="adjacent-demo">
+      <h4>标题</h4>
+      <p>这个段落紧跟在h4后面，使用相邻兄弟选择器 <code>.adjacent-demo h4 + p { }</code> 设置样式。</p>
+      <p>这个段落不是紧跟在h4后面，不会被选中。</p>
+    </div>
+    
+    <h3>通用兄弟选择器</h3>
+    <div class="sibling-demo">
+      <h4>标题</h4>
+      <p>这个段落在h4后面，使用通用兄弟选择器 <code>.sibling-demo h4 ~ p { }</code> 设置样式。</p>
+      <p>这个段落也在h4后面，也会被选中。</p>
+    </div>
+  </div>
+  
+  <!-- 3. 属性选择器 -->
+  <div class="demo-section">
+    <h2>3. 属性选择器</h2>
+    
+    <p title="这是一个提示">这个段落有title属性，使用属性选择器 <code>[title] { }</code> 设置样式。</p>
+    
+    <p>输入框使用精确属性值选择器 <code>[type="text"] { }</code>：<input type="text" placeholder="输入文本"></p>
+    
+    <p class="attr-prefix">这个段落的class以"attr-"开头，使用属性值开头选择器 <code>[class^="attr-"] { }</code> 设置样式。</p>
+    
+    <p class="suffix-demo">这个段落的class以"-demo"结尾，使用属性值结尾选择器 <code>[class$="-demo"] { }</code> 设置样式。</p>
+    
+    <p class="text-highlight-example">这个段落的class包含"highlight"，使用属性值包含选择器 <code>[class*="highlight"] { }</code> 设置样式。</p>
+  </div>
+  
+  <!-- 4. 伪类选择器 -->
+  <div class="demo-section">
+    <h2>4. 伪类选择器</h2>
+    
+    <h3>状态伪类</h3>
+    <div class="pseudo-demo">
+      <p>链接状态：<a href="#">未访问链接</a> | <a href="https://www.example.com">已访问链接</a></p>
+      <p>鼠标悬停在链接上可以看到 <code>:hover</code> 效果，点击时可以看到 <code>:active</code> 效果。</p>
+    </div>
+    
+    <h3>结构伪类</h3>
+    <div class="structure-demo">
+      <p>第一个子元素 (:first-child)</p>
+      <p>第二个子元素 (nth-child(2))</p>
+      <p>第三个子元素 (nth-child(3))</p>
+      <p>第四个子元素 (nth-child(4))</p>
+      <p>最后一个子元素 (:last-child)</p>
+    </div>
+  </div>
+  
+  <!-- 5. 伪元素选择器 -->
+  <div class="demo-section pseudo-element-demo">
+    <h2>5. 伪元素选择器</h2>
+    
+    <p>这个段落的第一行使用 <code>::first-line</code> 设置样式，第一个字母使用 <code>::first-letter</code> 设置样式。这是一个很长的段落，目的是为了演示first-line伪元素的效果。当你调整浏览器窗口大小时，第一行的内容会随之变化。</p>
+    
+    <p class="quote">这是一段引用文本，使用 <code>::before</code> 和 <code>::after</code> 添加引号。</p>
+  </div>
+  
+  <div class="demo-section">
+    <h2>CSS选择器优先级</h2>
+    <p>当多个选择器应用于同一元素时，浏览器根据以下规则确定优先级：</p>
+    <ol>
+      <li>!important 声明 > 内联样式 > ID选择器 > 类选择器 > 元素选择器</li>
+      <li>相同优先级的选择器，后定义的覆盖先定义的</li>
+      <li>更具体的选择器优先级更高</li>
+    </ol>
+    <p>优先级计算方法：</p>
+    <ul>
+      <li>内联样式：1000分</li>
+      <li>每个ID选择器：100分</li>
+      <li>每个类选择器、属性选择器、伪类：10分</li>
+      <li>每个元素选择器、伪元素：1分</li>
+    </ul>
+  </div>
+</body>
+</html>

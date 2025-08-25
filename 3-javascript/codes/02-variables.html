@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>变量与数据类型</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .demo-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background-color: #f8f8f8;
+            border-left: 4px solid #0066cc;
+            padding: 10px 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .result {
+            background-color: #e9f7ef;
+            border: 1px solid #27ae60;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .type-demo {
+            margin-bottom: 10px;
+            padding: 5px;
+            border-bottom: 1px dashed #ccc;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>变量与数据类型</h1>
+    
+    <h2>变量声明</h2>
+    <p>JavaScript中有三种声明变量的方式：var、let和const</p>
+    
+    <div class="code-box">
+        <pre><code>// var - 函数作用域，可以重复声明，可以先使用后声明（变量提升）
+var name = "张三";
+var age = 25;
+var name = "李四"; // 可以重复声明
+
+// let - 块级作用域，不能重复声明，不能先使用后声明
+let city = "北京";
+// let city = "上海"; // 错误：不能重复声明
+
+// const - 块级作用域，声明常量，必须初始化，不能重新赋值
+const PI = 3.14159;
+// PI = 3.14; // 错误：不能重新赋值</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>var、let、const的区别演示</h3>
+        <button id="varDemo">var作用域演示</button>
+        <button id="letDemo">let作用域演示</button>
+        <button id="constDemo">const特性演示</button>
+        <div id="scopeResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <h2>JavaScript的数据类型</h2>
+    <p>JavaScript有7种基本数据类型和1种引用数据类型：</p>
+    
+    <table>
+        <tr>
+            <th>类型</th>
+            <th>描述</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>Number</td>
+            <td>数字（整数和浮点数）</td>
+            <td>42, 3.14</td>
+        </tr>
+        <tr>
+            <td>String</td>
+            <td>字符串</td>
+            <td>"Hello", 'World'</td>
+        </tr>
+        <tr>
+            <td>Boolean</td>
+            <td>布尔值</td>
+            <td>true, false</td>
+        </tr>
+        <tr>
+            <td>Undefined</td>
+            <td>未定义</td>
+            <td>undefined</td>
+        </tr>
+        <tr>
+            <td>Null</td>
+            <td>空值</td>
+            <td>null</td>
+        </tr>
+        <tr>
+            <td>Symbol</td>
+            <td>唯一且不可变的数据类型</td>
+            <td>Symbol('description')</td>
+        </tr>
+        <tr>
+            <td>BigInt</td>
+            <td>任意精度整数</td>
+            <td>9007199254740991n</td>
+        </tr>
+        <tr>
+            <td>Object</td>
+            <td>对象（引用类型）</td>
+            <td>{}, [], function(){}</td>
+        </tr>
+    </table>
+    
+    <div class="demo-box">
+        <h3>数据类型演示</h3>
+        <div class="type-demo">
+            <button id="checkNumber">Number类型</button>
+            <div id="numberResult" style="display: inline-block; margin-left: 10px;"></div>
+        </div>
+        <div class="type-demo">
+            <button id="checkString">String类型</button>
+            <div id="stringResult" style="display: inline-block; margin-left: 10px;"></div>
+        </div>
+        <div class="type-demo">
+            <button id="checkBoolean">Boolean类型</button>
+            <div id="booleanResult" style="display: inline-block; margin-left: 10px;"></div>
+        </div>
+        <div class="type-demo">
+            <button id="checkUndefined">Undefined类型</button>
+            <div id="undefinedResult" style="display: inline-block; margin-left: 10px;"></div>
+        </div>
+        <div class="type-demo">
+            <button id="checkNull">Null类型</button>
+            <div id="nullResult" style="display: inline-block; margin-left: 10px;"></div>
+        </div>
+        <div class="type-demo">
+            <button id="checkObject">Object类型</button>
+            <div id="objectResult" style="display: inline-block; margin-left: 10px;"></div>
+        </div>
+    </div>
+    
+    <h2>类型转换</h2>
+    <p>JavaScript中的类型转换可以是显式的（手动转换）或隐式的（自动转换）。</p>
+    
+    <div class="code-box">
+        <pre><code>// 显式转换
+String(123);      // "123"
+Number("123");    // 123
+Boolean(1);       // true
+
+// 隐式转换
+"123" + 456;      // "123456" (字符串连接)
+"123" - 23;       // 100 (数字减法)
+1 == "1";         // true (宽松相等)
+1 === "1";        // false (严格相等)</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>类型转换演示</h3>
+        <button id="explicitConversion">显式转换</button>
+        <button id="implicitConversion">隐式转换</button>
+        <div id="conversionResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <script>
+        // var、let、const演示
+        document.getElementById('varDemo').addEventListener('click', function() {
+            var x = 10;
+            if (true) {
+                var x = 20; // 同一个变量
+                document.getElementById('scopeResult').innerHTML = '在if块内，x = ' + x;
+            }
+            document.getElementById('scopeResult').style.display = 'block';
+            document.getElementById('scopeResult').innerHTML += '<br>在if块外，x = ' + x + ' (var没有块级作用域，值被覆盖)';
+        });
+        
+        document.getElementById('letDemo').addEventListener('click', function() {
+            let y = 10;
+            if (true) {
+                let y = 20; // 不同的变量
+                document.getElementById('scopeResult').innerHTML = '在if块内，y = ' + y;
+            }
+            document.getElementById('scopeResult').style.display = 'block';
+            document.getElementById('scopeResult').innerHTML += '<br>在if块外，y = ' + y + ' (let有块级作用域，值不受影响)';
+        });
+        
+        document.getElementById('constDemo').addEventListener('click', function() {
+            try {
+                const PI = 3.14159;
+                // PI = 3.14; // 这会导致错误
+                document.getElementById('scopeResult').style.display = 'block';
+                document.getElementById('scopeResult').innerHTML = 'const声明的常量值: ' + PI;
+                
+                // 但const对象的属性可以修改
+                const person = { name: "张三" };
+                person.name = "李四"; // 这是允许的
+                document.getElementById('scopeResult').innerHTML += '<br>const对象的属性可以修改: ' + JSON.stringify(person);
+            } catch (e) {
+                document.getElementById('scopeResult').style.display = 'block';
+                document.getElementById('scopeResult').innerHTML = '错误: ' + e.message;
+            }
+        });
+        
+        // 数据类型演示
+        document.getElementById('checkNumber').addEventListener('click', function() {
+            const num1 = 42;
+            const num2 = 3.14;
+            const num3 = NaN;
+            const num4 = Infinity;
+            document.getElementById('numberResult').textContent = 
+                `整数: ${num1}, 类型: ${typeof num1} | ` +
+                `浮点数: ${num2}, 类型: ${typeof num2} | ` +
+                `NaN: ${num3}, 类型: ${typeof num3} | ` +
+                `Infinity: ${num4}, 类型: ${typeof num4}`;
+        });
+        
+        document.getElementById('checkString').addEventListener('click', function() {
+            const str1 = "双引号";
+            const str2 = '单引号';
+            const str3 = `模板字符串，可以包含变量: ${10 + 20}`;
+            document.getElementById('stringResult').textContent = 
+                `${str1}, 类型: ${typeof str1} | ` +
+                `${str2}, 类型: ${typeof str2} | ` +
+                `${str3}, 类型: ${typeof str3}`;
+        });
+        
+        document.getElementById('checkBoolean').addEventListener('click', function() {
+            const bool1 = true;
+            const bool2 = false;
+            document.getElementById('booleanResult').textContent = 
+                `${bool1}, 类型: ${typeof bool1} | ` +
+                `${bool2}, 类型: ${typeof bool2}`;
+        });
+        
+        document.getElementById('checkUndefined').addEventListener('click', function() {
+            let undef;
+            document.getElementById('undefinedResult').textContent = 
+                `未赋值的变量: ${undef}, 类型: ${typeof undef}`;
+        });
+        
+        document.getElementById('checkNull').addEventListener('click', function() {
+            const nullValue = null;
+            document.getElementById('nullResult').textContent = 
+                `null值: ${nullValue}, 类型: ${typeof nullValue} (注意: typeof null 返回 'object' 是JavaScript的一个历史遗留bug)`;
+        });
+        
+        document.getElementById('checkObject').addEventListener('click', function() {
+            const obj = { name: "张三", age: 25 };
+            const arr = [1, 2, 3];
+            const func = function() { return "这是一个函数"; };
+            document.getElementById('objectResult').textContent = 
+                `对象: ${JSON.stringify(obj)}, 类型: ${typeof obj} | ` +
+                `数组: ${JSON.stringify(arr)}, 类型: ${typeof arr} | ` +
+                `函数: ${func}, 类型: ${typeof func}`;
+        });
+        
+        // 类型转换演示
+        document.getElementById('explicitConversion').addEventListener('click', function() {
+            const num = 123;
+            const str = "456";
+            const bool = 1;
+            
+            document.getElementById('conversionResult').style.display = 'block';
+            document.getElementById('conversionResult').innerHTML = 
+                `Number转String: ${num} → ${String(num)}, 类型: ${typeof String(num)}<br>` +
+                `String转Number: ${str} → ${Number(str)}, 类型: ${typeof Number(str)}<br>` +
+                `Number转Boolean: ${bool} → ${Boolean(bool)}, 类型: ${typeof Boolean(bool)}<br>` +
+                `空字符串转Boolean: "" → ${Boolean("")}, 类型: ${typeof Boolean("")}`;
+        });
+        
+        document.getElementById('implicitConversion').addEventListener('click', function() {
+            document.getElementById('conversionResult').style.display = 'block';
+            document.getElementById('conversionResult').innerHTML = 
+                `"123" + 456 = ${'123' + 456} (字符串连接)<br>` +
+                `"123" - 23 = ${'123' - 23} (数字减法)<br>` +
+                `1 == "1" = ${1 == "1"} (宽松相等)<br>` +
+                `1 === "1" = ${1 === "1"} (严格相等)<br>` +
+                `true + 1 = ${true + 1} (true转换为1)<br>` +
+                `false + 1 = ${false + 1} (false转换为0)`;
+        });
+    </script>
+    
+    <a href="index.html" class="back-link">返回首页</a>
+</body>
+</html>

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对象和数组</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .demo-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background-color: #f8f8f8;
+            border-left: 4px solid #0066cc;
+            padding: 10px 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .result {
+            background-color: #e9f7ef;
+            border: 1px solid #27ae60;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        input, select, textarea {
+            padding: 5px;
+            margin: 5px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        #arrayOutput, #objectOutput {
+            min-height: 100px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript对象和数组</h1>
+    
+    <h2>对象</h2>
+    <p>对象是JavaScript中的复合数据类型，用于存储多个相关属性和方法。</p>
+    
+    <h3>创建对象</h3>
+    <div class="code-box">
+        <pre><code>// 对象字面量语法
+const person = {
+    name: "张三",
+    age: 30,
+    job: "工程师",
+    greet: function() {
+        return "你好，我是" + this.name;
+    }
+};
+
+// 使用构造函数
+function Person(name, age, job) {
+    this.name = name;
+    this.age = age;
+    this.job = job;
+    this.greet = function() {
+        return "你好，我是" + this.name;
+    };
+}
+
+const person2 = new Person("李四", 25, "设计师");</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>创建对象演示</h3>
+        <div>
+            <label>姓名: </label>
+            <input type="text" id="personName" value="张三">
+        </div>
+        <div>
+            <label>年龄: </label>
+            <input type="number" id="personAge" value="30">
+        </div>
+        <div>
+            <label>职业: </label>
+            <input type="text" id="personJob" value="工程师">
+        </div>
+        <div>
+            <button id="createObjectLiteral">使用对象字面量创建</button>
+            <button id="createConstructor">使用构造函数创建</button>
+        </div>
+        <div id="objectOutput" class="result"></div>
+    </div>
+    
+    <h3>访问对象属性</h3>
+    <div class="code-box">
+        <pre><code>// 点符号
+person.name;      // "张三"
+person.age;       // 30
+
+// 方括号符号
+person["name"];   // "张三"
+person["age"];    // 30
+
+// 调用方法
+person.greet();   // "你好，我是张三"</code></pre>
+    </div>
+    
+    <h3>对象方法</h3>
+    <table>
+        <tr>
+            <th>方法</th>
+            <th>描述</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>Object.keys()</td>
+            <td>返回对象自身可枚举属性的名称数组</td>
+            <td>Object.keys(person) // ["name", "age", "job", "greet"]</td>
+        </tr>
+        <tr>
+            <td>Object.values()</td>
+            <td>返回对象自身可枚举属性的值数组</td>
+            <td>Object.values(person) // ["张三", 30, "工程师", function]</td>
+        </tr>
+        <tr>
+            <td>Object.entries()</td>
+            <td>返回对象自身可枚举属性的[key, value]数组</td>
+            <td>Object.entries(person) // [["name", "张三"], ["age", 30], ...]</td>
+        </tr>
+        <tr>
+            <td>Object.assign()</td>
+            <td>将一个或多个源对象的属性复制到目标对象</td>
+            <td>Object.assign({}, person, {city: "北京"}) // 创建带有city属性的新对象</td>
+        </tr>
+    </table>
+    
+    <div class="demo-box">
+        <h3>对象方法演示</h3>
+        <div id="objectMethodsDemo">
+            <button id="showKeys">Object.keys()</button>
+            <button id="showValues">Object.values()</button>
+            <button id="showEntries">Object.entries()</button>
+            <button id="useAssign">Object.assign()</button>
+        </div>
+        <div id="objectMethodsOutput" class="result"></div>
+    </div>
+    
+    <h3>ES6对象增强</h3>
+    <div class="code-box">
+        <pre><code>// 属性简写
+const name = "王五";
+const age = 35;
+const person = { name, age }; // 等同于 { name: name, age: age }
+
+// 方法简写
+const person = {
+    name: "王五",
+    greet() { // 等同于 greet: function() { ... }
+        return "你好，我是" + this.name;
+    }
+};
+
+// 计算属性名
+const propName = "job";
+const person = {
+    name: "王五",
+    [propName]: "医生" // 等同于 job: "医生"
+};</code></pre>
+    </div>
+    
+    <h2>数组</h2>
+    <p>数组是JavaScript中用于存储多个值的有序集合。</p>
+    
+    <h3>创建数组</h3>
+    <div class="code-box">
+        <pre><code>// 数组字面量语法
+const fruits = ["苹果", "香蕉", "橙子"];
+
+// 使用Array构造函数
+const numbers = new Array(1, 2, 3, 4, 5);
+
+// 创建特定长度的空数组
+const emptyArray = new Array(5); // 创建长度为5的空数组</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>创建数组演示</h3>
+        <div>
+            <label>输入多个值（用逗号分隔）: </label>
+            <input type="text" id="arrayValues" value="苹果,香蕉,橙子,葡萄">
+        </div>
+        <div>
+            <button id="createArrayLiteral">使用数组字面量创建</button>
+            <button id="createArrayConstructor">使用Array构造函数创建</button>
+        </div>
+        <div id="arrayOutput" class="result"></div>
+    </div>
+    
+    <h3>访问数组元素</h3>
+    <div class="code-box">
+        <pre><code>const fruits = ["苹果", "香蕉", "橙子"];
+
+// 使用索引访问（索引从0开始）
+fruits[0]; // "苹果"
+fruits[1]; // "香蕉"
+fruits[2]; // "橙子"
+
+// 获取数组长度
+fruits.length; // 3</code></pre>
+    </div>
+    
+    <h3>常用数组方法</h3>
+    <table>
+        <tr>
+            <th>方法</th>
+            <th>描述</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>push()</td>
+            <td>在数组末尾添加一个或多个元素，返回新长度</td>
+            <td>fruits.push("葡萄") // 返回4，fruits变为["苹果", "香蕉", "橙子", "葡萄"]</td>
+        </tr>
+        <tr>
+            <td>pop()</td>
+            <td>移除并返回数组的最后一个元素</td>
+            <td>fruits.pop() // 返回"葡萄"，fruits变为["苹果", "香蕉", "橙子"]</td>
+        </tr>
+        <tr>
+            <td>unshift()</td>
+            <td>在数组开头添加一个或多个元素，返回新长度</td>
+            <td>fruits.unshift("梨") // 返回4，fruits变为["梨", "苹果", "香蕉", "橙子"]</td>
+        </tr>
+        <tr>
+            <td>shift()</td>
+            <td>移除并返回数组的第一个元素</td>
+            <td>fruits.shift() // 返回"梨"，fruits变为["苹果", "香蕉", "橙子"]</td>
+        </tr>
+        <tr>
+            <td>concat()</td>
+            <td>合并两个或多个数组，返回新数组</td>
+            <td>fruits.concat(["葡萄", "西瓜"]) // 返回["苹果", "香蕉", "橙子", "葡萄", "西瓜"]</td>
+        </tr>
+        <tr>
+            <td>slice()</td>
+            <td>提取数组的一部分，返回新数组</td>
+            <td>fruits.slice(1, 3) // 返回["香蕉", "橙子"]</td>
+        </tr>
+        <tr>
+            <td>splice()</td>
+            <td>添加/删除数组中的元素</td>
+            <td>fruits.splice(1, 1, "梨") // 返回["香蕉"]，fruits变为["苹果", "梨", "橙子"]</td>
+        </tr>
+        <tr>
+            <td>indexOf()</td>
+            <td>返回数组中第一个匹配元素的索引</td>
+            <td>fruits.indexOf("香蕉") // 返回1</td>
+        </tr>
+        <tr>
+            <td>join()</td>
+            <td>将数组的所有元素连接成一个字符串</td>
+            <td>fruits.join(", ") // 返回"苹果, 香蕉, 橙子"</td>
+        </tr>
+    </table>
+    
+    <div class="demo-box">
+        <h3>数组方法演示</h3>
+        <div>
+            <select id="arrayMethod">
+                <option value="push">push()</option>
+                <option value="pop">pop()</option>
+                <option value="unshift">unshift()</option>
+                <option value="shift">shift()</option>
+                <option value="concat">concat()</option>
+                <option value="slice">slice()</option>
+                <option value="splice">splice()</option>
+                <option value="indexOf">indexOf()</option>
+                <option value="join">join()</option>
+            </select>
+            <input type="text" id="methodParam" placeholder="参数（如需要）">
+            <button id="executeMethod">执行</button>
+        </div>
+        <div>
+            <p>当前数组: <span id="currentArray">["苹果", "香蕉", "橙子"]</span></p>
+            <button id="resetArray">重置数组</button>
+        </div>
+        <div id="methodResult" class="result"></div>
+    </div>
+    
+    <h3>ES6数组方法</h3>
+    <table>
+        <tr>
+            <th>方法</th>
+            <th>描述</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>forEach()</td>
+            <td>对数组的每个元素执行一次给定的函数</td>
+            <td>fruits.forEach(fruit => console.log(fruit))</td>
+        </tr>
+        <tr>
+            <td>map()</td>
+            <td>创建一个新数组，其结果是对每个元素调用函数的结果</td>
+            <td>fruits.map(fruit => fruit.toUpperCase()) // ["苹果", "香蕉", "橙子"] => ["苹果", "香蕉", "橙子"]</td>
+        </tr>
+        <tr>
+            <td>filter()</td>
+            <td>创建一个新数组，包含通过所提供函数测试的所有元素</td>
+            <td>fruits.filter(fruit => fruit.length > 2) // 返回["苹果", "香蕉", "橙子"]</td>
+        </tr>
+        <tr>
+            <td>find()</td>
+            <td>返回数组中满足提供的测试函数的第一个元素的值</td>
+            <td>fruits.find(fruit => fruit === "香蕉") // 返回"香蕉"</td>
+        </tr>
+        <tr>
+            <td>reduce()</td>
+            <td>对数组中的每个元素执行一个reducer函数，将其结果汇总为单个返回值</td>
+            <td>[1, 2, 3, 4].reduce((sum, num) => sum + num, 0) // 返回10</td>
+        </tr>
+        <tr>
+            <td>some()</td>
+            <td>测试数组中是否至少有一个元素通过了指定函数的测试</td>
+            <td>fruits.some(fruit => fruit === "香蕉") // 返回true</td>
+        </tr>
+        <tr>
+            <td>every()</td>
+            <td>测试数组中的所有元素是否都通过了指定函数的测试</td>
+            <td>fruits.every(fruit => fruit.length > 1) // 返回true</td>
+        </tr>
+    </table>
+    
+    <div class="demo-box">
+        <h3>ES6数组方法演示</h3>
+        <div>
+            <select id="es6ArrayMethod">
+                <option value="forEach">forEach()</option>
+                <option value="map">map()</option>
+                <option value="filter">filter()</option>
+                <option value="find">find()</option>
+                <option value="reduce">reduce()</option>
+                <option value="some">some()</option>
+                <option value="every">every()</option>
+            </select>
+            <button id="executeES6Method">执行</button>
+        </div>
+        <div id="es6MethodResult" class="result"></div>
+    </div>
+    
+    <h3>解构赋值（ES6）</h3>
+    <div class="code-box">
+        <pre><code>// 数组解构
+const [first, second, third] = ["苹果", "香蕉", "橙子"];
+console.log(first);  // "苹果"
+console.log(second); // "香蕉"
+console.log(third);  // "橙子"
+
+// 对象解构
+const person = { name: "张三", age: 30, job: "工程师" };
+const { name, age, job } = person;
+console.log(name); // "张三"
+console.log(age);  // 30
+console.log(job);  // "工程师"</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>解构赋值演示</h3>
+        <button id="demoArrayDestructuring">数组解构</button>
+        <button id="demoObjectDestructuring">对象解构</button>
+        <div id="destructuringResult" class="result"></div>
+    </div>
+    
+    <h3>展开运算符（ES6）</h3>
+    <div class="code-box">
+        <pre><code>// 数组展开
+const fruits = ["苹果", "香蕉", "橙子"];
+const moreFruits = ["葡萄", "西瓜"];
+const allFruits = [...fruits, ...moreFruits];
+console.log(allFruits); // ["苹果", "香蕉", "橙子", "葡萄", "西瓜"]
+
+// 对象展开
+const person = { name: "张三", age: 30 };
+const details = { job: "工程师", city: "北京" };
+const fullPerson = { ...person, ...details };
+console.log(fullPerson); // { name: "张三", age: 30, job: "工程师", city: "北京" }</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>展开运算符演示</h3>
+        <button id="demoArraySpread">数组展开</button>
+        <button id="demoObjectSpread">对象展开</button>
+        <div id="spreadResult" class="result"></div>
+    </div>
+    
+    <script>
+        // 对象演示
+        document.getElementById('createObjectLiteral').addEventListener('click', function() {
+            const name = document.getElementById('personName').value;
+            const age = parseInt(document.getElementById('personAge').value);
+            const job = document.getElementById('personJob').value;
+            
+            // 使用对象字面量创建对象
+            const person = {
+                name: name,
+                age: age,
+                job: job,
+                greet: function() {
+                    return "你好，我是" + this.name;
+                }
+            };
+            
+            displayObject(person, '使用对象字面量创建的对象');
+        });
+        
+        document.getElementById('createConstructor').addEventListener('click', function() {
+            const name = document.getElementById('personName').value;
+            const age = parseInt(document.getElementById('personAge').value);
+            const job = document.getElementById('personJob').value;
+            
+            // 使用构造函数创建对象
+            function Person(name, age, job) {
+                this.name = name;
+                this.age = age;
+                this.job = job;
+                this.greet = function() {
+                    return "你好，我是" + this.name;
+                };
+            }
+            
+            const person = new Person(name, age, job);
+            displayObject(person, '使用构造函数创建的对象');
+        });
+        
+        function displayObject(obj, title) {
+            const output = document.getElementById('objectOutput');
+            let html = `<h4>${title}</h4>`;
+            html += `<pre>${JSON.stringify(obj, replacer, 2)}</pre>`;
+            html += `<p>调用greet方法: ${obj.greet()}</p>`;
+            output.innerHTML = html;
+        }
+        
+        // 用于JSON.stringify的replacer函数，处理函数
+        function replacer(key, value) {
+            if (typeof value === 'function') {
+                return value.toString();
+            }
+            return value;
+        }
+        
+        // 对象方法演示
+        let demoObject = {
+            name: "张三",
+            age: 30,
+            job: "工程师",
+            greet: function() {
+                return "你好，我是" + this.name;
+            }
+        };
+        
+        document.getElementById('showKeys').addEventListener('click', function() {
+            const keys = Object.keys(demoObject);
+            document.getElementById('objectMethodsOutput').innerHTML = 
+                `<p>Object.keys() 结果:</p><pre>${JSON.stringify(keys, null, 2)}</pre>`;
+        });
+        
+        document.getElementById('showValues').addEventListener('click', function() {
+            const values = Object.values(demoObject);
+            document.getElementById('objectMethodsOutput').innerHTML = 
+                `<p>Object.values() 结果:</p><pre>${JSON.stringify(values, replacer, 2)}</pre>`;
+        });
+        
+        document.getElementById('showEntries').addEventListener('click', function() {
+            const entries = Object.entries(demoObject);
+            document.getElementById('objectMethodsOutput').innerHTML = 
+                `<p>Object.entries() 结果:</p><pre>${JSON.stringify(entries, replacer, 2)}</pre>`;
+        });
+        
+        document.getElementById('useAssign').addEventListener('click', function() {
+            const newObj = Object.assign({}, demoObject, {city: "北京", hobby: "读书"});
+            document.getElementById('objectMethodsOutput').innerHTML = 
+                `<p>Object.assign() 结果:</p><pre>${JSON.stringify(newObj, replacer, 2)}</pre>`;
+        });
+        
+        // 数组演示
+        document.getElementById('createArrayLiteral').addEventListener('click', function() {
+            const values = document.getElementById('arrayValues').value.split(',');
+            
+            // 使用数组字面量创建数组
+            const array = values;
+            
+            displayArray(array, '使用数组字面量创建的数组');
+        });
+        
+        document.getElementById('createArrayConstructor').addEventListener('click', function() {
+            const values = document.getElementById('arrayValues').value.split(',');
+            
+            // 使用Array构造函数创建数组
+            const array = new Array(...values);
+            
+            displayArray(array, '使用Array构造函数创建的数组');
+        });
+        
+        function displayArray(array, title) {
+            const output = document.getElementById('arrayOutput');
+            let html = `<h4>${title}</h4>`;
+            html += `<pre>${JSON.stringify(array, null, 2)}</pre>`;
+            html += `<p>数组长度: ${array.length}</p>`;
+            output.innerHTML = html;
+        }
+        
+        // 数组方法演示
+        let demoArray = ["苹果", "香蕉", "橙子"];
+        updateCurrentArray();
+        
+        document.getElementById('executeMethod').addEventListener('click', function() {
+            const method = document.getElementById('arrayMethod').value;
+            const param = document.getElementById('methodParam').value;
+            let result;
+            let resultText = '';
+            
+            switch(method) {
+                case 'push':
+                    result = demoArray.push(param || "葡萄");
+                    resultText = `push() 返回新长度: ${result}`;
+                    break;
+                case 'pop':
+                    result = demoArray.pop();
+                    resultText = `pop() 返回移除的元素: ${result}`;
+                    break;
+                case 'unshift':
+                    result = demoArray.unshift(param || "梨");
+                    resultText = `unshift() 返回新长度: ${result}`;
+                    break;
+                case 'shift':
+                    result = demoArray.shift();
+                    resultText = `shift() 返回移除的元素: ${result}`;
+                    break;
+                case 'concat':
+                    const itemsToConcat = param ? param.split(',') : ["葡萄", "西瓜"];
+                    result = demoArray.concat(itemsToConcat);
+                    resultText = `concat() 返回新数组: ${JSON.stringify(result)}`;
+                    demoArray = result; // 更新数组
+                    break;
+                case 'slice':
+                    const [start, end] = param ? param.split(',').map(Number) : [1, 2];
+                    result = demoArray.slice(start, end);
+                    resultText = `slice(${start}, ${end}) 返回新数组: ${JSON.stringify(result)}`;
+                    break;
+                case 'splice':
+                    const spliceParams = param ? param.split(',') : [1, 1, "梨"];
+                    const startIndex = parseInt(spliceParams[0]) || 1;
+                    const deleteCount = parseInt(spliceParams[1]) || 1;
+                    const itemsToAdd = spliceParams.slice(2);
+                    result = demoArray.splice(startIndex, deleteCount, ...itemsToAdd);
+                    resultText = `splice(${startIndex}, ${deleteCount}, ${itemsToAdd.join(', ')}) 返回移除的元素: ${JSON.stringify(result)}`;
+                    break;
+                case 'indexOf':
+                    const searchItem = param || "香蕉";
+                    result = demoArray.indexOf(searchItem);
+                    resultText = `indexOf("${searchItem}") 返回索引: ${result}`;
+                    break;
+                case 'join':
+                    const separator = param || ", ";
+                    result = demoArray.join(separator);
+                    resultText = `join("${separator}") 返回字符串: "${result}"`;
+                    break;
+            }
+            
+            document.getElementById('methodResult').innerHTML = resultText;
+            updateCurrentArray();
+        });
+        
+        document.getElementById('resetArray').addEventListener('click', function() {
+            demoArray = ["苹果", "香蕉", "橙子"];
+            updateCurrentArray();
+            document.getElementById('methodResult').innerHTML = "数组已重置";
+        });
+        
+        function updateCurrentArray() {
+            document.getElementById('currentArray').textContent = JSON.stringify(demoArray);
+        }
+        
+        // ES6数组方法演示
+        document.getElementById('executeES6Method').addEventListener('click', function() {
+            const method = document.getElementById('es6ArrayMethod').value;
+            let result;
+            let resultText = '';
+            
+            switch(method) {
+                case 'forEach':
+                    resultText = '<p>forEach() 结果:</p>';
+                    demoArray.forEach((item, index) => {
+                        resultText += `<p>索引 ${index}: ${item}</p>`;
+                    });
+                    break;
+                case 'map':
+                    result = demoArray.map(item => item.toUpperCase());
+                    resultText = `<p>map() 结果: 将每个元素转为大写</p><pre>${JSON.stringify(result, null, 2)}</pre>`;
+                    break;
+                case 'filter':
+                    result = demoArray.filter(item => item.length > 2);
+                    resultText = `<p>filter() 结果: 筛选长度大于2的元素</p><pre>${JSON.stringify(result, null, 2)}</pre>`;
+                    break;
+                case 'find':
+                    result = demoArray.find(item => item.startsWith("香"));
+                    resultText = `<p>find() 结果: 查找以"香"开头的第一个元素</p><p>${result || "未找到"}</p>`;
+                    break;
+                case 'reduce':
+                    result = demoArray.reduce((acc, item) => acc + item.length, 0);
+                    resultText = `<p>reduce() 结果: 计算所有元素长度之和</p><p>${result}</p>`;
+                    break;
+                case 'some':
+                    result = demoArray.some(item => item === "香蕉");
+                    resultText = `<p>some() 结果: 检查是否包含"香蕉"</p><p>${result}</p>`;
+                    break;
+                case 'every':
+                    result = demoArray.every(item => item.length >= 2);
+                    resultText = `<p>every() 结果: 检查所有元素长度是否都大于等于2</p><p>${result}</p>`;
+                    break;
+            }
+            
+            document.getElementById('es6MethodResult').innerHTML = resultText;
+        });
+        
+        // 解构赋值演示
+        document.getElementById('demoArrayDestructuring').addEventListener('click', function() {
+            const fruits = ["苹果", "香蕉", "橙子", "葡萄", "西瓜"];
+            
+            // 数组解构
+            const [first, second, ...rest] = fruits;
+            
+            let resultText = '<p>数组解构示例:</p>';
+            resultText += `<p>原数组: ${JSON.stringify(fruits)}</p>`;
+            resultText += `<p>first: ${first}</p>`;
+            resultText += `<p>second: ${second}</p>`;
+            resultText += `<p>rest: ${JSON.stringify(rest)}</p>`;
+            
+            document.getElementById('destructuringResult').innerHTML = resultText;
+        });
+        
+        document.getElementById('demoObjectDestructuring').addEventListener('click', function() {
+            const person = {
+                name: "张三",
+                age: 30,
+                job: "工程师",
+                address: {
+                    city: "北京",
+                    district: "海淀区"
+                }
+            };
+            
+            // 对象解构
+            const { name, age, job, address: { city } } = person;
+            
+            let resultText = '<p>对象解构示例:</p>';
+            resultText += `<p>原对象: ${JSON.stringify(person, null, 2)}</p>`;
+            resultText += `<p>name: ${name}</p>`;
+            resultText += `<p>age: ${age}</p>`;
+            resultText += `<p>job: ${job}</p>`;
+            resultText += `<p>city: ${city}</p>`;
+            
+            document.getElementById('destructuringResult').innerHTML = resultText;
+        });
+        
+        // 展开运算符演示
+        document.getElementById('demoArraySpread').addEventListener('click', function() {
+            const fruits1 = ["苹果", "香蕉", "橙子"];
+            const fruits2 = ["葡萄", "西瓜"];
+            
+            // 数组展开
+            const allFruits = [...fruits1, "菠萝", ...fruits2];
+            
+            let resultText = '<p>数组展开示例:</p>';
+            resultText += `<p>数组1: ${JSON.stringify(fruits1)}</p>`;
+            resultText += `<p>数组2: ${JSON.stringify(fruits2)}</p>`;
+            resultText += `<p>合并后: ${JSON.stringify(allFruits)}</p>`;
+            
+            document.getElementById('spreadResult').innerHTML = resultText;
+        });
+        
+        document.getElementById('demoObjectSpread').addEventListener('click', function() {
+            const person = { name: "张三", age: 30 };
+            const job = { position: "工程师", company: "科技公司" };
+            const address = { city: "北京", district: "海淀区" };
+            
+            // 对象展开
+            const fullPerson = { ...person, ...job, ...address, hobby: "读书" };
+            
+            let resultText = '<p>对象展开示例:</p>';
+            resultText += `<p>person对象: ${JSON.stringify(person)}</p>`;
+            resultText += `<p>job对象: ${JSON.stringify(job)}</p>`;
+            resultText += `<p>address对象: ${JSON.stringify(address)}</p>`;
+            resultText += `<p>合并后: ${JSON.stringify(fullPerson, null, 2)}</p>`;
+            
+            document.getElementById('spreadResult').innerHTML = resultText;
+        });
+    </script>
+    
+    <a href="index.html" class="back-link">返回首页</a>
+</body>
+</html>

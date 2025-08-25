@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>列表(ul/ol/li)示例</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    .example-section {
+      margin-bottom: 30px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+    }
+    .tag-name {
+      font-weight: bold;
+      color: #2196F3;
+      margin-bottom: 5px;
+    }
+    .tag-description {
+      margin-bottom: 10px;
+      color: #555;
+    }
+    .example-box {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-top: 10px;
+      background-color: white;
+      border-radius: 3px;
+    }
+    .code-block {
+      background-color: #f5f5f5;
+      padding: 10px;
+      border-radius: 3px;
+      font-family: monospace;
+      margin-top: 10px;
+      white-space: pre-wrap;
+    }
+    .note {
+      background-color: #fff8e1;
+      padding: 10px;
+      border-left: 4px solid #ffc107;
+      margin-top: 15px;
+    }
+    /* 自定义列表样式 */
+    .custom-ul {
+      list-style-type: square;
+    }
+    .custom-ol {
+      list-style-type: lower-roman;
+    }
+    .nav-demo {
+      background-color: #333;
+      padding: 10px;
+      border-radius: 3px;
+    }
+    .nav-demo ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+    .nav-demo li {
+      margin-right: 20px;
+    }
+    .nav-demo a {
+      color: white;
+      text-decoration: none;
+    }
+    .nav-demo a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>列表(ul/ol/li)示例</h1>
+    
+    <!-- 无序列表 -->
+    <div class="example-section">
+      <div class="tag-name">无序列表（ul）</div>
+      <div class="tag-description">用于没有顺序的项目，如导航、功能列表</div>
+      <div class="example-box">
+        <h3>水果列表：</h3>
+        <ul>
+          <li>苹果</li>
+          <li>香蕉</li>
+          <li>橙子</li>
+        </ul>
+        
+        <div class="code-block">&lt;ul&gt;
+  &lt;li&gt;苹果&lt;/li&gt;
+  &lt;li&gt;香蕉&lt;/li&gt;
+  &lt;li&gt;橙子&lt;/li&gt;
+&lt;/ul&gt;</div>
+      </div>
+    </div>
+    
+    <!-- 有序列表 -->
+    <div class="example-section">
+      <div class="tag-name">有序列表（ol）</div>
+      <div class="tag-description">用于有顺序的项目，如步骤、排行榜</div>
+      <div class="example-box">
+        <h3>制作蛋糕的步骤：</h3>
+        <ol>
+          <li>第一步：准备材料</li>
+          <li>第二步：开始制作</li>
+          <li>第三步：完成</li>
+        </ol>
+        
+        <div class="code-block">&lt;ol&gt;
+  &lt;li&gt;第一步：准备材料&lt;/li&gt;
+  &lt;li&gt;第二步：开始制作&lt;/li&gt;
+  &lt;li&gt;第三步：完成&lt;/li&gt;
+&lt;/ol&gt;</div>
+      </div>
+    </div>
+    
+    <!-- 嵌套列表 -->
+    <div class="example-section">
+      <div class="tag-name">嵌套列表</div>
+      <div class="tag-description">列表中可以嵌套其他列表</div>
+      <div class="example-box">
+        <h3>食物分类：</h3>
+        <ul>
+          <li>水果
+            <ul>
+              <li>苹果</li>
+              <li>香蕉</li>
+            </ul>
+          </li>
+          <li>蔬菜
+            <ul>
+              <li>胡萝卜</li>
+              <li>西红柿</li>
+            </ul>
+          </li>
+        </ul>
+        
+        <div class="code-block">&lt;ul&gt;
+  &lt;li&gt;水果
+    &lt;ul&gt;
+      &lt;li&gt;苹果&lt;/li&gt;
+      &lt;li&gt;香蕉&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;蔬菜
+    &lt;ul&gt;
+      &lt;li&gt;胡萝卜&lt;/li&gt;
+      &lt;li&gt;西红柿&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</div>
+      </div>
+    </div>
+    
+    <!-- 自定义列表样式 -->
+    <div class="example-section">
+      <div class="tag-name">自定义列表样式</div>
+      <div class="tag-description">使用CSS可以自定义列表的样式</div>
+      <div class="example-box">
+        <h3>方块标记的无序列表：</h3>
+        <ul class="custom-ul">
+          <li>项目一</li>
+          <li>项目二</li>
+          <li>项目三</li>
+        </ul>
+        
+        <h3>罗马数字的有序列表：</h3>
+        <ol class="custom-ol">
+          <li>项目一</li>
+          <li>项目二</li>
+          <li>项目三</li>
+        </ol>
+        
+        <div class="code-block">/* CSS样式 */
+.custom-ul {
+  list-style-type: square;
+}
+.custom-ol {
+  list-style-type: lower-roman;
+}</div>
+      </div>
+    </div>
+    
+    <!-- 导航菜单示例 -->
+    <div class="example-section">
+      <div class="tag-name">导航菜单示例</div>
+      <div class="tag-description">使用ul+li+a结构实现导航菜单</div>
+      <div class="example-box">
+        <div class="nav-demo">
+          <ul>
+            <li><a href="#">首页</a></li>
+            <li><a href="#">产品</a></li>
+            <li><a href="#">服务</a></li>
+            <li><a href="#">关于我们</a></li>
+            <li><a href="#">联系我们</a></li>
+          </ul>
+        </div>
+        
+        <div class="code-block">&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;产品&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;服务&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;关于我们&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;联系我们&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</div>
+        
+        <div class="note">
+          <strong>💡 提示：</strong>导航菜单通常用 <code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code> + <code>&lt;a&gt;</code> 结构实现。
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文本与段落示例</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    .example-section {
+      margin-bottom: 30px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+    }
+    .tag-name {
+      font-weight: bold;
+      color: #2196F3;
+      margin-bottom: 5px;
+    }
+    .tag-description {
+      margin-bottom: 10px;
+      color: #555;
+    }
+    .example-box {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-top: 10px;
+      background-color: white;
+      border-radius: 3px;
+    }
+    hr {
+      border: none;
+      border-top: 2px solid #eee;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>文本与段落示例</h1>
+    
+    <!-- 标题示例 -->
+    <div class="example-section">
+      <div class="tag-name">&lt;h1&gt; - &lt;h6&gt; 标题标签</div>
+      <div class="tag-description">用于定义标题，h1最大，h6最小</div>
+      <div class="example-box">
+        <h1>这是h1标题</h1>
+        <h2>这是h2标题</h2>
+        <h3>这是h3标题</h3>
+        <h4>这是h4标题</h4>
+        <h5>这是h5标题</h5>
+        <h6>这是h6标题</h6>
+      </div>
+    </div>
+    
+    <!-- 段落示例 -->
+    <div class="example-section">
+      <div class="tag-name">&lt;p&gt; 段落标签</div>
+      <div class="tag-description">用于定义段落文本</div>
+      <div class="example-box">
+        <p>这是第一个段落。HTML中的段落是通过&lt;p&gt;标签定义的。浏览器会自动在段落前后添加一些空白。</p>
+        <p>这是第二个段落。注意段落之间的间距是自动生成的。</p>
+      </div>
+    </div>
+    
+    <!-- 文本格式化示例 -->
+    <div class="example-section">
+      <div class="tag-name">&lt;strong&gt; 和 &lt;em&gt; 文本强调</div>
+      <div class="tag-description">用于强调文本，具有语义化的意义</div>
+      <div class="example-box">
+        <p>这是普通文本，<strong>这是加粗的重要内容</strong>，而<em>这部分需要强调</em>。</p>
+        <p>注意：<strong>&lt;strong&gt;</strong> 和 <strong>&lt;em&gt;</strong> 比 &lt;b&gt; 和 &lt;i&gt; 更推荐使用，因为它们具有语义。</p>
+      </div>
+    </div>
+    
+    <!-- 换行和分隔线示例 -->
+    <div class="example-section">
+      <div class="tag-name">&lt;br&gt; 和 &lt;hr&gt; 空元素</div>
+      <div class="tag-description">&lt;br&gt;用于换行，&lt;hr&gt;用于添加水平分隔线</div>
+      <div class="example-box">
+        <p>这是第一行<br>这是第二行（使用了&lt;br&gt;换行）</p>
+        <hr>
+        <p>上面是一条水平分隔线（使用了&lt;hr&gt;标签）</p>
+      </div>
+    </div>
+    
+    <!-- 综合示例 -->
+    <div class="example-section">
+      <div class="tag-name">综合示例</div>
+      <div class="tag-description">结合使用多种文本标签</div>
+      <div class="example-box">
+        <h2>欢迎来到我的网站</h2>
+        <p>这是一个介绍段落，<strong>这部分很重要</strong>，而<em>这个词需要强调</em>。</p>
+        <hr>
+        <p>第二段内容<br>换行显示。</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

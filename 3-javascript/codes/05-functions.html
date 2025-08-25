@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>函数</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .demo-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background-color: #f8f8f8;
+            border-left: 4px solid #0066cc;
+            padding: 10px 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .result {
+            background-color: #e9f7ef;
+            border: 1px solid #27ae60;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        input, select {
+            padding: 5px;
+            margin: 5px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript函数</h1>
+    
+    <h2>函数基础</h2>
+    <p>函数是JavaScript中的一等公民，可以像变量一样被传递和操作。</p>
+    
+    <h3>函数声明</h3>
+    <div class="code-box">
+        <pre><code>// 函数声明语法
+function 函数名(参数1, 参数2, ...) {
+    // 函数体
+    return 返回值; // 可选
+}
+
+// 示例
+function sayHello(name) {
+    return "你好，" + name + "!";
+}
+
+// 调用函数
+sayHello("小明"); // 返回 "你好，小明!"</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>函数声明演示</h3>
+        <input type="text" id="nameInput" placeholder="请输入你的名字" value="小明">
+        <button id="greetButton">打招呼</button>
+        <p id="greetResult"></p>
+    </div>
+    
+    <h3>函数表达式</h3>
+    <div class="code-box">
+        <pre><code>// 函数表达式语法
+const 变量名 = function(参数1, 参数2, ...) {
+    // 函数体
+    return 返回值; // 可选
+};
+
+// 示例
+const calculateArea = function(width, height) {
+    return width * height;
+};
+
+// 调用函数
+calculateArea(5, 3); // 返回 15</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>函数表达式演示</h3>
+        <label>宽度: </label>
+        <input type="number" id="widthInput" value="5">
+        <label>高度: </label>
+        <input type="number" id="heightInput" value="3">
+        <button id="calculateButton">计算面积</button>
+        <p id="areaResult"></p>
+    </div>
+    
+    <h3>箭头函数（ES6）</h3>
+    <div class="code-box">
+        <pre><code>// 箭头函数语法
+const 变量名 = (参数1, 参数2, ...) => {
+    // 函数体
+    return 返回值; // 可选
+};
+
+// 简化形式（单一表达式）
+const 变量名 = (参数1, 参数2, ...) => 表达式;
+
+// 示例
+const multiply = (a, b) => a * b;
+
+// 调用函数
+multiply(4, 5); // 返回 20</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>箭头函数演示</h3>
+        <label>数字1: </label>
+        <input type="number" id="num1Input" value="4">
+        <label>数字2: </label>
+        <input type="number" id="num2Input" value="5">
+        <button id="multiplyButton">相乘</button>
+        <p id="multiplyResult"></p>
+    </div>
+    
+    <h2>函数参数</h2>
+    
+    <h3>默认参数（ES6）</h3>
+    <div class="code-box">
+        <pre><code>// 默认参数语法
+function 函数名(参数1 = 默认值1, 参数2 = 默认值2, ...) {
+    // 函数体
+}
+
+// 示例
+function greet(name = "访客", greeting = "你好") {
+    return `${greeting}，${name}!`;
+}
+
+greet();            // 返回 "你好，访客!"
+greet("小红");      // 返回 "你好，小红!"
+greet("小蓝", "早上好"); // 返回 "早上好，小蓝!"</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>默认参数演示</h3>
+        <input type="text" id="visitorName" placeholder="名字（可选）">
+        <select id="greetingType">
+            <option value="">使用默认问候语</option>
+            <option value="早上好">早上好</option>
+            <option value="下午好">下午好</option>
+            <option value="晚上好">晚上好</option>
+        </select>
+        <button id="customGreetButton">问候</button>
+        <p id="customGreetResult"></p>
+    </div>
+    
+    <h3>剩余参数（ES6）</h3>
+    <div class="code-box">
+        <pre><code>// 剩余参数语法
+function 函数名(参数1, 参数2, ...剩余参数) {
+    // 函数体
+}
+
+// 示例
+function sum(...numbers) {
+    return numbers.reduce((total, num) => total + num, 0);
+}
+
+sum(1, 2);          // 返回 3
+sum(1, 2, 3, 4, 5);  // 返回 15</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>剩余参数演示</h3>
+        <input type="text" id="numbersInput" placeholder="输入数字，用逗号分隔" value="1,2,3,4,5">
+        <button id="sumButton">求和</button>
+        <p id="sumResult"></p>
+    </div>
+    
+    <h2>函数的特性</h2>
+    
+    <h3>函数作为参数</h3>
+    <div class="code-box">
+        <pre><code>// 高阶函数示例
+function operate(a, b, operation) {
+    return operation(a, b);
+}
+
+// 定义不同的操作函数
+function add(x, y) { return x + y; }
+function subtract(x, y) { return x - y; }
+
+// 调用高阶函数
+operate(5, 3, add);      // 返回 8
+operate(5, 3, subtract); // 返回 2</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>函数作为参数演示</h3>
+        <label>数字1: </label>
+        <input type="number" id="operand1" value="5">
+        <label>数字2: </label>
+        <input type="number" id="operand2" value="3">
+        <select id="operationType">
+            <option value="add">加法</option>
+            <option value="subtract">减法</option>
+            <option value="multiply">乘法</option>
+            <option value="divide">除法</option>
+        </select>
+        <button id="operateButton">计算</button>
+        <p id="operationResult"></p>
+    </div>
+    
+    <h3>闭包</h3>
+    <p>闭包是指一个函数可以访问其外部函数作用域中的变量，即使外部函数已经执行完毕。</p>
+    
+    <div class="code-box">
+        <pre><code>// 闭包示例
+function createCounter() {
+    let count = 0;
+    
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const counter = createCounter();
+counter(); // 返回 1
+counter(); // 返回 2
+counter(); // 返回 3</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>闭包演示</h3>
+        <button id="counterButton">计数</button>
+        <p id="counterResult">当前计数: 0</p>
+        <button id="resetCounter">重置</button>
+    </div>
+    
+    <h3>立即执行函数表达式（IIFE）</h3>
+    <div class="code-box">
+        <pre><code>// IIFE语法
+(function() {
+    // 函数体
+})();
+
+// 示例
+const result = (function() {
+    const x = 10;
+    const y = 20;
+    return x + y;
+})();
+
+console.log(result); // 输出 30</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>IIFE演示</h3>
+        <button id="iifeButton">执行IIFE</button>
+        <p id="iifeResult"></p>
+    </div>
+    
+    <h2>函数的this关键字</h2>
+    <p>在JavaScript中，this的值取决于函数的调用方式。</p>
+    
+    <table>
+        <tr>
+            <th>调用方式</th>
+            <th>this的值</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>普通函数调用</td>
+            <td>全局对象（非严格模式）或undefined（严格模式）</td>
+            <td>function test() { console.log(this); } <br> test(); // window或undefined</td>
+        </tr>
+        <tr>
+            <td>方法调用</td>
+            <td>调用该方法的对象</td>
+            <td>const obj = { method() { console.log(this); } } <br> obj.method(); // obj</td>
+        </tr>
+        <tr>
+            <td>构造函数调用</td>
+            <td>新创建的对象</td>
+            <td>function Person() { this.name = '张三'; } <br> const p = new Person(); // this指向p</td>
+        </tr>
+        <tr>
+            <td>箭头函数</td>
+            <td>定义时的上下文（不会被改变）</td>
+            <td>const obj = { method: () => { console.log(this); } } <br> obj.method(); // window（不是obj）</td>
+        </tr>
+        <tr>
+            <td>使用call/apply/bind</td>
+            <td>指定的对象</td>
+            <td>function test() { console.log(this); } <br> test.call({name: '张三'}); // {name: '张三'}</td>
+        </tr>
+    </table>
+    
+    <div class="demo-box">
+        <h3>this关键字演示</h3>
+        <button id="thisButton1">普通函数调用</button>
+        <button id="thisButton2">方法调用</button>
+        <button id="thisButton3">构造函数调用</button>
+        <button id="thisButton4">箭头函数</button>
+        <button id="thisButton5">使用call</button>
+        <div id="thisResult" class="result"></div>
+    </div>
+    
+    <script>
+        // 函数声明演示
+        document.getElementById('greetButton').addEventListener('click', function() {
+            const name = document.getElementById('nameInput').value || '访客';
+            
+            // 函数声明
+            function sayHello(name) {
+                return "你好，" + name + "!";
+            }
+            
+            const result = sayHello(name);
+            document.getElementById('greetResult').textContent = result;
+        });
+        
+        // 函数表达式演示
+        document.getElementById('calculateButton').addEventListener('click', function() {
+            const width = parseFloat(document.getElementById('widthInput').value);
+            const height = parseFloat(document.getElementById('heightInput').value);
+            
+            // 函数表达式
+            const calculateArea = function(width, height) {
+                return width * height;
+            };
+            
+            const area = calculateArea(width, height);
+            document.getElementById('areaResult').textContent = `矩形面积: ${area} 平方单位`;
+        });
+        
+        // 箭头函数演示
+        document.getElementById('multiplyButton').addEventListener('click', function() {
+            const num1 = parseFloat(document.getElementById('num1Input').value);
+            const num2 = parseFloat(document.getElementById('num2Input').value);
+            
+            // 箭头函数
+            const multiply = (a, b) => a * b;
+            
+            const product = multiply(num1, num2);
+            document.getElementById('multiplyResult').textContent = `${num1} × ${num2} = ${product}`;
+        });
+        
+        // 默认参数演示
+        document.getElementById('customGreetButton').addEventListener('click', function() {
+            const name = document.getElementById('visitorName').value;
+            const greeting = document.getElementById('greetingType').value;
+            
+            // 带默认参数的函数
+            function greet(name = "访客", greeting = "你好") {
+                return `${greeting}，${name}!`;
+            }
+            
+            const result = greet(name || undefined, greeting || undefined);
+            document.getElementById('customGreetResult').textContent = result;
+        });
+        
+        // 剩余参数演示
+        document.getElementById('sumButton').addEventListener('click', function() {
+            const input = document.getElementById('numbersInput').value;
+            const numbers = input.split(',').map(num => parseFloat(num.trim())).filter(num => !isNaN(num));
+            
+            // 使用剩余参数的函数
+            function sum(...numbers) {
+                return numbers.reduce((total, num) => total + num, 0);
+            }
+            
+            const total = sum(...numbers);
+            document.getElementById('sumResult').textContent = `${numbers.join(' + ')} = ${total}`;
+        });
+        
+        // 函数作为参数演示
+        document.getElementById('operateButton').addEventListener('click', function() {
+            const a = parseFloat(document.getElementById('operand1').value);
+            const b = parseFloat(document.getElementById('operand2').value);
+            const operation = document.getElementById('operationType').value;
+            
+            // 定义操作函数
+            const operations = {
+                add: (x, y) => x + y,
+                subtract: (x, y) => x - y,
+                multiply: (x, y) => x * y,
+                divide: (x, y) => x / y
+            };
+            
+            // 高阶函数
+            function operate(a, b, operationFn) {
+                return operationFn(a, b);
+            }
+            
+            const result = operate(a, b, operations[operation]);
+            
+            // 显示操作符号
+            const symbols = {
+                add: '+',
+                subtract: '-',
+                multiply: '×',
+                divide: '÷'
+            };
+            
+            document.getElementById('operationResult').textContent = `${a} ${symbols[operation]} ${b} = ${result}`;
+        });
+        
+        // 闭包演示
+        (function() {
+            // 创建一个闭包
+            function createCounter() {
+                let count = 0;
+                
+                return {
+                    increment: function() {
+                        count++;
+                        return count;
+                    },
+                    reset: function() {
+                        count = 0;
+                        return count;
+                    }
+                };
+            }
+            
+            const counter = createCounter();
+            
+            document.getElementById('counterButton').addEventListener('click', function() {
+                const count = counter.increment();
+                document.getElementById('counterResult').textContent = `当前计数: ${count}`;
+            });
+            
+            document.getElementById('resetCounter').addEventListener('click', function() {
+                counter.reset();
+                document.getElementById('counterResult').textContent = `当前计数: 0`;
+            });
+        })();
+        
+        // IIFE演示
+        document.getElementById('iifeButton').addEventListener('click', function() {
+            const result = (function() {
+                const values = [];
+                for (let i = 1; i <= 5; i++) {
+                    values.push(i * 10);
+                }
+                return `IIFE生成的值: ${values.join(', ')}`;
+            })();
+            
+            document.getElementById('iifeResult').textContent = result;
+        });
+        
+        // this关键字演示
+        document.getElementById('thisButton1').addEventListener('click', function() {
+            function regularFunction() {
+                return `普通函数中的this: ${this === window ? 'window (全局对象)' : this}`;
+            }
+            
+            document.getElementById('thisResult').innerHTML = regularFunction();
+        });
+        
+        document.getElementById('thisButton2').addEventListener('click', function() {
+            const obj = {
+                name: '对象方法',
+                method: function() {
+                    return `方法中的this: ${this.name}`;
+                }
+            };
+            
+            document.getElementById('thisResult').innerHTML = obj.method();
+        });
+        
+        document.getElementById('thisButton3').addEventListener('click', function() {
+            function Person(name) {
+                this.name = name;
+                this.introduce = function() {
+                    return `构造函数中的this: 我是 ${this.name}`;
+                };
+            }
+            
+            const person = new Person('张三');
+            document.getElementById('thisResult').innerHTML = person.introduce();
+        });
+        
+        document.getElementById('thisButton4').addEventListener('click', function() {
+            const obj = {
+                name: '箭头函数测试',
+                regularMethod: function() {
+                    return `常规方法中的this: ${this.name}`;
+                },
+                arrowMethod: () => {
+                    return `箭头函数中的this: ${this === window ? 'window (全局对象)' : this}`;
+                }
+            };
+            
+            document.getElementById('thisResult').innerHTML = 
+                `${obj.regularMethod()}<br>${obj.arrowMethod()}`;
+        });
+        
+        document.getElementById('thisButton5').addEventListener('click', function() {
+            function testFunction() {
+                return `使用call改变this: ${this.name}`;
+            }
+            
+            const customObj = { name: '自定义对象' };
+            document.getElementById('thisResult').innerHTML = testFunction.call(customObj);
+        });
+    </script>
+    
+    <a href="index.html" class="back-link">返回首页</a>
+</body>
+</html>

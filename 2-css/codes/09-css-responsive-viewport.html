@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS响应式设计 - 视口设置与流体布局</title>
+  <style>
+    /* 基础样式 */
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+    
+    .section {
+      margin-bottom: 40px;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .code-block {
+      background-color: #f0f0f0;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+      font-family: monospace;
+      margin: 15px 0;
+    }
+    
+    /* 演示区域样式 */
+    .demo-area {
+      border: 1px solid #ddd;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+      background-color: #fff;
+    }
+    
+    /* 流体布局演示 */
+    .fluid-container {
+      width: 90%;
+      margin: 0 auto;
+      background-color: #e6f7ff;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    
+    .fixed-container {
+      width: 600px;
+      margin: 0 auto;
+      background-color: #fff7e6;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    
+    /* 流体图片演示 */
+    .fluid-image {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .fixed-image {
+      width: 400px;
+      height: auto;
+      display: block;
+    }
+    
+    /* 流体网格演示 */
+    .fluid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .grid-item {
+      background-color: #1890ff;
+      color: white;
+      padding: 20px;
+      border-radius: 5px;
+      text-align: center;
+    }
+    
+    /* 响应式字体演示 */
+    .fixed-font {
+      font-size: 16px;
+    }
+    
+    .fluid-font-em {
+      font-size: 1.25em; /* 相对于父元素 */
+    }
+    
+    .fluid-font-rem {
+      font-size: 1.25rem; /* 相对于根元素 */
+    }
+    
+    .fluid-font-vw {
+      font-size: 2vw; /* 视口宽度的2% */
+    }
+    
+    .fluid-font-calc {
+      font-size: calc(16px + 0.5vw); /* 基础大小 + 视口宽度的0.5% */
+    }
+    
+    .fluid-font-clamp {
+      font-size: clamp(16px, 2vw, 24px); /* 最小16px，首选2vw，最大24px */
+    }
+    
+    /* 视口演示框架 */
+    .viewport-demo {
+      position: relative;
+      border: 2px solid #333;
+      height: 400px;
+      margin: 30px 0;
+      overflow: hidden;
+      border-radius: 5px;
+    }
+    
+    .device-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .mobile-frame {
+      width: 320px;
+      height: 568px;
+      border: 10px solid #333;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: white;
+    }
+    
+    .tablet-frame {
+      width: 768px;
+      height: 90%;
+      border: 10px solid #333;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: white;
+    }
+    
+    .desktop-frame {
+      width: 90%;
+      height: 90%;
+      border: 10px solid #333;
+      border-radius: 5px;
+      overflow: hidden;
+      background-color: white;
+    }
+    
+    .frame-content {
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    
+    .frame-header {
+      background-color: #1890ff;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+    
+    .frame-body {
+      padding: 10px;
+    }
+    
+    .frame-nav {
+      display: flex;
+      background-color: #f0f0f0;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    
+    .frame-nav-item {
+      margin-right: 10px;
+      color: #1890ff;
+      text-decoration: none;
+    }
+    
+    .frame-box {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+    
+    /* 视口切换按钮 */
+    .viewport-controls {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    
+    .viewport-btn {
+      background-color: #1890ff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin: 0 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    
+    .viewport-btn:hover {
+      background-color: #096dd9;
+    }
+    
+    .viewport-btn.active {
+      background-color: #096dd9;
+      font-weight: bold;
+    }
+    
+    /* 响应式演示 */
+    @media (max-width: 768px) {
+      .container {
+        width: 95%;
+        padding: 10px;
+      }
+      
+      .section {
+        padding: 15px;
+      }
+      
+      .code-block {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CSS响应式设计 - 视口设置与流体布局</h1>
+    
+    <div class="section">
+      <h2>1. 视口（Viewport）设置</h2>
+      <p>视口是浏览器中用来显示网页的区域。在响应式设计中，正确设置视口是确保网页在移动设备上正常显示的关键。</p>
+      
+      <div class="code-block">
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+      </div>
+      
+      <p>这个meta标签告诉浏览器：</p>
+      <ul>
+        <li><strong>width=device-width</strong>：将视口宽度设置为设备的宽度</li>
+        <li><strong>initial-scale=1.0</strong>：设置初始缩放比例为1.0（不缩放）</li>
+      </ul>
+      
+      <p>没有正确设置视口的网页在移动设备上会出现以下问题：</p>
+      <ul>
+        <li>页面会被缩小以适应小屏幕</li>
+        <li>文字可能变得非常小，难以阅读</li>
+        <li>用户需要手动缩放才能正常浏览</li>
+      </ul>
+      
+      <h3>视口设置演示</h3>
+      <p>下面是不同设备上视口设置的效果演示：</p>
+      
+      <div class="viewport-controls">
+        <button class="viewport-btn active" onclick="showDevice('mobile')">手机</button>
+        <button class="viewport-btn" onclick="showDevice('tablet')">平板</button>
+        <button class="viewport-btn" onclick="showDevice('desktop')">桌面</button>
+      </div>
+      
+      <div class="viewport-demo">
+        <div class="device-frame" id="mobile-device" style="display: flex;">
+          <div class="mobile-frame">
+            <div class="frame-content">
+              <div class="frame-header">
+                <h3>移动设备视图</h3>
+              </div>
+              <div class="frame-nav">
+                <a href="#" class="frame-nav-item">首页</a>
+                <a href="#" class="frame-nav-item">关于</a>
+                <a href="#" class="frame-nav-item">服务</a>
+              </div>
+              <div class="frame-body">
+                <div class="frame-box">
+                  <h4>正确设置视口</h4>
+                  <p>这个页面已正确设置视口，内容适合移动设备宽度显示。</p>
+                </div>
+                <div class="frame-box">
+                  <p>响应式设计使得同一个网站可以在不同设备上提供最佳的浏览体验。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-frame" id="tablet-device" style="display: none;">
+          <div class="tablet-frame">
+            <div class="frame-content">
+              <div class="frame-header">
+                <h3>平板设备视图</h3>
+              </div>
+              <div class="frame-nav">
+                <a href="#" class="frame-nav-item">首页</a>
+                <a href="#" class="frame-nav-item">关于</a>
+                <a href="#" class="frame-nav-item">服务</a>
+                <a href="#" class="frame-nav-item">产品</a>
+                <a href="#" class="frame-nav-item">联系</a>
+              </div>
+              <div class="frame-body">
+                <div class="frame-box">
+                  <h4>平板设备视口</h4>
+                  <p>在平板设备上，视口宽度更大，可以显示更多内容。</p>
+                </div>
+                <div class="frame-box">
+                  <p>响应式设计会根据屏幕大小自动调整布局和内容的显示方式。</p>
+                </div>
+                <div class="frame-box">
+                  <p>这使得用户无论使用什么设备，都能获得良好的浏览体验。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="device-frame" id="desktop-device" style="display: none;">
+          <div class="desktop-frame">
+            <div class="frame-content">
+              <div class="frame-header">
+                <h3>桌面设备视图</h3>
+              </div>
+              <div class="frame-nav">
+                <a href="#" class="frame-nav-item">首页</a>
+                <a href="#" class="frame-nav-item">关于</a>
+                <a href="#" class="frame-nav-item">服务</a>
+                <a href="#" class="frame-nav-item">产品</a>
+                <a href="#" class="frame-nav-item">博客</a>
+                <a href="#" class="frame-nav-item">联系</a>
+                <a href="#" class="frame-nav-item">帮助</a>
+              </div>
+              <div class="frame-body">
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                  <div class="frame-box">
+                    <h4>桌面设备视口</h4>
+                    <p>在桌面设备上，视口宽度最大，可以充分利用屏幕空间。</p>
+                  </div>
+                  <div class="frame-box">
+                    <h4>多列布局</h4>
+                    <p>在大屏幕上，可以使用多列布局来更有效地利用空间。</p>
+                  </div>
+                  <div class="frame-box">
+                    <h4>响应式设计</h4>
+                    <p>响应式设计确保网站在所有设备上都能提供最佳的用户体验。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>2. 流体布局（Fluid Layout）</h2>
+      <p>流体布局是响应式设计的基础，它使用相对单位（如百分比）而不是固定单位（如像素）来定义元素的尺寸，使页面能够根据视口大小自动调整。</p>
+      
+      <h3>2.1 流体容器</h3>
+      <p>使用百分比宽度和max-width来创建流体容器：</p>
+      
+      <div class="code-block">
+        .container {
+          width: 90%;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+      </div>
+      
+      <div class="demo-area">
+        <h4>流体容器 vs 固定容器</h4>
+        <p>调整浏览器窗口大小，观察两种容器的行为差异：</p>
+        
+        <div class="fluid-container">
+          <p>流体容器（宽度：90%）- 会随着浏览器窗口大小变化而变化</p>
+        </div>
+        
+        <br>
+        
+        <div class="fixed-container">
+          <p>固定容器（宽度：600px）- 不会随着浏览器窗口大小变化</p>
+        </div>
+      </div>
+      
+      <h3>2.2 流体图片</h3>
+      <p>使用max-width: 100%使图片在容器内自适应：</p>
+      
+      <div class="code-block">
+        img {
+          max-width: 100%;
+          height: auto;
+        }
+      </div>
+      
+      <div class="demo-area">
+        <h4>流体图片 vs 固定图片</h4>
+        <p>调整浏览器窗口大小，观察两种图片的行为差异：</p>
+        
+        <div style="margin-bottom: 20px;">
+          <h5>流体图片（max-width: 100%）</h5>
+          <img src="https://via.placeholder.com/800x400/1890ff/ffffff?text=Fluid+Image" alt="流体图片示例" class="fluid-image">
+        </div>
+        
+        <div>
+          <h5>固定图片（width: 400px）</h5>
+          <img src="https://via.placeholder.com/800x400/ff4d4f/ffffff?text=Fixed+Image" alt="固定图片示例" class="fixed-image">
+        </div>
+      </div>
+      
+      <h3>2.3 流体网格</h3>
+      <p>使用Grid或Flexbox创建流体网格布局：</p>
+      
+      <div class="code-block">
+        .grid { <br/>
+          display: grid; <br/>
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); <br/>
+          gap: 20px; <br/>
+        }
+      </div>
+      
+      <div class="demo-area">
+        <h4>流体网格演示</h4>
+        <p>调整浏览器窗口大小，观察网格如何自动调整：</p>
+        
+        <div class="fluid-grid">
+          <div class="grid-item">项目 1</div>
+          <div class="grid-item">项目 2</div>
+          <div class="grid-item">项目 3</div>
+          <div class="grid-item">项目 4</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>3. 响应式字体</h2>
+      <p>使用相对单位（如em、rem、vw）或函数（如calc()、clamp()）来创建响应式字体：</p>
+      
+      <div class="code-block">
+        .fixed-font { font-size: 16px; }<br/>
+        .fluid-font-em { font-size: 1.25em; } /* 相对于父元素 */ <br/>
+        .fluid-font-rem { font-size: 1.25rem; } /* 相对于根元素 */ <br/>
+        .fluid-font-vw { font-size: 2vw; } /* 视口宽度的2% */ <br/>
+        .fluid-font-calc { font-size: calc(16px + 0.5vw); } /* 基础大小 + 视口宽度的0.5% */ <br/>
+        .fluid-font-clamp { font-size: clamp(16px, 2vw, 24px); } /* 最小16px，首选2vw，最大24px */ 
+      </div>
+      
+      <div class="demo-area">
+        <h4>响应式字体演示</h4>
+        <p>调整浏览器窗口大小，观察不同字体单位的行为：</p>
+        
+        <p class="fixed-font">固定字体大小（16px）- 不会随视口变化</p>
+        <p class="fluid-font-em">使用em的字体（1.25em）- 相对于父元素</p>
+        <p class="fluid-font-rem">使用rem的字体（1.25rem）- 相对于根元素</p>
+        <p class="fluid-font-vw">使用vw的字体（2vw）- 随视口宽度变化</p>
+        <p class="fluid-font-calc">使用calc()的字体（calc(16px + 0.5vw)）- 基础大小 + 视口比例</p>
+        <p class="fluid-font-clamp">使用clamp()的字体（clamp(16px, 2vw, 24px)）- 有最小值和最大值限制</p>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function showDevice(device) {
+      // 隐藏所有设备
+      document.getElementById('mobile-device').style.display = 'none';
+      document.getElementById('tablet-device').style.display = 'none';
+      document.getElementById('desktop-device').style.display = 'none';
+      
+      // 显示选中的设备
+      document.getElementById(device + '-device').style.display = 'flex';
+      
+      // 更新按钮状态
+      const buttons = document.querySelectorAll('.viewport-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      // 找到对应的按钮并添加active类
+      const activeButton = Array.from(buttons).find(btn => {
+        return btn.textContent.toLowerCase().includes(device);
+      });
+      
+      if (activeButton) {
+        activeButton.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>

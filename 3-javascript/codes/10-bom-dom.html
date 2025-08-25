@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript BOM与DOM</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .demo-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background-color: #f8f8f8;
+            border-left: 4px solid #0066cc;
+            padding: 10px 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .result {
+            background-color: #e9f7ef;
+            border: 1px solid #27ae60;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .highlight {
+            background-color: yellow;
+        }
+        .hidden {
+            display: none;
+        }
+        .night-mode {
+            background-color: #333;
+            color: #f5f5f5;
+        }
+        .night-mode h1, .night-mode h2, .night-mode h3 {
+            color: #4da6ff;
+        }
+        .night-mode .demo-box {
+            background-color: #444;
+            border-color: #555;
+        }
+        .night-mode .code-box {
+            background-color: #222;
+            border-color: #4da6ff;
+        }
+        .night-mode button {
+            background-color: #555;
+            color: #fff;
+            border: 1px solid #777;
+        }
+        .night-mode a {
+            color: #4da6ff;
+        }
+        .night-mode table th {
+            background-color: #444;
+        }
+        .night-mode table td, .night-mode table th {
+            border-color: #555;
+        }
+        #todoList li {
+            margin: 5px 0;
+            padding: 5px;
+            background-color: #f9f9f9;
+            border-radius: 3px;
+        }
+        .night-mode #todoList li {
+            background-color: #444;
+        }
+        .completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .night-mode .completed {
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript BOM与DOM</h1>
+    
+    <h2>BOM与DOM的区别</h2>
+    <p>BOM（Browser Object Model，浏览器对象模型）和DOM（Document Object Model，文档对象模型）是JavaScript与浏览器交互的两个核心API。</p>
+    
+    <table>
+        <tr>
+            <th>特性</th>
+            <th>BOM</th>
+            <th>DOM</th>
+        </tr>
+        <tr>
+            <td>定义</td>
+            <td>浏览器对象模型，提供与浏览器交互的对象</td>
+            <td>文档对象模型，提供与页面内容交互的对象</td>
+        </tr>
+        <tr>
+            <td>核心对象</td>
+            <td>window</td>
+            <td>document</td>
+        </tr>
+        <tr>
+            <td>主要作用</td>
+            <td>控制浏览器行为（如导航、弹窗、定时器等）</td>
+            <td>操作网页内容（如HTML元素、属性、样式等）</td>
+        </tr>
+        <tr>
+            <td>标准化</td>
+            <td>没有正式标准，各浏览器实现可能不同</td>
+            <td>W3C标准，有明确规范</td>
+        </tr>
+        <tr>
+            <td>比喻</td>
+            <td>房子本身（浏览器窗口）</td>
+            <td>房子里的家具（网页内容）</td>
+        </tr>
+    </table>
+    
+    <h2>BOM（浏览器对象模型）</h2>
+    <p>BOM提供了与浏览器窗口交互的对象，核心是window对象，它是JavaScript在浏览器中的全局对象。</p>
+    
+    <h3>window对象</h3>
+    <p>window对象是BOM的核心，它代表浏览器窗口，同时也是全局对象。</p>
+    
+    <div class="code-box">
+        <pre><code>// window对象的一些属性和方法
+console.log(window.innerWidth); // 浏览器窗口的内部宽度
+console.log(window.innerHeight); // 浏览器窗口的内部高度
+console.log(window.outerWidth); // 浏览器窗口的外部宽度
+console.log(window.outerHeight); // 浏览器窗口的外部高度
+
+// 全局变量和函数实际上是window对象的属性和方法
+var message = "Hello";
+console.log(window.message); // "Hello"
+
+function sayHello() {
+    alert("Hello");
+}
+window.sayHello(); // 等同于直接调用sayHello()</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>window对象演示</h3>
+        <button id="showWindowInfo">显示窗口信息</button>
+        <div id="windowInfoResult" class="result"></div>
+    </div>
+    
+    <h3>弹窗交互</h3>
+    <p>BOM提供了三种弹窗方法：alert、confirm和prompt。</p>
+    
+    <div class="code-box">
+        <pre><code>// 警告框
+alert("这是一个警告框");
+
+// 确认框
+if (confirm("你确定要继续吗？")) {
+    console.log("用户点击了确定");
+} else {
+    console.log("用户点击了取消");
+}
+
+// 提示框
+const name = prompt("请输入你的名字", "默认值");
+if (name) {
+    console.log("你好，" + name);
+} else {
+    console.log("用户取消了输入");
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>弹窗交互演示</h3>
+        <button id="showAlert">显示警告框</button>
+        <button id="showConfirm">显示确认框</button>
+        <button id="showPrompt">显示提示框</button>
+        <div id="dialogResult" class="result"></div>
+    </div>
+    
+    <h3>location对象</h3>
+    <p>location对象提供了当前窗口中加载的文档的URL信息，以及导航功能。</p>
+    
+    <div class="code-box">
+        <pre><code>// location对象的属性
+console.log(location.href); // 完整的URL
+console.log(location.protocol); // 协议部分
+console.log(location.host); // 主机名和端口
+console.log(location.hostname); // 主机名
+console.log(location.port); // 端口
+console.log(location.pathname); // 路径部分
+console.log(location.search); // 查询字符串部分
+console.log(location.hash); // 锚点部分
+
+// 导航方法
+location.assign("https://www.example.com"); // 加载新页面
+location.replace("https://www.example.com"); // 加载新页面，但不会在历史记录中留下记录
+location.reload(); // 重新加载当前页面</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>location对象演示</h3>
+        <button id="showLocationInfo">显示URL信息</button>
+        <button id="reloadPage">重新加载页面</button>
+        <div id="locationResult" class="result"></div>
+    </div>
+    
+    <h3>定时器</h3>
+    <p>BOM提供了两种定时器方法：setTimeout（延时执行）和setInterval（周期执行）。</p>
+    
+    <div class="code-box">
+        <pre><code>// setTimeout - 延时执行一次
+const timeoutId = setTimeout(() => {
+    console.log("这条消息会在3秒后显示");
+}, 3000);
+
+// 取消定时器
+clearTimeout(timeoutId);
+
+// setInterval - 周期性执行
+const intervalId = setInterval(() => {
+    console.log("这条消息每2秒显示一次");
+}, 2000);
+
+// 取消定时器
+clearInterval(intervalId);</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>定时器演示</h3>
+        <button id="startTimeout">启动延时定时器</button>
+        <button id="startInterval">启动周期定时器</button>
+        <button id="stopTimers">停止所有定时器</button>
+        <div id="timerResult" class="result"></div>
+    </div>
+    
+    <h3>history对象</h3>
+    <p>history对象提供了操作浏览器会话历史的方法。</p>
+    
+    <div class="code-box">
+        <pre><code>// 导航到上一页
+history.back();
+
+// 导航到下一页
+history.forward();
+
+// 导航到历史中的某个点
+history.go(-2); // 后退两页
+history.go(1); // 前进一页
+
+// 获取历史记录长度
+console.log(history.length);</code></pre>
+    </div>
+    
+    <h2>DOM（文档对象模型）</h2>
+    <p>DOM将HTML文档表示为树结构，每个节点代表文档的一部分（如元素、属性、文本等）。通过DOM，JavaScript可以动态地访问和修改文档的内容、结构和样式。</p>
+    
+    <h3>获取元素</h3>
+    <p>DOM提供了多种方法来获取页面中的元素。</p>
+    
+    <div class="code-box">
+        <pre><code>// 通过ID获取元素
+const element = document.getElementById("myId");
+
+// 通过类名获取元素集合
+const elements = document.getElementsByClassName("myClass");
+
+// 通过标签名获取元素集合
+const divs = document.getElementsByTagName("div");
+
+// 通过CSS选择器获取第一个匹配的元素
+const firstElement = document.querySelector(".myClass");
+
+// 通过CSS选择器获取所有匹配的元素
+const allElements = document.querySelectorAll("div.myClass");</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>获取元素演示</h3>
+        <div id="elementDemo">
+            <p class="paragraph">这是第一段文字</p>
+            <p class="paragraph highlight">这是第二段高亮文字</p>
+            <p class="paragraph">这是第三段文字</p>
+        </div>
+        <button id="getById">通过ID获取</button>
+        <button id="getByClass">通过类名获取</button>
+        <button id="getByTag">通过标签名获取</button>
+        <button id="getByQuery">通过选择器获取</button>
+        <div id="getElementResult" class="result"></div>
+    </div>
+    
+    <h3>修改元素内容</h3>
+    <p>DOM提供了多种方法来修改元素的内容。</p>
+    
+    <div class="code-box">
+        <pre><code>// 修改文本内容
+element.textContent = "新的文本内容";
+
+// 修改HTML内容
+element.innerHTML = "&lt;strong&gt;新的HTML内容&lt;/strong&gt;";</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>修改内容演示</h3>
+        <div id="contentDemo">
+            <p id="textContent">这是原始文本内容</p>
+            <div id="htmlContent">这是原始HTML内容</div>
+        </div>
+        <button id="changeText">修改文本内容</button>
+        <button id="changeHTML">修改HTML内容</button>
+        <button id="resetContent">重置内容</button>
+    </div>
+    
+    <h3>修改元素样式</h3>
+    <p>DOM允许通过JavaScript动态修改元素的样式。</p>
+    
+    <div class="code-box">
+        <pre><code>// 直接修改内联样式
+element.style.color = "red";
+element.style.backgroundColor = "#f0f0f0";
+element.style.fontSize = "18px";
+
+// 添加或移除类
+element.classList.add("highlight");
+element.classList.remove("hidden");
+element.classList.toggle("active");
+element.classList.contains("highlight"); // 检查是否包含某个类</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>修改样式演示</h3>
+        <div id="styleDemo" style="padding: 10px; border: 1px solid #ccc;">
+            这是一个样式演示元素
+        </div>
+        <button id="changeColor">修改颜色</button>
+        <button id="changeBg">修改背景</button>
+        <button id="changeSize">修改字体大小</button>
+        <button id="toggleHighlight">切换高亮类</button>
+        <button id="resetStyle">重置样式</button>
+    </div>
+    
+    <h3>事件监听</h3>
+    <p>DOM允许为元素添加事件监听器，以响应用户交互。</p>
+    
+    <div class="code-box">
+        <pre><code>// 添加事件监听器
+element.addEventListener("click", function(event) {
+    console.log("元素被点击了");
+    console.log(event); // 事件对象
+});
+
+// 移除事件监听器
+function handleClick(event) {
+    console.log("处理点击事件");
+}
+element.addEventListener("click", handleClick);
+element.removeEventListener("click", handleClick);</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>事件监听演示</h3>
+        <div id="eventDemo" style="padding: 20px; background-color: #e0e0e0; text-align: center; cursor: pointer;">
+            点击、双击或鼠标悬停在此区域
+        </div>
+        <div id="eventResult" class="result"></div>
+    </div>
+    
+    <h3>DOM节点操作</h3>
+    <p>DOM提供了创建、添加、删除和替换节点的方法。</p>
+    
+    <div class="code-box">
+        <pre><code>// 创建新元素
+const newElement = document.createElement("div");
+newElement.textContent = "这是一个新元素";
+
+// 添加到父元素
+parentElement.appendChild(newElement);
+
+// 在特定位置插入
+parentElement.insertBefore(newElement, referenceElement);
+
+// 替换节点
+parentElement.replaceChild(newElement, oldElement);
+
+// 删除节点
+parentElement.removeChild(childElement);
+// 或者
+childElement.remove();</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>DOM节点操作演示</h3>
+        <div id="nodeDemo">
+            <ul id="itemList">
+                <li>项目 1</li>
+                <li>项目 2</li>
+                <li>项目 3</li>
+            </ul>
+        </div>
+        <button id="addItem">添加项目</button>
+        <button id="insertItem">插入项目</button>
+        <button id="replaceItem">替换项目</button>
+        <button id="removeItem">删除项目</button>
+        <button id="resetItems">重置列表</button>
+    </div>
+    
+    <h3>DOM节点遍历</h3>
+    <p>DOM提供了遍历节点树的属性。</p>
+    
+    <div class="code-box">
+        <pre><code>// 父节点
+const parent = element.parentNode;
+
+// 子节点列表
+const childNodes = element.childNodes; // 包括文本节点和注释节点
+const children = element.children; // 只包括元素节点
+
+// 第一个和最后一个子节点
+const firstChild = element.firstChild; // 可能是文本节点
+const firstElement = element.firstElementChild; // 第一个元素子节点
+const lastChild = element.lastChild;
+const lastElement = element.lastElementChild;
+
+// 兄弟节点
+const nextSibling = element.nextSibling; // 可能是文本节点
+const nextElement = element.nextElementSibling; // 下一个元素兄弟节点
+const prevSibling = element.previousSibling;
+const prevElement = element.previousElementSibling;</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>DOM节点遍历演示</h3>
+        <div id="traversalDemo">
+            <div class="parent">
+                <div class="child">子元素 1</div>
+                <div class="child">子元素 2</div>
+                <div class="child">子元素 3</div>
+            </div>
+        </div>
+        <button id="showParent">显示父节点</button>
+        <button id="showChildren">显示子节点</button>
+        <button id="showSiblings">显示兄弟节点</button>
+        <div id="traversalResult" class="result"></div>
+    </div>
+    
+    <h3>事件对象</h3>
+    <p>当事件触发时，事件处理函数会接收一个事件对象，包含有关事件的信息。</p>
+    
+    <div class="code-box">
+        <pre><code>element.addEventListener("click", function(event) {
+    // 事件类型
+    console.log(event.type); // "click"
+    
+    // 事件目标（触发事件的元素）
+    console.log(event.target);
+    
+    // 当前处理事件的元素
+    console.log(event.currentTarget);
+    
+    // 鼠标位置
+    console.log(event.clientX, event.clientY); // 相对于视口
+    console.log(event.pageX, event.pageY); // 相对于文档
+    
+    // 按键信息（键盘事件）
+    console.log(event.key, event.code);
+    
+    // 阻止默认行为
+    event.preventDefault();
+    
+    // 阻止事件冒泡
+    event.stopPropagation();
+});</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>事件对象演示</h3>
+        <a href="https://example.com" id="eventLink">点击此链接（默认行为已阻止）</a>
+        <div id="eventBubbleOuter" style="padding: 20px; background-color: #f0f0f0; margin-top: 10px;">
+            外层元素
+            <div id="eventBubbleInner" style="padding: 20px; background-color: #e0e0e0; margin: 10px;">
+                内层元素
+            </div>
+        </div>
+        <div id="eventObjectResult" class="result"></div>
+    </div>
+    
+    <h3>事件委托</h3>
+    <p>事件委托是一种利用事件冒泡的技术，通过在父元素上设置事件监听器来处理子元素的事件。</p>
+    
+    <div class="code-box">
+        <pre><code>// 不使用事件委托，为每个列表项添加事件监听器
+const items = document.querySelectorAll("li");
+items.forEach(item => {
+    item.addEventListener("click", function() {
+        console.log("列表项被点击：" + this.textContent);
+    });
+});
+
+// 使用事件委托，只在父元素上添加一个事件监听器
+const list = document.querySelector("ul");
+list.addEventListener("click", function(event) {
+    if (event.target.tagName === "LI") {
+        console.log("列表项被点击：" + event.target.textContent);
+    }
+});</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>事件委托演示</h3>
+        <p>点击下面的任意待办事项来切换其完成状态：</p>
+        <ul id="todoList">
+            <li>学习HTML基础</li>
+            <li>学习CSS样式</li>
+            <li>学习JavaScript</li>
+            <li>学习DOM操作</li>
+            <li>完成实战项目</li>
+        </ul>
+        <button id="addTodo">添加新待办事项</button>
+        <div id="delegationResult" class="result"></div>
+    </div>
+    
+    <h3>classList操作</h3>
+    <p>classList属性提供了一种更简洁的方式来操作元素的类。</p>
+    
+    <div class="code-box">
+        <pre><code>// 添加类
+element.classList.add("highlight", "active");
+
+// 移除类
+element.classList.remove("hidden");
+
+// 切换类（如果存在则移除，不存在则添加）
+element.classList.toggle("selected");
+
+// 检查是否包含某个类
+if (element.classList.contains("highlight")) {
+    console.log("元素包含highlight类");
+}
+
+// 替换类
+element.classList.replace("old-class", "new-class");</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>夜间模式切换（使用classList）</h3>
+        <button id="toggleNightMode">切换夜间模式</button>
+        <p>点击上面的按钮来切换页面的夜间模式。</p>
+    </div>
+    
+    <h2>实战案例：动态表单验证</h2>
+    <div class="demo-box">
+        <h3>注册表单</h3>
+        <form id="registrationForm">
+            <div style="margin-bottom: 10px;">
+                <label for="username">用户名：</label>
+                <input type="text" id="username" name="username">
+                <span id="usernameError" style="color: red; display: none;"></span>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label for="email">电子邮件：</label>
+                <input type="email" id="email" name="email">
+                <span id="emailError" style="color: red; display: none;"></span>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label for="password">密码：</label>
+                <input type="password" id="password" name="password">
+                <span id="passwordError" style="color: red; display: none;"></span>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label for="confirmPassword">确认密码：</label>
+                <input type="password" id="confirmPassword" name="confirmPassword">
+                <span id="confirmPasswordError" style="color: red; display: none;"></span>
+            </div>
+            <button type="submit" id="submitBtn">注册</button>
+        </form>
+        <div id="formResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <script>
+        // BOM演示 - window对象
+        document.getElementById('showWindowInfo').addEventListener('click', function() {
+            const result = document.getElementById('windowInfoResult');
+            result.innerHTML = `
+                <p>内部宽度: ${window.innerWidth}px</p>
+                <p>内部高度: ${window.innerHeight}px</p>
+                <p>外部宽度: ${window.outerWidth}px</p>
+                <p>外部高度: ${window.outerHeight}px</p>
+                <p>像素比: ${window.devicePixelRatio}</p>
+                <p>屏幕宽度: ${window.screen.width}px</p>
+                <p>屏幕高度: ${window.screen.height}px</p>
+            `;
+        });
+        
+        // BOM演示 - 弹窗交互
+        document.getElementById('showAlert').addEventListener('click', function() {
+            alert("这是一个警告框");
+            document.getElementById('dialogResult').textContent = "显示了警告框";
+        });
+        
+        document.getElementById('showConfirm').addEventListener('click', function() {
+            const result = confirm("你确定要继续吗？");
+            document.getElementById('dialogResult').textContent = 
+                result ? "用户点击了确定" : "用户点击了取消";
+        });
+        
+        document.getElementById('showPrompt').addEventListener('click', function() {
+            const name = prompt("请输入你的名字", "访客");
+            const result = document.getElementById('dialogResult');
+            if (name === null) {
+                result.textContent = "用户取消了输入";
+            } else if (name === "") {
+                result.textContent = "用户没有输入任何内容";
+            } else {
+                result.textContent = `你好，${name}！`;
+            }
+        });
+        
+        // BOM演示 - location对象
+        document.getElementById('showLocationInfo').addEventListener('click', function() {
+            const result = document.getElementById('locationResult');
+            result.innerHTML = `
+                <p>完整URL: ${location.href}</p>
+                <p>协议: ${location.protocol}</p>
+                <p>主机: ${location.host}</p>
+                <p>主机名: ${location.hostname}</p>
+                <p>端口: ${location.port || "(默认)"}</p>
+                <p>路径: ${location.pathname}</p>
+                <p>查询字符串: ${location.search || "(无)"}</p>
+                <p>锚点: ${location.hash || "(无)"}</p>
+            `;
+        });
+        
+        document.getElementById('reloadPage').addEventListener('click', function() {
+            const result = document.getElementById('locationResult');
+            result.textContent = "页面将在1秒后重新加载...";
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        });
+        
+        // BOM演示 - 定时器
+        let timeoutId = null;
+        let intervalId = null;
+        let intervalCount = 0;
+        
+        document.getElementById('startTimeout').addEventListener('click', function() {
+            const result = document.getElementById('timerResult');
+            result.textContent = "延时定时器已启动，3秒后显示消息...";
+            
+            // 清除之前的定时器
+            if (timeoutId) clearTimeout(timeoutId);
+            
+            timeoutId = setTimeout(() => {
+                result.textContent = "延时定时器触发了！这条消息在3秒后显示。";
+            }, 3000);
+        });
+        
+        document.getElementById('startInterval').addEventListener('click', function() {
+            const result = document.getElementById('timerResult');
+            result.textContent = "周期定时器已启动，每2秒更新一次...";
+            
+            // 清除之前的定时器
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalCount = 0;
+            }
+            
+            intervalId = setInterval(() => {
+                intervalCount++;
+                result.textContent = `周期定时器第${intervalCount}次触发！每2秒触发一次。`;
+                
+                // 自动停止，避免无限运行
+                if (intervalCount >= 5) {
+                    clearInterval(intervalId);
+                    result.textContent += "\n周期定时器已自动停止。";
+                    intervalId = null;
+                }
+            }, 2000);
+        });
+        
+        document.getElementById('stopTimers').addEventListener('click', function() {
+            const result = document.getElementById('timerResult');
+            let message = "";
+            
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+                timeoutId = null;
+                message += "延时定时器已停止。";
+            }
+            
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+                intervalCount = 0;
+                message += "\n周期定时器已停止。";
+            }
+            
+            result.textContent = message || "没有正在运行的定时器。";
+        });
+        
+        // DOM演示 - 获取元素
+        document.getElementById('getById').addEventListener('click', function() {
+            const demo = document.getElementById('elementDemo');
+            const result = document.getElementById('getElementResult');
+            result.innerHTML = `通过ID获取: 找到了ID为"elementDemo"的元素，它包含${demo.children.length}个子元素。`;
+            
+            // 高亮显示获取的元素
+            demo.style.border = '2px solid red';
+            setTimeout(() => {
+                demo.style.border = '';
+            }, 1500);
+        });
+        
+        document.getElementById('getByClass').addEventListener('click', function() {
+            const paragraphs = document.getElementsByClassName('paragraph');
+            const result = document.getElementById('getElementResult');
+            result.innerHTML = `通过类名获取: 找到了${paragraphs.length}个类名为"paragraph"的元素。`;
+            
+            // 高亮显示获取的元素
+            for (let i = 0; i < paragraphs.length; i++) {
+                paragraphs[i].style.border = '2px solid blue';
+                setTimeout(() => {
+                    paragraphs[i].style.border = '';
+                }, 1500);
+            }
+        });
+        
+        document.getElementById('getByTag').addEventListener('click', function() {
+            const demo = document.getElementById('elementDemo');
+            const paragraphs = demo.getElementsByTagName('p');
+            const result = document.getElementById('getElementResult');
+            result.innerHTML = `通过标签名获取: 在演示区域中找到了${paragraphs.length}个p标签元素。`;
+            
+            // 高亮显示获取的元素
+            for (let i = 0; i < paragraphs.length; i++) {
+                paragraphs[i].style.border = '2px solid green';
+                setTimeout(() => {
+                    paragraphs[i].style.border = '';
+                }, 1500);
+            }
+        });
+        
+        document.getElementById('getByQuery').addEventListener('click', function() {
+            const highlightP = document.querySelector('.paragraph.highlight');
+            const allP = document.querySelectorAll('#elementDemo p');
+            const result = document.getElementById('getElementResult');
+            
+            result.innerHTML = `通过选择器获取: <br>
+                - querySelector('.paragraph.highlight'): ${highlightP ? '找到了高亮段落' : '未找到'}<br>
+                - querySelectorAll('#elementDemo p'): 找到了${allP.length}个段落`;
+            
+            // 高亮显示获取的元素
+            if (highlightP) {
+                highlightP.style.border = '2px solid purple';
+                setTimeout(() => {
+                    highlightP.style.border = '';
+                }, 1500);
+            }
+        });
+        
+        // DOM演示 - 修改内容
+        const originalText = document.getElementById('textContent').textContent;
+        const originalHTML = document.getElementById('htmlContent').innerHTML;
+        
+        document.getElementById('changeText').addEventListener('click', function() {
+            const textElement = document.getElementById('textContent');
+            textElement.textContent = "这是通过textContent修改的新文本内容！";
+        });
+        
+        document.getElementById('changeHTML').addEventListener('click', function() {
+            const htmlElement = document.getElementById('htmlContent');
+            htmlElement.innerHTML = "这是通过innerHTML修改的内容，<strong>支持HTML标签</strong>和<em>格式化</em>！";
+        });
+        
+        document.getElementById('resetContent').addEventListener('click', function() {
+            document.getElementById('textContent').textContent = originalText;
+            document.getElementById('htmlContent').innerHTML = originalHTML;
+        });
+        
+        // DOM演示 - 修改样式
+        const styleDemo = document.getElementById('styleDemo');
+        const originalStyle = styleDemo.getAttribute('style');
+        
+        document.getElementById('changeColor').addEventListener('click', function() {
+            styleDemo.style.color = 'red';
+        });
+        
+        document.getElementById('changeBg').addEventListener('click', function() {
+            styleDemo.style.backgroundColor = '#f0f8ff';
+        });
+        
+        document.getElementById('changeSize').addEventListener('click', function() {
+            styleDemo.style.fontSize = '20px';
+        });
+        
+        document.getElementById('toggleHighlight').addEventListener('click', function() {
+            styleDemo.classList.toggle('highlight');
+        });
+        
+        document.getElementById('resetStyle').addEventListener('click', function() {
+            styleDemo.setAttribute('style', originalStyle);
+            styleDemo.classList.remove('highlight');
+        });
+        
+        // DOM演示 - 事件监听
+        const eventDemo = document.getElementById('eventDemo');
+        const eventResult = document.getElementById('eventResult');
+        
+        eventDemo.addEventListener('click', function(event) {
+            eventResult.innerHTML += `<p>点击事件触发 - 坐标: (${event.clientX}, ${event.clientY})</p>`;
+        });
+        
+        eventDemo.addEventListener('dblclick', function() {
+            eventResult.innerHTML = '<p>双击事件触发 - 已清除之前的事件记录</p>';
+        });
+        
+        eventDemo.addEventListener('mouseover', function() {
+            eventDemo.style.backgroundColor = '#d0d0d0';
+        });
+        
+        eventDemo.addEventListener('mouseout', function() {
+            eventDemo.style.backgroundColor = '#e0e0e0';
+        });
+        
+        // DOM演示 - DOM节点操作
+        const itemList = document.getElementById('itemList');
+        const originalItems = itemList.innerHTML;
+        let itemCounter = 4;
+        
+        document.getElementById('addItem').addEventListener('click', function() {
+            // 创建新元素
+            const newItem = document.createElement('li');
+            newItem.textContent = `项目 ${itemCounter++}`;
+            
+            // 添加到列表末尾
+            itemList.appendChild(newItem);
+        });
+        
+        document.getElementById('insertItem').addEventListener('click', function() {
+            if (itemList.children.length > 0) {
+                // 创建新元素
+                const newItem = document.createElement('li');
+                newItem.textContent = `插入的项目 ${itemCounter++}`;
+                
+                // 插入到第一个位置
+                itemList.insertBefore(newItem, itemList.firstElementChild);
+            }
+        });
+        
+        document.getElementById('replaceItem').addEventListener('click', function() {
+            if (itemList.children.length > 0) {
+                // 创建新元素
+                const newItem = document.createElement('li');
+                newItem.textContent = `替换的项目 ${itemCounter++}`;
+                
+                // 替换第一个项目
+                itemList.replaceChild(newItem, itemList.firstElementChild);
+            }
+        });
+        
+        document.getElementById('removeItem').addEventListener('click', function() {
+            if (itemList.children.length > 0) {
+                // 删除最后一个项目
+                itemList.removeChild(itemList.lastElementChild);
+            }
+        });
+        
+        document.getElementById('resetItems').addEventListener('click', function() {
+            itemList.innerHTML = originalItems;
+            itemCounter = 4;
+        });
+        
+        // DOM演示 - DOM节点遍历
+        const traversalDemo = document.getElementById('traversalDemo');
+        const traversalResult = document.getElementById('traversalResult');
+        
+        document.getElementById('showParent').addEventListener('click', function() {
+            const child = traversalDemo.querySelector('.child');
+            const parent = child.parentNode;
+            
+            traversalResult.innerHTML = `
+                <p>子元素: ${child.textContent}</p>
+                <p>父元素: ${parent.className}</p>
+            `;
+            
+            // 高亮显示
+            parent.style.border = '2px solid red';
+            setTimeout(() => {
+                parent.style.border = '';
+            }, 1500);
+        });
+        
+        document.getElementById('showChildren').addEventListener('click', function() {
+            const parent = traversalDemo.querySelector('.parent');
+            const children = parent.children;
+            
+            let result = `<p>父元素: ${parent.className}</p><p>子元素列表:</p><ul>`;
+            for (let i = 0; i < children.length; i++) {
+                result += `<li>${children[i].textContent}</li>`;
+                
+                // 高亮显示
+                children[i].style.border = '2px solid blue';
+                setTimeout(() => {
+                    children[i].style.border = '';
+                }, 1500);
+            }
+            result += '</ul>';
+            
+            traversalResult.innerHTML = result;
+        });
+        
+        document.getElementById('showSiblings').addEventListener('click', function() {
+            const middleChild = traversalDemo.querySelectorAll('.child')[1];
+            const prevSibling = middleChild.previousElementSibling;
+            const nextSibling = middleChild.nextElementSibling;
+            
+            traversalResult.innerHTML = `
+                <p>当前元素: ${middleChild.textContent}</p>
+                <p>上一个兄弟元素: ${prevSibling ? prevSibling.textContent : '无'}</p>
+                <p>下一个兄弟元素: ${nextSibling ? nextSibling.textContent : '无'}</p>
+            `;
+            
+            // 高亮显示
+            middleChild.style.border = '2px solid green';
+            if (prevSibling) prevSibling.style.border = '2px solid orange';
+            if (nextSibling) nextSibling.style.border = '2px solid purple';
+            
+            setTimeout(() => {
+                middleChild.style.border = '';
+                if (prevSibling) prevSibling.style.border = '';
+                if (nextSibling) nextSibling.style.border = '';
+            }, 1500);
+        });
+        
+        // DOM演示 - 事件对象
+        document.getElementById('eventLink').addEventListener('click', function(event) {
+            // 阻止默认行为（跳转链接）
+            event.preventDefault();
+            
+            const result = document.getElementById('eventObjectResult');
+            result.innerHTML = `
+                <p>链接点击事件已触发，但默认行为（跳转）已被阻止</p>
+                <p>事件类型: ${event.type}</p>
+                <p>事件目标: ${event.target.tagName}</p>
+                <p>鼠标位置: (${event.clientX}, ${event.clientY})</p>
+            `;
+        });
+        
+        // 事件冒泡演示
+        document.getElementById('eventBubbleOuter').addEventListener('click', function() {
+            const result = document.getElementById('eventObjectResult');
+            result.innerHTML += '<p>外层元素的点击事件被触发（通过冒泡或直接点击）</p>';
+        });
+        
+        document.getElementById('eventBubbleInner').addEventListener('click', function(event) {
+            const result = document.getElementById('eventObjectResult');
+            result.innerHTML = '<p>内层元素的点击事件被触发</p>';
+            
+            // 取消注释下面一行可以阻止事件冒泡
+            // event.stopPropagation();
+        });
+        
+        // DOM演示 - 事件委托
+        document.getElementById('todoList').addEventListener('click', function(event) {
+            // 检查点击的是否为列表项
+            if (event.target.tagName === 'LI') {
+                // 切换完成状态
+                event.target.classList.toggle('completed');
+                
+                const result = document.getElementById('delegationResult');
+                result.textContent = `待办事项 "${event.target.textContent}" 的状态已切换`;
+            }
+        });
+        
+        document.getElementById('addTodo').addEventListener('click', function() {
+            const todoList = document.getElementById('todoList');
+            const newTodo = document.createElement('li');
+            newTodo.textContent = `新待办事项 ${todoList.children.length + 1}`;
+            todoList.appendChild(newTodo);
+            
+            const result = document.getElementById('delegationResult');
+            result.textContent = `已添加新待办事项: "${newTodo.textContent}"`;
+        });
+        
+        // DOM演示 - classList
+        document.getElementById('toggleNightMode').addEventListener('click', function() {
+            document.body.classList.toggle('night-mode');
+            
+            const button = this;
+            if (document.body.classList.contains('night-mode')) {
+                button.textContent = '切换到日间模式';
+            } else {
+                button.textContent = '切换到夜间模式';
+            }
+        });
+        
+        // 实战案例：动态表单验证
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表单提交
+            
+            let isValid = true;
+            
+            // 验证用户名
+            const username = document.getElementById('username').value.trim();
+            const usernameError = document.getElementById('usernameError');
+            if (username === '') {
+                usernameError.textContent = '用户名不能为空';
+                usernameError.style.display = 'inline';
+                isValid = false;
+            } else if (username.length < 3) {
+                usernameError.textContent = '用户名长度不能少于3个字符';
+                usernameError.style.display = 'inline';
+                isValid = false;
+            } else {
+                usernameError.style.display = 'none';
+            }
+            
+            // 验证电子邮件
+            const email = document.getElementById('email').value.trim();
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '') {
+                emailError.textContent = '电子邮件不能为空';
+                emailError.style.display = 'inline';
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                emailError.textContent = '请输入有效的电子邮件地址';
+                emailError.style.display = 'inline';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+            }
+            
+            // 验证密码
+            const password = document.getElementById('password').value;
+            const passwordError = document.getElementById('passwordError');
+            if (password === '') {
+                passwordError.textContent = '密码不能为空';
+                passwordError.style.display = 'inline';
+                isValid = false;
+            } else if (password.length < 6) {
+                passwordError.textContent = '密码长度不能少于6个字符';
+                passwordError.style.display = 'inline';
+                isValid = false;
+            } else {
+                passwordError.style.display = 'none';
+            }
+            
+            // 验证确认密码
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            if (confirmPassword === '') {
+                confirmPasswordError.textContent = '请确认密码';
+                confirmPasswordError.style.display = 'inline';
+                isValid = false;
+            } else if (confirmPassword !== password) {
+                confirmPasswordError.textContent = '两次输入的密码不一致';
+                confirmPasswordError.style.display = 'inline';
+                isValid = false;
+            } else {
+                confirmPasswordError.style.display = 'none';
+            }
+            
+            // 如果表单验证通过
+            if (isValid) {
+                const formResult = document.getElementById('formResult');
+                formResult.style.display = 'block';
+                formResult.innerHTML = `
+                    <h4>注册成功！</h4>
+                    <p>用户名: ${username}</p>
+                    <p>电子邮件: ${email}</p>
+                    <p>密码: ${'*'.repeat(password.length)}</p>
+                `;
+                
+                // 重置表单
+                this.reset();
+            }
+        });
+        
+        // 实时验证
+        document.getElementById('username').addEventListener('blur', function() {
+            const username = this.value.trim();
+            const usernameError = document.getElementById('usernameError');
+            if (username === '') {
+                usernameError.textContent = '用户名不能为空';
+                usernameError.style.display = 'inline';
+            } else if (username.length < 3) {
+                usernameError.textContent = '用户名长度不能少于3个字符';
+                usernameError.style.display = 'inline';
+            } else {
+                usernameError.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value.trim();
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '') {
+                emailError.textContent = '电子邮件不能为空';
+                emailError.style.display = 'inline';
+            } else if (!emailRegex.test(email)) {
+                emailError.textContent = '请输入有效的电子邮件地址';
+                emailError.style.display = 'inline';
+            } else {
+                emailError.style.display = 'none';
+            }
+        });
+    </script>
+    
+    <a href="index.html" class="back-link">返回首页</a>
+</body>
+</html>

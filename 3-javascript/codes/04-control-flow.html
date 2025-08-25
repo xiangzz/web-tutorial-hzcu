@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>控制流</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .demo-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background-color: #f8f8f8;
+            border-left: 4px solid #0066cc;
+            padding: 10px 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .result {
+            background-color: #e9f7ef;
+            border: 1px solid #27ae60;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        input, select {
+            padding: 5px;
+            margin: 5px 0;
+        }
+        #loopOutput, #switchOutput {
+            min-height: 100px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript控制流</h1>
+    
+    <h2>条件语句</h2>
+    <p>条件语句用于根据不同的条件执行不同的代码块。</p>
+    
+    <h3>if...else语句</h3>
+    <div class="code-box">
+        <pre><code>// 基本语法
+if (条件) {
+    // 如果条件为true，执行这里的代码
+} else {
+    // 如果条件为false，执行这里的代码
+}
+
+// 多条件判断
+if (条件1) {
+    // 如果条件1为true，执行这里的代码
+} else if (条件2) {
+    // 如果条件1为false但条件2为true，执行这里的代码
+} else {
+    // 如果所有条件都为false，执行这里的代码
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>if...else演示</h3>
+        <label>输入一个数字: </label>
+        <input type="number" id="numberInput" value="50">
+        <button id="checkNumber">检查</button>
+        <p id="numberResult"></p>
+    </div>
+    
+    <h3>switch语句</h3>
+    <p>switch语句用于根据不同的条件执行不同的代码块，特别适合有多个固定值的情况。</p>
+    
+    <div class="code-box">
+        <pre><code>// 基本语法
+switch(表达式) {
+    case 值1:
+        // 当表达式等于值1时执行的代码
+        break;
+    case 值2:
+        // 当表达式等于值2时执行的代码
+        break;
+    default:
+        // 当表达式不等于任何case值时执行的代码
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>switch演示</h3>
+        <label>选择一个水果: </label>
+        <select id="fruitSelect">
+            <option value="apple">苹果</option>
+            <option value="banana">香蕉</option>
+            <option value="orange">橙子</option>
+            <option value="grape">葡萄</option>
+            <option value="other">其他</option>
+        </select>
+        <button id="checkFruit">检查</button>
+        <div id="switchOutput"></div>
+    </div>
+    
+    <h2>循环语句</h2>
+    <p>循环语句用于多次执行同一块代码。</p>
+    
+    <h3>for循环</h3>
+    <div class="code-box">
+        <pre><code>// 基本语法
+for (初始化; 条件; 更新) {
+    // 循环体代码
+}
+
+// 示例
+for (let i = 0; i < 5; i++) {
+    console.log(i); // 输出0, 1, 2, 3, 4
+}</code></pre>
+    </div>
+    
+    <h3>while循环</h3>
+    <div class="code-box">
+        <pre><code>// 基本语法
+while (条件) {
+    // 循环体代码
+}
+
+// 示例
+let i = 0;
+while (i < 5) {
+    console.log(i); // 输出0, 1, 2, 3, 4
+    i++;
+}</code></pre>
+    </div>
+    
+    <h3>do...while循环</h3>
+    <div class="code-box">
+        <pre><code>// 基本语法
+do {
+    // 循环体代码
+} while (条件);
+
+// 示例
+let i = 0;
+do {
+    console.log(i); // 至少输出一次0，然后是1, 2, 3, 4
+    i++;
+} while (i < 5);</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>循环演示</h3>
+        <label>选择循环类型: </label>
+        <select id="loopType">
+            <option value="for">for循环</option>
+            <option value="while">while循环</option>
+            <option value="dowhile">do...while循环</option>
+            <option value="forof">for...of循环</option>
+            <option value="forin">for...in循环</option>
+        </select>
+        <label>循环次数: </label>
+        <input type="number" id="loopCount" value="5" min="1" max="20">
+        <button id="runLoop">运行循环</button>
+        <div id="loopOutput"></div>
+    </div>
+    
+    <h3>for...of循环（ES6）</h3>
+    <p>用于遍历可迭代对象（如数组、字符串等）的值。</p>
+    
+    <div class="code-box">
+        <pre><code>// 基本语法
+for (变量 of 可迭代对象) {
+    // 循环体代码
+}
+
+// 示例
+const fruits = ['苹果', '香蕉', '橙子'];
+for (const fruit of fruits) {
+    console.log(fruit); // 输出 '苹果', '香蕉', '橙子'
+}</code></pre>
+    </div>
+    
+    <h3>for...in循环</h3>
+    <p>用于遍历对象的可枚举属性。</p>
+    
+    <div class="code-box">
+        <pre><code>// 基本语法
+for (变量 in 对象) {
+    // 循环体代码
+}
+
+// 示例
+const person = {name: '张三', age: 30, job: '工程师'};
+for (const key in person) {
+    console.log(key + ': ' + person[key]);
+    // 输出 'name: 张三', 'age: 30', 'job: 工程师'
+}</code></pre>
+    </div>
+    
+    <h3>break和continue语句</h3>
+    <p>break用于跳出循环，continue用于跳过当前迭代。</p>
+    
+    <div class="code-box">
+        <pre><code>// break示例
+for (let i = 0; i < 10; i++) {
+    if (i === 5) {
+        break; // 当i等于5时，跳出循环
+    }
+    console.log(i); // 输出0, 1, 2, 3, 4
+}
+
+// continue示例
+for (let i = 0; i < 10; i++) {
+    if (i === 5) {
+        continue; // 当i等于5时，跳过当前迭代
+    }
+    console.log(i); // 输出0, 1, 2, 3, 4, 6, 7, 8, 9
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>break和continue演示</h3>
+        <button id="demoBreak">演示break</button>
+        <button id="demoContinue">演示continue</button>
+        <div id="breakContinueOutput" class="result"></div>
+    </div>
+    
+    <script>
+        // if...else演示
+        document.getElementById('checkNumber').addEventListener('click', function() {
+            const number = parseInt(document.getElementById('numberInput').value);
+            let result = '';
+            
+            if (number > 100) {
+                result = `${number} 大于 100`;
+            } else if (number > 50) {
+                result = `${number} 大于 50 但不大于 100`;
+            } else if (number > 0) {
+                result = `${number} 是正数但不大于 50`;
+            } else if (number === 0) {
+                result = `${number} 等于 0`;
+            } else {
+                result = `${number} 是负数`;
+            }
+            
+            document.getElementById('numberResult').textContent = result;
+        });
+        
+        // switch演示
+        document.getElementById('checkFruit').addEventListener('click', function() {
+            const fruit = document.getElementById('fruitSelect').value;
+            const output = document.getElementById('switchOutput');
+            output.innerHTML = '';
+            
+            // 添加代码显示
+            const codeDisplay = document.createElement('pre');
+            codeDisplay.style.backgroundColor = '#f0f0f0';
+            codeDisplay.style.padding = '10px';
+            codeDisplay.style.borderRadius = '5px';
+            codeDisplay.style.marginBottom = '10px';
+            codeDisplay.textContent = `switch(fruit) {
+    case 'apple':
+        result = '苹果是红色或绿色的水果';
+        break;
+    case 'banana':
+        result = '香蕉是黄色的水果';
+        break;
+    case 'orange':
+        result = '橙子是橙色的水果';
+        break;
+    case 'grape':
+        result = '葡萄可以是紫色或绿色的水果';
+        break;
+    default:
+        result = '未知水果';
+}`;
+            output.appendChild(codeDisplay);
+            
+            // 执行switch语句
+            let result = '';
+            switch(fruit) {
+                case 'apple':
+                    result = '苹果是红色或绿色的水果';
+                    break;
+                case 'banana':
+                    result = '香蕉是黄色的水果';
+                    break;
+                case 'orange':
+                    result = '橙子是橙色的水果';
+                    break;
+                case 'grape':
+                    result = '葡萄可以是紫色或绿色的水果';
+                    break;
+                default:
+                    result = '未知水果';
+            }
+            
+            // 显示结果
+            const resultDisplay = document.createElement('div');
+            resultDisplay.className = 'result';
+            resultDisplay.textContent = `结果: ${result}`;
+            output.appendChild(resultDisplay);
+        });
+        
+        // 循环演示
+        document.getElementById('runLoop').addEventListener('click', function() {
+            const loopType = document.getElementById('loopType').value;
+            const count = parseInt(document.getElementById('loopCount').value);
+            const output = document.getElementById('loopOutput');
+            output.innerHTML = '';
+            
+            // 添加代码显示
+            const codeDisplay = document.createElement('pre');
+            codeDisplay.style.backgroundColor = '#f0f0f0';
+            codeDisplay.style.padding = '10px';
+            codeDisplay.style.borderRadius = '5px';
+            codeDisplay.style.marginBottom = '10px';
+            
+            // 执行循环并显示结果
+            const resultDisplay = document.createElement('div');
+            resultDisplay.className = 'result';
+            
+            let result = '';
+            
+            switch(loopType) {
+                case 'for':
+                    codeDisplay.textContent = `for (let i = 0; i < ${count}; i++) {
+    console.log(i);
+}`;
+                    
+                    for (let i = 0; i < count; i++) {
+                        result += `迭代 ${i}<br>`;
+                    }
+                    break;
+                    
+                case 'while':
+                    codeDisplay.textContent = `let i = 0;
+while (i < ${count}) {
+    console.log(i);
+    i++;
+}`;
+                    
+                    let i = 0;
+                    while (i < count) {
+                        result += `迭代 ${i}<br>`;
+                        i++;
+                    }
+                    break;
+                    
+                case 'dowhile':
+                    codeDisplay.textContent = `let i = 0;
+do {
+    console.log(i);
+    i++;
+} while (i < ${count});`;
+                    
+                    let j = 0;
+                    do {
+                        result += `迭代 ${j}<br>`;
+                        j++;
+                    } while (j < count);
+                    break;
+                    
+                case 'forof':
+                    codeDisplay.textContent = `const numbers = [];
+for (let i = 0; i < ${count}; i++) {
+    numbers.push(i);
+}
+
+for (const num of numbers) {
+    console.log(num);
+}`;
+                    
+                    const numbers = [];
+                    for (let i = 0; i < count; i++) {
+                        numbers.push(i);
+                    }
+                    
+                    for (const num of numbers) {
+                        result += `值: ${num}<br>`;
+                    }
+                    break;
+                    
+                case 'forin':
+                    codeDisplay.textContent = `const obj = {};
+for (let i = 0; i < ${count}; i++) {
+    obj['key' + i] = '值' + i;
+}
+
+for (const key in obj) {
+    console.log(key + ': ' + obj[key]);
+}`;
+                    
+                    const obj = {};
+                    for (let i = 0; i < count; i++) {
+                        obj['key' + i] = '值' + i;
+                    }
+                    
+                    for (const key in obj) {
+                        result += `${key}: ${obj[key]}<br>`;
+                    }
+                    break;
+            }
+            
+            output.appendChild(codeDisplay);
+            resultDisplay.innerHTML = result;
+            output.appendChild(resultDisplay);
+        });
+        
+        // break和continue演示
+        document.getElementById('demoBreak').addEventListener('click', function() {
+            const output = document.getElementById('breakContinueOutput');
+            let result = '<strong>break示例:</strong><br>';
+            
+            for (let i = 0; i < 10; i++) {
+                if (i === 5) {
+                    result += `i等于${i}，执行break，跳出循环<br>`;
+                    break;
+                }
+                result += `迭代 ${i}<br>`;
+            }
+            
+            output.innerHTML = result;
+        });
+        
+        document.getElementById('demoContinue').addEventListener('click', function() {
+            const output = document.getElementById('breakContinueOutput');
+            let result = '<strong>continue示例:</strong><br>';
+            
+            for (let i = 0; i < 10; i++) {
+                if (i === 5) {
+                    result += `i等于${i}，执行continue，跳过当前迭代<br>`;
+                    continue;
+                }
+                result += `迭代 ${i}<br>`;
+            }
+            
+            output.innerHTML = result;
+        });
+    </script>
+    
+    <a href="index.html" class="back-link">返回首页</a>
+</body>
+</html>

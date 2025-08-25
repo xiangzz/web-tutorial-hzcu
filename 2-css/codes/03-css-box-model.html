@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS盒模型演示</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .demo-section {
+      margin-bottom: 30px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+    
+    /* 盒模型演示 */
+    .box-model-container {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    
+    .box-model {
+      width: 45%;
+      text-align: center;
+    }
+    
+    /* 标准盒模型 (content-box) */
+    .content-box {
+      box-sizing: content-box;
+      width: 200px;
+      height: 100px;
+      padding: 20px;
+      border: 10px solid #91d5ff;
+      margin: 20px auto;
+      background-color: #e6f7ff;
+      position: relative;
+    }
+    
+    /* IE盒模型 (border-box) */
+    .border-box {
+      box-sizing: border-box;
+      width: 200px;
+      height: 100px;
+      padding: 20px;
+      border: 10px solid #b7eb8f;
+      margin: 20px auto;
+      background-color: #f6ffed;
+      position: relative;
+    }
+    
+    /* 标注 */
+    .label {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+    }
+    
+    .dimension {
+      position: absolute;
+      font-size: 12px;
+      color: #333;
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+    
+    .content-width {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    .total-width {
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    /* 盒模型属性演示 */
+    .box-properties {
+      margin-top: 40px;
+    }
+    
+    .property-demo {
+      margin-bottom: 20px;
+    }
+    
+    /* 内边距演示 */
+    .padding-demo {
+      background-color: #e6f7ff;
+      border: 1px solid #91d5ff;
+      width: 300px;
+    }
+    
+    .padding-all {
+      padding: 20px;
+    }
+    
+    .padding-sides {
+      padding: 10px 30px;
+    }
+    
+    .padding-individual {
+      padding-top: 5px;
+      padding-right: 20px;
+      padding-bottom: 30px;
+      padding-left: 10px;
+    }
+    
+    /* 边框演示 */
+    .border-demo {
+      width: 300px;
+      height: 80px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background-color: #f9f9f9;
+    }
+    
+    .border-solid {
+      border: 2px solid #1890ff;
+    }
+    
+    .border-dashed {
+      border: 2px dashed #1890ff;
+    }
+    
+    .border-dotted {
+      border: 2px dotted #1890ff;
+    }
+    
+    .border-double {
+      border: 4px double #1890ff;
+    }
+    
+    .border-radius {
+      border: 2px solid #1890ff;
+      border-radius: 10px;
+    }
+    
+    /* 外边距演示 */
+    .margin-container {
+      background-color: #f0f0f0;
+      padding: 10px;
+      width: 400px;
+    }
+    
+    .margin-demo {
+      background-color: #f6ffed;
+      border: 1px solid #b7eb8f;
+      width: 200px;
+      padding: 10px;
+    }
+    
+    .margin-all {
+      margin: 20px;
+    }
+    
+    .margin-sides {
+      margin: 10px 30px;
+    }
+    
+    .margin-individual {
+      margin-top: 5px;
+      margin-right: 20px;
+      margin-bottom: 30px;
+      margin-left: 10px;
+    }
+    
+    .margin-auto {
+      margin: 0 auto;
+    }
+    
+    .margin-negative {
+      position: relative;
+      margin-top: -20px;
+      background-color: #fff0f6;
+      border-color: #ffadd2;
+    }
+    
+    /* 外边距合并演示 */
+    .margin-collapse {
+      margin-top: 40px;
+    }
+    
+    .collapse-demo {
+      background-color: #f0f0f0;
+      padding: 1px;
+      width: 400px;
+    }
+    
+    .collapse-box {
+      background-color: #f6ffed;
+      border: 1px solid #b7eb8f;
+      width: 300px;
+      padding: 10px;
+    }
+    
+    .margin-bottom-30 {
+      margin-bottom: 30px;
+    }
+    
+    .margin-top-50 {
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS盒模型演示</h1>
+  
+  <div class="demo-section">
+    <h2>盒模型概念</h2>
+    <p>CSS盒模型是CSS中的一个基本概念，它描述了元素内容（content）、内边距（padding）、边框（border）和外边距（margin）如何一起决定元素的总体大小和位置。</p>
+    
+    <div class="box-model-container">
+      <div class="box-model">
+        <h3>标准盒模型 (content-box)</h3>
+        <div class="content-box">
+          <div class="dimension content-width">内容: 200×100</div>
+          <div class="dimension total-width">总宽度: 200+40+20 = 260px</div>
+        </div>
+        <div class="label">width和height只包括内容区域</div>
+        <p>总宽度 = width + padding-left + padding-right + border-left + border-right</p>
+        <p>总高度 = height + padding-top + padding-bottom + border-top + border-bottom</p>
+      </div>
+      
+      <div class="box-model">
+        <h3>IE盒模型 (border-box)</h3>
+        <div class="border-box">
+          <div class="dimension content-width">内容: 140×60</div>
+          <div class="dimension total-width">总宽度: 200px</div>
+        </div>
+        <div class="label">width和height包括内容区域、内边距和边框</div>
+        <p>内容宽度 = width - padding-left - padding-right - border-left - border-right</p>
+        <p>内容高度 = height - padding-top - padding-bottom - border-top - border-bottom</p>
+      </div>
+    </div>
+    
+    <div class="box-sizing-code">
+      <h3>如何设置盒模型类型</h3>
+      <pre><code>/* 标准盒模型 */
+.content-box {
+  box-sizing: content-box; /* 默认值 */
+}
+
+/* IE盒模型 */
+.border-box {
+  box-sizing: border-box;
+}
+
+/* 全局设置IE盒模型（推荐） */
+* {
+  box-sizing: border-box;
+}</code></pre>
+    </div>
+  </div>
+  
+  <div class="demo-section box-properties">
+    <h2>盒模型属性详解</h2>
+    
+    <div class="property-demo">
+      <h3>内边距 (Padding)</h3>
+      <p>内边距是内容区域和边框之间的空间。</p>
+      
+      <div class="padding-demo padding-all">
+        <p>padding: 20px; (四边均为20px)</p>
+      </div>
+      <br>
+      
+      <div class="padding-demo padding-sides">
+        <p>padding: 10px 30px; (上下10px，左右30px)</p>
+      </div>
+      <br>
+      
+      <div class="padding-demo padding-individual">
+        <p>padding-top: 5px;<br>padding-right: 20px;<br>padding-bottom: 30px;<br>padding-left: 10px;</p>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>边框 (Border)</h3>
+      <p>边框围绕在内边距和内容外部。</p>
+      
+      <div class="border-demo border-solid">
+        <p>border: 2px solid #1890ff; (实线)</p>
+      </div>
+      
+      <div class="border-demo border-dashed">
+        <p>border: 2px dashed #1890ff; (虚线)</p>
+      </div>
+      
+      <div class="border-demo border-dotted">
+        <p>border: 2px dotted #1890ff; (点线)</p>
+      </div>
+      
+      <div class="border-demo border-double">
+        <p>border: 4px double #1890ff; (双线)</p>
+      </div>
+      
+      <div class="border-demo border-radius">
+        <p>border: 2px solid #1890ff;<br>border-radius: 10px; (圆角)</p>
+      </div>
+    </div>
+    
+    <div class="property-demo">
+      <h3>外边距 (Margin)</h3>
+      <p>外边距是边框外部的空间，用于控制元素之间的距离。</p>
+      
+      <div class="margin-container">
+        <div class="margin-demo margin-all">
+          <p>margin: 20px; (四边均为20px)</p>
+        </div>
+      </div>
+      <br>
+      
+      <div class="margin-container">
+        <div class="margin-demo margin-sides">
+          <p>margin: 10px 30px; (上下10px，左右30px)</p>
+        </div>
+      </div>
+      <br>
+      
+      <div class="margin-container">
+        <div class="margin-demo margin-individual">
+          <p>margin-top: 5px;<br>margin-right: 20px;<br>margin-bottom: 30px;<br>margin-left: 10px;</p>
+        </div>
+      </div>
+      <br>
+      
+      <div class="margin-container">
+        <div class="margin-demo margin-auto">
+          <p>margin: 0 auto; (水平居中)</p>
+        </div>
+      </div>
+      <br>
+      
+      <div class="margin-container" style="height: 100px;">
+        <div class="margin-demo">
+          <p>普通元素</p>
+        </div>
+        <div class="margin-demo margin-negative">
+          <p>margin-top: -20px; (负外边距)</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="property-demo margin-collapse">
+      <h3>外边距合并</h3>
+      <p>在垂直方向上，相邻元素的外边距会合并（取较大值），而不是相加。</p>
+      
+      <div class="collapse-demo">
+        <div class="collapse-box margin-bottom-30">
+          <p>这个元素的margin-bottom: 30px</p>
+        </div>
+        <div class="collapse-box margin-top-50">
+          <p>这个元素的margin-top: 50px</p>
+          <p>两个元素之间的间距是50px（取较大值），而不是80px（30px+50px）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h2>盒模型的实际应用</h2>
+    <p>理解盒模型对于精确控制页面布局至关重要。以下是一些实际应用：</p>
+    <ul>
+      <li><strong>精确计算宽度</strong>：使用border-box可以更直观地控制元素宽度</li>
+      <li><strong>创建等高列</strong>：使用padding和负margin可以创建视觉上等高的列</li>
+      <li><strong>控制元素间距</strong>：使用margin可以控制元素之间的间距</li>
+      <li><strong>创建边框效果</strong>：使用border和border-radius可以创建各种边框效果</li>
+    </ul>
+  </div>
+</body>
+</html>

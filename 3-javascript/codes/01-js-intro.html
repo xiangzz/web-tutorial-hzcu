@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript介绍与运行环境</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .demo-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background-color: #f8f8f8;
+            border-left: 4px solid #0066cc;
+            padding: 10px 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .result {
+            background-color: #e9f7ef;
+            border: 1px solid #27ae60;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript介绍与运行环境</h1>
+    
+    <h2>什么是JavaScript？</h2>
+    <p>JavaScript是一种轻量级的、解释型的、面向对象的、基于原型的编程语言。它最初被设计用来为网页添加交互性，但现在已经发展成为一种功能强大的编程语言，可以运行在浏览器、服务器和其他环境中。</p>
+    
+    <h2>JavaScript的特点</h2>
+    <ul>
+        <li><strong>解释型语言</strong>：不需要编译，直接由解释器执行</li>
+        <li><strong>单线程</strong>：JavaScript在浏览器中是单线程执行的</li>
+        <li><strong>基于原型的继承</strong>：不同于基于类的继承</li>
+        <li><strong>动态类型</strong>：变量的类型在运行时确定</li>
+        <li><strong>函数是一等公民</strong>：函数可以作为参数传递，也可以作为返回值</li>
+    </ul>
+    
+    <h2>JavaScript的运行环境</h2>
+    <p>JavaScript主要有两种运行环境：</p>
+    <ol>
+        <li><strong>浏览器环境</strong>：Chrome、Firefox、Safari、Edge等浏览器中的JavaScript引擎</li>
+        <li><strong>Node.js环境</strong>：基于Chrome V8引擎的JavaScript运行时，用于服务器端开发</li>
+    </ol>
+    
+    <h2>在HTML中嵌入JavaScript的方式</h2>
+    
+    <h3>1. 内联脚本</h3>
+    <div class="code-box">
+        <pre><code>&lt;script&gt;
+    // JavaScript代码
+    console.log("这是内联脚本");
+&lt;/script&gt;</code></pre>
+    </div>
+    
+    <h3>2. 外部脚本</h3>
+    <div class="code-box">
+        <pre><code>&lt;script src="path/to/script.js"&gt;&lt;/script&gt;</code></pre>
+    </div>
+    
+    <h3>3. 行内事件处理器（不推荐）</h3>
+    <div class="code-box">
+        <pre><code>&lt;button onclick="alert('按钮被点击了')"&gt;点击我&lt;/button&gt;</code></pre>
+    </div>
+    
+    <h2>实际演示</h2>
+    <div class="demo-box">
+        <p>这是一个简单的JavaScript演示。点击下面的按钮，查看JavaScript的运行效果：</p>
+        <button id="demoButton">点击我</button>
+        <div id="output" class="result" style="display: none;"></div>
+    </div>
+    
+    <h2>JavaScript控制台</h2>
+    <p>浏览器的开发者工具中包含一个JavaScript控制台，可以用来调试代码、查看输出和错误信息。</p>
+    <p>按F12或右键点击页面选择"检查"，然后切换到"Console"标签，可以看到控制台输出。</p>
+    <div class="code-box">
+        <pre><code>// 在控制台中尝试以下代码
+console.log("Hello, World!");
+console.error("这是一个错误信息");
+console.warn("这是一个警告信息");</code></pre>
+    </div>
+    
+    <script>
+        // 演示按钮的功能
+        document.getElementById('demoButton').addEventListener('click', function() {
+            const output = document.getElementById('output');
+            output.style.display = 'block';
+            output.innerHTML = '当前时间: ' + new Date().toLocaleString() + '<br>JavaScript正在运行！';
+            
+            // 在控制台输出信息
+            console.log('按钮被点击了');
+        });
+        
+        // 页面加载完成后在控制台输出信息
+        console.log('页面已加载完成，JavaScript环境正常运行中...');
+    </script>
+    
+    <a href="index.html" class="back-link">返回首页</a>
+</body>
+</html>

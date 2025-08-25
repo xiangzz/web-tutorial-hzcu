@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS传统布局方法演示</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .demo-section {
+      margin-bottom: 30px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+    
+    /* 通用样式 */
+    .box {
+      padding: 20px;
+      background-color: #f0f0f0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+    
+    /* 表格布局 */
+    .table-layout {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .table-row {
+      display: table-row;
+    }
+    
+    .table-cell {
+      display: table-cell;
+      padding: 10px;
+      border: 1px solid #ddd;
+      vertical-align: middle;
+    }
+    
+    .table-header {
+      background-color: #e6f7ff;
+      font-weight: bold;
+    }
+    
+    /* 浮动布局 */
+    .float-left {
+      float: left;
+      width: 30%;
+      margin-right: 2%;
+    }
+    
+    .float-right {
+      float: right;
+      width: 30%;
+    }
+    
+    .float-center {
+      float: left;
+      width: 36%;
+      margin-right: 2%;
+    }
+    
+    /* 定位布局 */
+    .position-container {
+      position: relative;
+      height: 300px;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    .position-static {
+      position: static;
+      background-color: #e6f7ff;
+      padding: 10px;
+      border: 1px solid #91d5ff;
+      margin: 10px;
+    }
+    
+    .position-relative {
+      position: relative;
+      top: 20px;
+      left: 20px;
+      background-color: #f6ffed;
+      padding: 10px;
+      border: 1px solid #b7eb8f;
+      margin: 10px;
+    }
+    
+    .position-absolute {
+      position: absolute;
+      top: 100px;
+      right: 30px;
+      background-color: #fff7e6;
+      padding: 10px;
+      border: 1px solid #ffd591;
+      width: 150px;
+    }
+    
+    .position-fixed {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #fff0f6;
+      padding: 10px;
+      border: 1px solid #ffadd2;
+      width: 150px;
+      z-index: 100;
+    }
+    
+    .position-sticky {
+      position: sticky;
+      top: 10px;
+      background-color: #f9f0ff;
+      padding: 10px;
+      border: 1px solid #d3adf7;
+      margin: 10px;
+    }
+    
+    /* 传统布局的常见问题 */
+    .problem-container {
+      margin-top: 20px;
+    }
+    
+    /* 垂直居中问题 */
+    .vertical-center-problem {
+      height: 200px;
+      background-color: #f0f0f0;
+      border: 1px solid #ddd;
+      position: relative;
+    }
+    
+    .vertical-center-table {
+      display: table;
+      height: 200px;
+      width: 100%;
+      background-color: #f0f0f0;
+      border: 1px solid #ddd;
+    }
+    
+    .vertical-center-table-cell {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+    }
+    
+    .vertical-center-absolute {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #e6f7ff;
+      padding: 20px;
+      border: 1px solid #91d5ff;
+    }
+    
+    /* 等高列问题 */
+    .equal-height-problem {
+      margin-top: 20px;
+    }
+    
+    .equal-height-float {
+      float: left;
+      width: 30%;
+      margin-right: 5%;
+      padding: 20px;
+      background-color: #e6f7ff;
+      border: 1px solid #91d5ff;
+    }
+    
+    .equal-height-float:last-child {
+      margin-right: 0;
+    }
+    
+    .equal-height-table {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    
+    .equal-height-table-cell {
+      display: table-cell;
+      width: 30%;
+      padding: 20px;
+      background-color: #f6ffed;
+      border: 1px solid #b7eb8f;
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS传统布局方法演示</h1>
+  
+  <div class="demo-section">
+    <h2>1. 表格布局 (Table Layout)</h2>
+    <p>表格布局是最早的网页布局方式之一，使用HTML表格元素或CSS表格属性来创建布局。</p>
+    
+    <h3>使用HTML表格元素</h3>
+    <table width="100%" border="1" cellspacing="0" cellpadding="10">
+      <tr>
+        <td colspan="3">页眉</td>
+      </tr>
+      <tr>
+        <td width="20%">侧边栏</td>
+        <td width="60%">主内容区域</td>
+        <td width="20%">侧边栏</td>
+      </tr>
+      <tr>
+        <td colspan="3">页脚</td>
+      </tr>
+    </table>
+    
+    <h3>使用CSS表格属性</h3>
+    <div class="table-layout">
+      <div class="table-row">
+        <div class="table-cell table-header">列1</div>
+        <div class="table-cell table-header">列2</div>
+        <div class="table-cell table-header">列3</div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell">单元格1</div>
+        <div class="table-cell">单元格2</div>
+        <div class="table-cell">单元格3</div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell">单元格4</div>
+        <div class="table-cell">单元格5</div>
+        <div class="table-cell">单元格6</div>
+      </div>
+    </div>
+    
+    <h3>表格布局的优缺点</h3>
+    <div class="box">
+      <h4>优点：</h4>
+      <ul>
+        <li>容易创建等高列</li>
+        <li>垂直居中简单</li>
+        <li>兼容性好</li>
+      </ul>
+      <h4>缺点：</h4>
+      <ul>
+        <li>语义不正确（表格应该用于表格数据）</li>
+        <li>代码冗长</li>
+        <li>不灵活，难以响应式</li>
+        <li>渲染速度慢（浏览器需要等待整个表格加载完成）</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h2>2. 浮动布局 (Float Layout)</h2>
+    <p>浮动布局是传统网页布局的主要方式，通过设置元素浮动来创建多列布局。</p>
+    
+    <div class="clearfix">
+      <div class="float-left box">左侧栏 (float: left)</div>
+      <div class="float-center box">中间内容 (float: left)</div>
+      <div class="float-right box">右侧栏 (float: right)</div>
+    </div>
+    
+    <h3>浮动布局的优缺点</h3>
+    <div class="box">
+      <h4>优点：</h4>
+      <ul>
+        <li>比表格布局更灵活</li>
+        <li>可以创建各种复杂的布局</li>
+        <li>兼容性好</li>
+      </ul>
+      <h4>缺点：</h4>
+      <ul>
+        <li>需要清除浮动（否则会导致父元素高度塌陷）</li>
+        <li>难以创建等高列</li>
+        <li>复杂布局代码难以维护</li>
+        <li>不直观，需要考虑元素顺序</li>
+      </ul>
+    </div>
+    
+    <h3>清除浮动的方法</h3>
+    <pre><code>/* 方法1：使用clearfix */
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* 方法2：使用overflow */
+.container {
+  overflow: hidden;
+}
+
+/* 方法3：使用clear属性 */
+.clear {
+  clear: both;
+}</code></pre>
+  </div>
+  
+  <div class="demo-section">
+    <h2>3. 定位布局 (Position Layout)</h2>
+    <p>定位布局使用position属性来精确控制元素的位置。</p>
+    
+    <div class="position-container">
+      <div class="position-static">position: static (默认定位)</div>
+      <div class="position-relative">position: relative (相对定位)</div>
+      <div class="position-absolute">position: absolute (绝对定位)</div>
+      <div class="position-sticky">position: sticky (粘性定位)</div>
+    </div>
+    
+    <div class="position-fixed">position: fixed (固定定位)</div>
+    
+    <h3>定位属性详解</h3>
+    <div class="box">
+      <ul>
+        <li><strong>static</strong>：默认值，元素按照正常文档流定位</li>
+        <li><strong>relative</strong>：相对于元素在正常文档流中的位置进行偏移</li>
+        <li><strong>absolute</strong>：相对于最近的非static定位祖先元素定位</li>
+        <li><strong>fixed</strong>：相对于浏览器视口定位，滚动时保持位置不变</li>
+        <li><strong>sticky</strong>：根据用户滚动位置在relative和fixed之间切换</li>
+      </ul>
+    </div>
+    
+    <h3>定位布局的优缺点</h3>
+    <div class="box">
+      <h4>优点：</h4>
+      <ul>
+        <li>精确控制元素位置</li>
+        <li>可以创建复杂的叠加效果</li>
+        <li>适合创建弹出层、工具提示等</li>
+      </ul>
+      <h4>缺点：</h4>
+      <ul>
+        <li>脱离文档流，容易导致重叠问题</li>
+        <li>不适合创建整体页面布局</li>
+        <li>需要精确计算位置，维护成本高</li>
+        <li>不够灵活，难以响应式</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h2>4. 传统布局的常见问题</h2>
+    
+    <div class="problem-container">
+      <h3>问题1：垂直居中</h3>
+      <p>在传统布局中，垂直居中是一个常见的难题。</p>
+      
+      <h4>方法1：使用绝对定位 + transform</h4>
+      <div class="vertical-center-problem">
+        <div class="vertical-center-absolute">垂直居中的内容</div>
+      </div>
+      <pre><code>.parent {
+  position: relative;
+}
+.child {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}</code></pre>
+      
+      <h4>方法2：使用表格布局</h4>
+      <div class="vertical-center-table">
+        <div class="vertical-center-table-cell">垂直居中的内容</div>
+      </div>
+      <pre><code>.parent {
+  display: table;
+  height: 200px;
+}
+.child {
+  display: table-cell;
+  vertical-align: middle;
+}</code></pre>
+    </div>
+    
+    <div class="equal-height-problem clearfix">
+      <h3>问题2：等高列</h3>
+      <p>在传统布局中，创建等高列也是一个难题。</p>
+      
+      <h4>方法1：使用浮动 + 大内边距和负外边距（有局限性）</h4>
+      <div class="clearfix">
+        <div class="equal-height-float">列1<br>内容较少</div>
+        <div class="equal-height-float">列2<br>内容较多<br>有更多的行<br>导致这一列更高</div>
+        <div class="equal-height-float">列3<br>内容较少</div>
+      </div>
+      <p>注意：上面的列高度不等</p>
+      
+      <h4>方法2：使用表格布局</h4>
+      <div class="equal-height-table">
+        <div class="equal-height-table-cell">列1<br>内容较少</div>
+        <div class="equal-height-table-cell">列2<br>内容较多<br>有更多的行<br>导致所有列都等高</div>
+        <div class="equal-height-table-cell">列3<br>内容较少</div>
+      </div>
+      <p>注意：上面的列高度相等</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h2>传统布局的局限性</h2>
+    <div class="box">
+      <p>传统布局方法（表格、浮动、定位）存在以下局限性：</p>
+      <ul>
+        <li>难以实现复杂的响应式布局</li>
+        <li>垂直居中和等高列等常见需求实现复杂</li>
+        <li>代码冗长，难以维护</li>
+        <li>性能问题（特别是表格布局）</li>
+        <li>不够灵活，难以适应现代网页设计需求</li>
+      </ul>
+      <p>这些局限性促使了现代布局方法（Flexbox和Grid）的发展。</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>类与面向对象编程</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .demo-box {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background-color: #f8f8f8;
+            border-left: 4px solid #0066cc;
+            padding: 10px 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        .result {
+            background-color: #e9f7ef;
+            border: 1px solid #27ae60;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+        }
+        button {
+            padding: 5px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        input, select, textarea {
+            padding: 5px;
+            margin: 5px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        #classOutput {
+            min-height: 100px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript类与面向对象编程</h1>
+    
+    <h2>类的基本概念</h2>
+    <p>ES6引入了class关键字，使JavaScript的面向对象编程更加清晰和易用。类是创建对象的模板，定义了对象的属性和方法。</p>
+    
+    <h3>类的定义</h3>
+    <div class="code-box">
+        <pre><code>// 类的基本语法
+class 类名 {
+    constructor(参数1, 参数2, ...) {
+        // 构造函数，用于初始化对象
+        this.属性1 = 参数1;
+        this.属性2 = 参数2;
+    }
+    
+    方法1() {
+        // 方法定义
+    }
+    
+    方法2() {
+        // 方法定义
+    }
+}
+
+// 示例
+class Person {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    greet() {
+        return `你好，我是${this.name}，今年${this.age}岁。`;
+    }
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>类的定义演示</h3>
+        <div>
+            <label>姓名: </label>
+            <input type="text" id="personName" value="张三">
+        </div>
+        <div>
+            <label>年龄: </label>
+            <input type="number" id="personAge" value="30">
+        </div>
+        <button id="createPerson">创建Person对象</button>
+        <div id="personResult" class="result"></div>
+    </div>
+    
+    <h3>类的实例化</h3>
+    <div class="code-box">
+        <pre><code>// 使用new关键字实例化类
+const person = new Person("张三", 30);
+
+// 调用实例方法
+person.greet(); // "你好，我是张三，今年30岁。"</code></pre>
+    </div>
+    
+    <h2>类的特性</h2>
+    
+    <h3>静态方法和属性</h3>
+    <div class="code-box">
+        <pre><code>class MathUtils {
+    // 静态方法
+    static add(x, y) {
+        return x + y;
+    }
+    
+    static multiply(x, y) {
+        return x * y;
+    }
+    
+    // 静态属性 (ES2022)
+    static PI = 3.14159;
+}
+
+// 调用静态方法（不需要实例化）
+MathUtils.add(5, 3);      // 8
+MathUtils.multiply(4, 2); // 8
+
+// 访问静态属性
+MathUtils.PI;             // 3.14159</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>静态方法和属性演示</h3>
+        <div>
+            <label>数字1: </label>
+            <input type="number" id="staticNum1" value="5">
+        </div>
+        <div>
+            <label>数字2: </label>
+            <input type="number" id="staticNum2" value="3">
+        </div>
+        <button id="callStaticAdd">调用静态add方法</button>
+        <button id="callStaticMultiply">调用静态multiply方法</button>
+        <button id="getStaticPI">获取静态PI属性</button>
+        <div id="staticResult" class="result"></div>
+    </div>
+    
+    <h3>Getter和Setter</h3>
+    <div class="code-box">
+        <pre><code>class Temperature {
+    constructor(celsius) {
+        this._celsius = celsius;
+    }
+    
+    // getter
+    get celsius() {
+        return this._celsius;
+    }
+    
+    // setter
+    set celsius(value) {
+        if (value < -273.15) {
+            throw new Error("温度不能低于绝对零度");
+        }
+        this._celsius = value;
+    }
+    
+    // 额外的getter
+    get fahrenheit() {
+        return this._celsius * 9/5 + 32;
+    }
+    
+    // 额外的setter
+    set fahrenheit(value) {
+        this._celsius = (value - 32) * 5/9;
+    }
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>Getter和Setter演示</h3>
+        <div>
+            <label>摄氏度: </label>
+            <input type="number" id="celsiusInput" value="25">
+            <button id="setCelsius">设置摄氏度</button>
+        </div>
+        <div>
+            <label>华氏度: </label>
+            <input type="number" id="fahrenheitInput" value="77">
+            <button id="setFahrenheit">设置华氏度</button>
+        </div>
+        <div id="temperatureResult" class="result"></div>
+    </div>
+    
+    <h2>面向对象的三大特性</h2>
+    
+    <h3>1. 继承</h3>
+    <p>继承允许一个类继承另一个类的属性和方法。</p>
+    
+    <div class="code-box">
+        <pre><code>// 父类
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+    
+    speak() {
+        return `${this.name}发出声音`;
+    }
+}
+
+// 子类继承父类
+class Dog extends Animal {
+    constructor(name, breed) {
+        super(name); // 调用父类构造函数
+        this.breed = breed;
+    }
+    
+    speak() {
+        return `${this.name}汪汪叫`;
+    }
+    
+    fetch() {
+        return `${this.name}在捡球`;
+    }
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>继承演示</h3>
+        <div>
+            <label>动物名称: </label>
+            <input type="text" id="animalName" value="小黑">
+        </div>
+        <div>
+            <label>狗的品种: </label>
+            <input type="text" id="dogBreed" value="拉布拉多">
+        </div>
+        <button id="createAnimal">创建Animal对象</button>
+        <button id="createDog">创建Dog对象</button>
+        <div id="inheritanceResult" class="result"></div>
+    </div>
+    
+    <h3>2. 封装</h3>
+    <p>封装是将数据和方法捆绑在一起，并限制外部访问的过程。JavaScript通过私有字段（#）实现真正的封装。</p>
+    
+    <div class="code-box">
+        <pre><code>class BankAccount {
+    // 私有字段（ES2022）
+    #balance = 0;
+    #accountNumber;
+    
+    constructor(accountNumber, initialBalance) {
+        this.#accountNumber = accountNumber;
+        if (initialBalance > 0) {
+            this.#balance = initialBalance;
+        }
+    }
+    
+    deposit(amount) {
+        if (amount > 0) {
+            this.#balance += amount;
+            return true;
+        }
+        return false;
+    }
+    
+    withdraw(amount) {
+        if (amount > 0 && amount <= this.#balance) {
+            this.#balance -= amount;
+            return true;
+        }
+        return false;
+    }
+    
+    get balance() {
+        return this.#balance;
+    }
+    
+    get accountInfo() {
+        // 只显示部分账号
+        const lastFour = this.#accountNumber.slice(-4);
+        return `账号: ***${lastFour}, 余额: ${this.#balance}元`;
+    }
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>封装演示</h3>
+        <div>
+            <label>账号: </label>
+            <input type="text" id="accountNumber" value="6225123456789012">
+        </div>
+        <div>
+            <label>初始余额: </label>
+            <input type="number" id="initialBalance" value="1000">
+        </div>
+        <button id="createAccount">创建账户</button>
+        <div id="accountOperations" style="display: none;">
+            <div>
+                <label>金额: </label>
+                <input type="number" id="operationAmount" value="100">
+            </div>
+            <button id="depositButton">存款</button>
+            <button id="withdrawButton">取款</button>
+            <button id="checkBalance">查询余额</button>
+        </div>
+        <div id="accountResult" class="result"></div>
+    </div>
+    
+    <h3>3. 多态</h3>
+    <p>多态是指不同类可以定义相同的方法或属性，但行为不同。JavaScript通过鸭子类型（duck typing）实现多态。</p>
+    
+    <div class="code-box">
+        <pre><code>// 多态示例
+class Bird {
+    fly() {
+        return "鸟儿在飞翔";
+    }
+    
+    makeSound() {
+        return "鸟儿在鸣叫";
+    }
+}
+
+class Duck extends Bird {
+    makeSound() {
+        return "鸭子在嘎嘎叫";
+    }
+    
+    swim() {
+        return "鸭子在游泳";
+    }
+}
+
+class Chicken extends Bird {
+    makeSound() {
+        return "鸡在咯咯叫";
+    }
+    
+    fly() {
+        return "这只鸡飞不高";
+    }
+}
+
+// 多态函数
+function letBirdMakeSound(bird) {
+    // 只要对象有makeSound方法，就可以调用
+    return bird.makeSound();
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>多态演示</h3>
+        <button id="createBird">创建Bird对象</button>
+        <button id="createDuck">创建Duck对象</button>
+        <button id="createChicken">创建Chicken对象</button>
+        <div id="polymorphismResult" class="result"></div>
+    </div>
+    
+    <h2>类与原型的关系</h2>
+    <p>JavaScript的类本质上是基于原型继承的语法糖。类定义的方法实际上是添加到类的原型对象上的。</p>
+    
+    <div class="code-box">
+        <pre><code>// 类定义
+class Person {
+    constructor(name) {
+        this.name = name;
+    }
+    
+    greet() {
+        return `你好，${this.name}`;
+    }
+}
+
+// 等价的原型写法
+function PersonProto(name) {
+    this.name = name;
+}
+
+PersonProto.prototype.greet = function() {
+    return `你好，${this.name}`;
+};</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>类与原型比较</h3>
+        <button id="compareClassProto">比较类与原型</button>
+        <div id="prototypeResult" class="result"></div>
+    </div>
+    
+    <h2>实战示例：创建一个图书管理系统</h2>
+    <div class="code-box">
+        <pre><code>// 图书类
+class Book {
+    constructor(title, author, isbn) {
+        this.title = title;
+        this.author = author;
+        this.isbn = isbn;
+    }
+    
+    getInfo() {
+        return `《${this.title}》 - ${this.author} (ISBN: ${this.isbn})`;
+    }
+}
+
+// 图书馆类
+class Library {
+    #books = [];
+    
+    addBook(book) {
+        if (book instanceof Book) {
+            this.#books.push(book);
+            return true;
+        }
+        return false;
+    }
+    
+    findBookByISBN(isbn) {
+        return this.#books.find(book => book.isbn === isbn);
+    }
+    
+    removeBookByISBN(isbn) {
+        const index = this.#books.findIndex(book => book.isbn === isbn);
+        if (index !== -1) {
+            this.#books.splice(index, 1);
+            return true;
+        }
+        return false;
+    }
+    
+    get allBooks() {
+        return [...this.#books];
+    }
+    
+    get bookCount() {
+        return this.#books.length;
+    }
+}</code></pre>
+    </div>
+    
+    <div class="demo-box">
+        <h3>图书管理系统演示</h3>
+        <div>
+            <h4>添加图书</h4>
+            <div>
+                <label>书名: </label>
+                <input type="text" id="bookTitle" value="JavaScript高级程序设计">
+            </div>
+            <div>
+                <label>作者: </label>
+                <input type="text" id="bookAuthor" value="Nicholas C. Zakas">
+            </div>
+            <div>
+                <label>ISBN: </label>
+                <input type="text" id="bookISBN" value="9787115547682">
+            </div>
+            <button id="addBook">添加图书</button>
+        </div>
+        <div>
+            <h4>图书操作</h4>
+            <div>
+                <label>ISBN: </label>
+                <input type="text" id="operationISBN" placeholder="输入ISBN">
+            </div>
+            <button id="findBook">查找图书</button>
+            <button id="removeBook">删除图书</button>
+            <button id="listAllBooks">列出所有图书</button>
+        </div>
+        <div id="libraryResult" class="result"></div>
+    </div>
+    
+    <script>
+        // 类的定义演示
+        document.getElementById('createPerson').addEventListener('click', function() {
+            const name = document.getElementById('personName').value;
+            const age = parseInt(document.getElementById('personAge').value);
+            
+            // 定义Person类
+            class Person {
+                constructor(name, age) {
+                    this.name = name;
+                    this.age = age;
+                }
+                
+                greet() {
+                    return `你好，我是${this.name}，今年${this.age}岁。`;
+                }
+            }
+            
+            // 创建Person实例
+            const person = new Person(name, age);
+            
+            // 显示结果
+            document.getElementById('personResult').innerHTML = 
+                `<p>创建了Person对象:</p>
+                <p>person.name: ${person.name}</p>
+                <p>person.age: ${person.age}</p>
+                <p>person.greet(): ${person.greet()}</p>`;
+        });
+        
+        // 静态方法和属性演示
+        document.getElementById('callStaticAdd').addEventListener('click', function() {
+            const num1 = parseFloat(document.getElementById('staticNum1').value);
+            const num2 = parseFloat(document.getElementById('staticNum2').value);
+            
+            // 定义带有静态方法的类
+            class MathUtils {
+                static add(x, y) {
+                    return x + y;
+                }
+                
+                static multiply(x, y) {
+                    return x * y;
+                }
+                
+                static PI = 3.14159;
+            }
+            
+            // 调用静态方法
+            const result = MathUtils.add(num1, num2);
+            
+            document.getElementById('staticResult').innerHTML = 
+                `<p>MathUtils.add(${num1}, ${num2}) = ${result}</p>`;
+        });
+        
+        document.getElementById('callStaticMultiply').addEventListener('click', function() {
+            const num1 = parseFloat(document.getElementById('staticNum1').value);
+            const num2 = parseFloat(document.getElementById('staticNum2').value);
+            
+            class MathUtils {
+                static add(x, y) {
+                    return x + y;
+                }
+                
+                static multiply(x, y) {
+                    return x * y;
+                }
+                
+                static PI = 3.14159;
+            }
+            
+            const result = MathUtils.multiply(num1, num2);
+            
+            document.getElementById('staticResult').innerHTML = 
+                `<p>MathUtils.multiply(${num1}, ${num2}) = ${result}</p>`;
+        });
+        
+        document.getElementById('getStaticPI').addEventListener('click', function() {
+            class MathUtils {
+                static add(x, y) {
+                    return x + y;
+                }
+                
+                static multiply(x, y) {
+                    return x * y;
+                }
+                
+                static PI = 3.14159;
+            }
+            
+            document.getElementById('staticResult').innerHTML = 
+                `<p>MathUtils.PI = ${MathUtils.PI}</p>`;
+        });
+        
+        // Getter和Setter演示
+        let temperatureInstance;
+        
+        function updateTemperatureDisplay() {
+            if (temperatureInstance) {
+                document.getElementById('celsiusInput').value = temperatureInstance.celsius;
+                document.getElementById('fahrenheitInput').value = temperatureInstance.fahrenheit;
+                
+                document.getElementById('temperatureResult').innerHTML = 
+                    `<p>当前温度:</p>
+                    <p>摄氏度: ${temperatureInstance.celsius}°C</p>
+                    <p>华氏度: ${temperatureInstance.fahrenheit}°F</p>`;
+            }
+        }
+        
+        // 定义Temperature类
+        class Temperature {
+            constructor(celsius) {
+                this._celsius = celsius;
+            }
+            
+            get celsius() {
+                return this._celsius;
+            }
+            
+            set celsius(value) {
+                if (value < -273.15) {
+                    throw new Error("温度不能低于绝对零度");
+                }
+                this._celsius = value;
+            }
+            
+            get fahrenheit() {
+                return this._celsius * 9/5 + 32;
+            }
+            
+            set fahrenheit(value) {
+                this._celsius = (value - 32) * 5/9;
+            }
+        }
+        
+        // 初始化温度对象
+        temperatureInstance = new Temperature(25);
+        updateTemperatureDisplay();
+        
+        document.getElementById('setCelsius').addEventListener('click', function() {
+            const celsius = parseFloat(document.getElementById('celsiusInput').value);
+            try {
+                temperatureInstance.celsius = celsius;
+                updateTemperatureDisplay();
+            } catch (error) {
+                document.getElementById('temperatureResult').innerHTML = 
+                    `<p style="color: red;">错误: ${error.message}</p>`;
+            }
+        });
+        
+        document.getElementById('setFahrenheit').addEventListener('click', function() {
+            const fahrenheit = parseFloat(document.getElementById('fahrenheitInput').value);
+            try {
+                temperatureInstance.fahrenheit = fahrenheit;
+                updateTemperatureDisplay();
+            } catch (error) {
+                document.getElementById('temperatureResult').innerHTML = 
+                    `<p style="color: red;">错误: ${error.message}</p>`;
+            }
+        });
+        
+        // 继承演示
+        document.getElementById('createAnimal').addEventListener('click', function() {
+            const name = document.getElementById('animalName').value;
+            
+            // 定义Animal类
+            class Animal {
+                constructor(name) {
+                    this.name = name;
+                }
+                
+                speak() {
+                    return `${this.name}发出声音`;
+                }
+            }
+            
+            // 创建Animal实例
+            const animal = new Animal(name);
+            
+            document.getElementById('inheritanceResult').innerHTML = 
+                `<p>创建了Animal对象:</p>
+                <p>animal.name: ${animal.name}</p>
+                <p>animal.speak(): ${animal.speak()}</p>`;
+        });
+        
+        document.getElementById('createDog').addEventListener('click', function() {
+            const name = document.getElementById('animalName').value;
+            const breed = document.getElementById('dogBreed').value;
+            
+            // 定义Animal类
+            class Animal {
+                constructor(name) {
+                    this.name = name;
+                }
+                
+                speak() {
+                    return `${this.name}发出声音`;
+                }
+            }
+            
+            // 定义Dog类，继承自Animal
+            class Dog extends Animal {
+                constructor(name, breed) {
+                    super(name); // 调用父类构造函数
+                    this.breed = breed;
+                }
+                
+                speak() {
+                    return `${this.name}汪汪叫`;
+                }
+                
+                fetch() {
+                    return `${this.name}在捡球`;
+                }
+            }
+            
+            // 创建Dog实例
+            const dog = new Dog(name, breed);
+            
+            document.getElementById('inheritanceResult').innerHTML = 
+                `<p>创建了Dog对象:</p>
+                <p>dog.name: ${dog.name}</p>
+                <p>dog.breed: ${dog.breed}</p>
+                <p>dog.speak(): ${dog.speak()}</p>
+                <p>dog.fetch(): ${dog.fetch()}</p>`;
+        });
+        
+        // 封装演示
+        let bankAccount;
+        
+        document.getElementById('createAccount').addEventListener('click', function() {
+            const accountNumber = document.getElementById('accountNumber').value;
+            const initialBalance = parseFloat(document.getElementById('initialBalance').value);
+            
+            // 定义BankAccount类
+            class BankAccount {
+                // 私有字段
+                #balance = 0;
+                #accountNumber;
+                
+                constructor(accountNumber, initialBalance) {
+                    this.#accountNumber = accountNumber;
+                    if (initialBalance > 0) {
+                        this.#balance = initialBalance;
+                    }
+                }
+                
+                deposit(amount) {
+                    if (amount > 0) {
+                        this.#balance += amount;
+                        return true;
+                    }
+                    return false;
+                }
+                
+                withdraw(amount) {
+                    if (amount > 0 && amount <= this.#balance) {
+                        this.#balance -= amount;
+                        return true;
+                    }
+                    return false;
+                }
+                
+                get balance() {
+                    return this.#balance;
+                }
+                
+                get accountInfo() {
+                    // 只显示部分账号
+                    const lastFour = this.#accountNumber.slice(-4);
+                    return `账号: ***${lastFour}, 余额: ${this.#balance}元`;
+                }
+            }
+            
+            // 创建BankAccount实例
+            bankAccount = new BankAccount(accountNumber, initialBalance);
+            
+            document.getElementById('accountOperations').style.display = 'block';
+            document.getElementById('accountResult').innerHTML = 
+                `<p>创建了银行账户:</p>
+                <p>${bankAccount.accountInfo}</p>`;
+        });
+        
+        document.getElementById('depositButton').addEventListener('click', function() {
+            if (!bankAccount) return;
+            
+            const amount = parseFloat(document.getElementById('operationAmount').value);
+            const success = bankAccount.deposit(amount);
+            
+            if (success) {
+                document.getElementById('accountResult').innerHTML = 
+                    `<p>存款成功:</p>
+                    <p>${bankAccount.accountInfo}</p>`;
+            } else {
+                document.getElementById('accountResult').innerHTML = 
+                    `<p style="color: red;">存款失败: 金额必须大于0</p>`;
+            }
+        });
+        
+        document.getElementById('withdrawButton').addEventListener('click', function() {
+            if (!bankAccount) return;
+            
+            const amount = parseFloat(document.getElementById('operationAmount').value);
+            const success = bankAccount.withdraw(amount);
+            
+            if (success) {
+                document.getElementById('accountResult').innerHTML = 
+                    `<p>取款成功:</p>
+                    <p>${bankAccount.accountInfo}</p>`;
+            } else {
+                document.getElementById('accountResult').innerHTML = 
+                    `<p style="color: red;">取款失败: 金额必须大于0且不超过余额</p>`;
+            }
+        });
+        
+        document.getElementById('checkBalance').addEventListener('click', function() {
+            if (!bankAccount) return;
+            
+            document.getElementById('accountResult').innerHTML = 
+                `<p>账户信息:</p>
+                <p>${bankAccount.accountInfo}</p>`;
+        });
+        
+        // 多态演示
+        document.getElementById('createBird').addEventListener('click', function() {
+            // 定义Bird类
+            class Bird {
+                fly() {
+                    return "鸟儿在飞翔";
+                }
+                
+                makeSound() {
+                    return "鸟儿在鸣叫";
+                }
+            }
+            
+            // 创建Bird实例
+            const bird = new Bird();
+            
+            // 多态函数
+            function letBirdMakeSound(bird) {
+                return bird.makeSound();
+            }
+            
+            document.getElementById('polymorphismResult').innerHTML = 
+                `<p>Bird对象:</p>
+                <p>bird.fly(): ${bird.fly()}</p>
+                <p>bird.makeSound(): ${bird.makeSound()}</p>
+                <p>letBirdMakeSound(bird): ${letBirdMakeSound(bird)}</p>`;
+        });
+        
+        document.getElementById('createDuck').addEventListener('click', function() {
+            // 定义Bird类
+            class Bird {
+                fly() {
+                    return "鸟儿在飞翔";
+                }
+                
+                makeSound() {
+                    return "鸟儿在鸣叫";
+                }
+            }
+            
+            // 定义Duck类，继承自Bird
+            class Duck extends Bird {
+                makeSound() {
+                    return "鸭子在嘎嘎叫";
+                }
+                
+                swim() {
+                    return "鸭子在游泳";
+                }
+            }
+            
+            // 创建Duck实例
+            const duck = new Duck();
+            
+            // 多态函数
+            function letBirdMakeSound(bird) {
+                return bird.makeSound();
+            }
+            
+            document.getElementById('polymorphismResult').innerHTML = 
+                `<p>Duck对象:</p>
+                <p>duck.fly(): ${duck.fly()}</p>
+                <p>duck.makeSound(): ${duck.makeSound()}</p>
+                <p>duck.swim(): ${duck.swim()}</p>
+                <p>letBirdMakeSound(duck): ${letBirdMakeSound(duck)}</p>`;
+        });
+        
+        document.getElementById('createChicken').addEventListener('click', function() {
+            // 定义Bird类
+            class Bird {
+                fly() {
+                    return "鸟儿在飞翔";
+                }
+                
+                makeSound() {
+                    return "鸟儿在鸣叫";
+                }
+            }
+            
+            // 定义Chicken类，继承自Bird
+            class Chicken extends Bird {
+                makeSound() {
+                    return "鸡在咯咯叫";
+                }
+                
+                fly() {
+                    return "这只鸡飞不高";
+                }
+            }
+            
+            // 创建Chicken实例
+            const chicken = new Chicken();
+            
+            // 多态函数
+            function letBirdMakeSound(bird) {
+                return bird.makeSound();
+            }
+            
+            document.getElementById('polymorphismResult').innerHTML = 
+                `<p>Chicken对象:</p>
+                <p>chicken.fly(): ${chicken.fly()}</p>
+                <p>chicken.makeSound(): ${chicken.makeSound()}</p>
+                <p>letBirdMakeSound(chicken): ${letBirdMakeSound(chicken)}</p>`;
+        });
+        
+        // 类与原型比较
+        document.getElementById('compareClassProto').addEventListener('click', function() {
+            // 使用类定义
+            class Person {
+                constructor(name) {
+                    this.name = name;
+                }
+                
+                greet() {
+                    return `你好，${this.name}`;
+                }
+            }
+            
+            // 使用原型定义
+            function PersonProto(name) {
+                this.name = name;
+            }
+            
+            PersonProto.prototype.greet = function() {
+                return `你好，${this.name}`;
+            };
+            
+            // 创建实例
+            const person1 = new Person("张三");
+            const person2 = new PersonProto("李四");
+            
+            document.getElementById('prototypeResult').innerHTML = 
+                `<p>类与原型比较:</p>
+                <p>person1 instanceof Person: ${person1 instanceof Person}</p>
+                <p>person2 instanceof PersonProto: ${person2 instanceof PersonProto}</p>
+                <p>person1.greet(): ${person1.greet()}</p>
+                <p>person2.greet(): ${person2.greet()}</p>
+                <p>Person.prototype.greet === person1.__proto__.greet: ${Person.prototype.greet === person1.__proto__.greet}</p>
+                <p>PersonProto.prototype.greet === person2.__proto__.greet: ${PersonProto.prototype.greet === person2.__proto__.greet}</p>`;
+        });
+        
+        // 图书管理系统演示
+        // 定义Book类
+        class Book {
+            constructor(title, author, isbn) {
+                this.title = title;
+                this.author = author;
+                this.isbn = isbn;
+            }
+            
+            getInfo() {
+                return `《${this.title}》 - ${this.author} (ISBN: ${this.isbn})`;
+            }
+        }
+        
+        // 定义Library类
+        class Library {
+            #books = [];
+            
+            addBook(book) {
+                if (book instanceof Book) {
+                    this.#books.push(book);
+                    return true;
+                }
+                return false;
+            }
+            
+            findBookByISBN(isbn) {
+                return this.#books.find(book => book.isbn === isbn);
+            }
+            
+            removeBookByISBN(isbn) {
+                const index = this.#books.findIndex(book => book.isbn === isbn);
+                if (index !== -1) {
+                    this.#books.splice(index, 1);
+                    return true;
+                }
+                return false;
+            }
+            
+            get allBooks() {
+                return [...this.#books];
+            }
+            
+            get bookCount() {
+                return this.#books.length;
+            }
+        }
+        
+        // 创建图书馆实例
+        const library = new Library();
+        
+        // 添加一些示例图书
+        library.addBook(new Book("JavaScript高级程序设计", "Nicholas C. Zakas", "9787115547682"));
+        library.addBook(new Book("你不知道的JavaScript", "Kyle Simpson", "9787115385734"));
+        
+        document.getElementById('addBook').addEventListener('click', function() {
+            const title = document.getElementById('bookTitle').value;
+            const author = document.getElementById('bookAuthor').value;
+            const isbn = document.getElementById('bookISBN').value;
+            
+            if (!title || !author || !isbn) {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p style="color: red;">错误: 所有字段都必须填写</p>`;
+                return;
+            }
+            
+            const book = new Book(title, author, isbn);
+            const success = library.addBook(book);
+            
+            if (success) {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p>成功添加图书:</p>
+                    <p>${book.getInfo()}</p>
+                    <p>当前图书馆共有 ${library.bookCount} 本书</p>`;
+            } else {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p style="color: red;">添加图书失败</p>`;
+            }
+        });
+        
+        document.getElementById('findBook').addEventListener('click', function() {
+            const isbn = document.getElementById('operationISBN').value;
+            
+            if (!isbn) {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p style="color: red;">错误: 请输入ISBN</p>`;
+                return;
+            }
+            
+            const book = library.findBookByISBN(isbn);
+            
+            if (book) {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p>找到图书:</p>
+                    <p>${book.getInfo()}</p>`;
+            } else {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p>未找到ISBN为 ${isbn} 的图书</p>`;
+            }
+        });
+        
+        document.getElementById('removeBook').addEventListener('click', function() {
+            const isbn = document.getElementById('operationISBN').value;
+            
+            if (!isbn) {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p style="color: red;">错误: 请输入ISBN</p>`;
+                return;
+            }
+            
+            const success = library.removeBookByISBN(isbn);
+            
+            if (success) {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p>成功删除ISBN为 ${isbn} 的图书</p>
+                    <p>当前图书馆共有 ${library.bookCount} 本书</p>`;
+            } else {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p>未找到ISBN为 ${isbn} 的图书，无法删除</p>`;
+            }
+        });
+        
+        document.getElementById('listAllBooks').addEventListener('click', function() {
+            const books = library.allBooks;
+            
+            if (books.length === 0) {
+                document.getElementById('libraryResult').innerHTML = 
+                    `<p>图书馆中没有图书</p>`;
+                return;
+            }
+            
+            let html = `<p>图书馆中共有 ${books.length} 本书:</p><ul>`;
+            
+            books.forEach(book => {
+                html += `<li>${book.getInfo()}</li>`;
+            });
+            
+            html += `</ul>`;
+            
+            document.getElementById('libraryResult').innerHTML = html;
+        });
+    </script>
+    
+    <a href="index.html" class="back-link">返回首页</a>
+</body>
+</html>

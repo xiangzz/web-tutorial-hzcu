@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>链接(a标签)示例</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    .example-section {
+      margin-bottom: 30px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+    }
+    .tag-name {
+      font-weight: bold;
+      color: #2196F3;
+      margin-bottom: 5px;
+    }
+    .tag-description {
+      margin-bottom: 10px;
+      color: #555;
+    }
+    .example-box {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-top: 10px;
+      background-color: white;
+      border-radius: 3px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .note {
+      background-color: #fff8e1;
+      padding: 10px;
+      border-left: 4px solid #ffc107;
+      margin-top: 15px;
+    }
+    #section1, #section2, #section3 {
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>链接(a标签)示例</h1>
+    
+    <!-- 基本语法 -->
+    <div class="example-section">
+      <div class="tag-name">基本语法</div>
+      <div class="tag-description">链接的基本语法格式</div>
+      <div class="example-box">
+        <code>&lt;a href="目标地址" target="打开方式"&gt;链接文字&lt;/a&gt;</code>
+      </div>
+    </div>
+    
+    <!-- 链接类型 -->
+    <div class="example-section">
+      <div class="tag-name">常见链接类型</div>
+      <div class="tag-description">不同类型的链接用法</div>
+      <div class="example-box">
+        <table>
+          <tr>
+            <th>类型</th>
+            <th>示例</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>外部链接</td>
+            <td><a href="https://www.example.com" target="_blank" rel="noopener">访问网站</a></td>
+            <td>使用完整URL</td>
+          </tr>
+          <tr>
+            <td>内部链接</td>
+            <td><a href="1-HTML文档结构.html">HTML文档结构</a></td>
+            <td>同一网站内的页面跳转</td>
+          </tr>
+          <tr>
+            <td>锚点链接</td>
+            <td><a href="#section1">跳转到第一节</a></td>
+            <td>页面内跳转（需对应id）</td>
+          </tr>
+          <tr>
+            <td>邮件链接</td>
+            <td><a href="mailto:admin@example.com">联系管理员</a></td>
+            <td>点击打开邮件客户端</td>
+          </tr>
+          <tr>
+            <td>电话链接</td>
+            <td><a href="tel:+8613800138000">拨打电话</a></td>
+            <td>移动端拨号</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    
+    <!-- 打开方式 -->
+    <div class="example-section">
+      <div class="tag-name">链接打开方式</div>
+      <div class="tag-description">通过target属性控制链接的打开方式</div>
+      <div class="example-box">
+        <p><a href="https://www.example.com" target="_self">在当前窗口打开</a> - <code>target="_self"</code>（默认）</p>
+        <p><a href="https://www.example.com" target="_blank" rel="noopener">在新标签页打开</a> - <code>target="_blank"</code>（常用）</p>
+        
+        <div class="note">
+          <strong>⚠️ 安全提示</strong>：使用 <code>target="_blank"</code> 时建议加上 <code>rel="noopener"</code> 防止安全漏洞：
+          <br>
+          <code>&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;外部链接&lt;/a&gt;</code>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 锚点链接示例 -->
+    <div class="example-section">
+      <div class="tag-name">锚点链接示例</div>
+      <div class="tag-description">页面内部导航</div>
+      <div class="example-box">
+        <h3>目录</h3>
+        <ul>
+          <li><a href="#section1">第一节</a></li>
+          <li><a href="#section2">第二节</a></li>
+          <li><a href="#section3">第三节</a></li>
+        </ul>
+        
+        <div id="section1">
+          <h3>第一节</h3>
+          <p>这是第一节的内容。锚点链接允许用户快速跳转到页面的特定部分。</p>
+        </div>
+        
+        <div id="section2">
+          <h3>第二节</h3>
+          <p>这是第二节的内容。要创建锚点链接，首先需要给目标元素设置id属性。</p>
+        </div>
+        
+        <div id="section3">
+          <h3>第三节</h3>
+          <p>这是第三节的内容。然后使用#加上id值作为href属性的值来创建指向该锚点的链接。</p>
+        </div>
+        
+        <p><a href="#">返回顶部</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
